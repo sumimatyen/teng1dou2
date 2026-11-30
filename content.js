@@ -7,7 +7,7 @@ window.SITE = {
 
   // Paste the Google Apps Script web-app URL here to save answers to your Sheet.
   // Leave it empty and the site works exactly the same, without saving anything.
-  saveEndpoint: "",
+  saveEndpoint: "https://script.google.com/macros/s/AKfycbwMYG4DU-YbmB_vlbnOocaOFPLgk5wMnK9TX7FFKVSsGzRbBCSOuw6FRZpepy4X23PXoQ/exec",
 
   // ── Step 1: hear it, write it down ─────────────────────────────
   // 諧音 entries are placeholders: replace them with real ones your students used.
