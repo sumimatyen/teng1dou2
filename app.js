@@ -18,7 +18,11 @@
     readShown: S.read.map(() => false),
     pairIdx: 0,
     pairPicked: S.pairs.map(() => null),
-    pairOrder: S.pairs.map(() => (Math.random() < 0.5 ? ["a", "b"] : ["b", "a"]))
+    pairOrder: S.pairs.map(() => (Math.random() < 0.5 ? ["a", "b"] : ["b", "a"])),
+    level: "",
+    consent: true,
+    session: Math.random().toString(36).slice(2, 10),
+    sent: {}
   };
   const STEPS = ["intro", "hear", "tones", "read", "pairs", "end"];
   const NUMBERED = 4; // steps 1–4 carry a number
@@ -52,6 +56,27 @@
   const gloss = g => g[state.lang];
   // in Chinese, skip a gloss that only repeats the characters
   const glossFor = (g, hanzi) => (state.lang === "zh" && g.zh === hanzi ? null : g[state.lang]);
+
+  // ── saving (optional) ──────────────────────────────────
+  // Sends one row per answer to the Google Sheet. text/plain + no-cors avoids a CORS preflight;
+  // we can't read the reply, and a failed send never blocks the visitor.
+  const saving = () => !!S.saveEndpoint && state.consent;
+  function save(step, item, answer) {
+    if (!saving()) return;
+    const key = step + ":" + item;
+    if (state.sent[key] === answer) return; // don't resend the same answer
+    state.sent[key] = answer;
+    try {
+      fetch(S.saveEndpoint, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          session: state.session, lang: state.lang, level: state.level,
+          step, item, answer: String(answer).slice(0, 200)
+        })
+      }).catch(() => {});
+    } catch (e) { /* offline: ignore */ }
+  }
 
   // ── audio ──────────────────────────────────────────────
   // For each id: "file" (recording exists), "tts" (fallback voice), "none".
@@ -148,8 +173,25 @@
         el("section", { class: "panel" },
           el("h1", null, t().introLead),
           el("p", null, t().introBody),
-          el("p", { class: "muted" }, t().introNote)
-        )
+          el("p", { class: "muted" }, t().introNote, S.saveEndpoint ? null : " " + t().introNoteLocal)
+        ),
+        S.saveEndpoint ? el("section", { class: "panel quiet" },
+          el("fieldset", { class: "levels" },
+            el("legend", null, t().levelQ),
+            ...Object.entries(t().levels).map(([k, label]) =>
+              el("label", { class: "chip" + (state.level === k ? " is-on" : "") },
+                el("input", {
+                  type: "radio", name: "level", value: k, checked: state.level === k,
+                  onchange: () => { state.level = k; render(); }
+                }), label))
+          ),
+          el("label", { class: "consent" },
+            el("input", {
+              type: "checkbox", checked: state.consent,
+              onchange: e => { state.consent = e.target.checked; }
+            }),
+            el("span", null, t().consent))
+        ) : null
       ];
     },
 
@@ -163,7 +205,11 @@
         oninput: e => { state.hearInput[i] = e.target.value; },
         onkeydown: e => { if (e.key === "Enter") reveal(); }
       });
-      function reveal() { state.hearShown[i] = true; render(); }
+      function reveal() {
+        state.hearShown[i] = true;
+        save("hear", w.id, state.hearInput[i].trim());
+        render();
+      }
 
       const body = [
         ...stepHeader(1, t().hearTitle),
@@ -299,7 +345,11 @@
           playButton(v.id, isStd ? p.hanzi : null, { noBadge: true, aria: `${t().play} ${letter}` }),
           picked ? null : el("button", {
             type: "button", class: "pick",
-            onclick: () => { state.pairPicked[i] = key; render(); }
+            onclick: () => {
+              state.pairPicked[i] = key;
+              save("pair", p.hanzi, key === "a" ? "standard:" + p.a.jp : "lazy:" + p.b.jp);
+              render();
+            }
           }, t().pairPickA)
         );
       });
@@ -344,7 +394,8 @@
             Object.assign(state, {
               step: 0, hearIdx: 0, pairIdx: 0, toneOn: null,
               hearInput: S.hear.map(() => ""), hearShown: S.hear.map(() => false),
-              readShown: S.read.map(() => false), pairPicked: S.pairs.map(() => null)
+              readShown: S.read.map(() => false), pairPicked: S.pairs.map(() => null),
+              session: Math.random().toString(36).slice(2, 10), sent: {}
             });
             render(true);
           }

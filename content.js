@@ -5,6 +5,10 @@
 window.SITE = {
   audioExt: "mp3",
 
+  // Paste the Google Apps Script web-app URL here to save answers to your Sheet.
+  // Leave it empty and the site works exactly the same, without saving anything.
+  saveEndpoint: "",
+
   // ── Step 1: hear it, write it down ─────────────────────────────
   // 諧音 entries are placeholders: replace them with real ones your students used.
   hear: [
@@ -87,7 +91,11 @@ window.COPY = {
 
     introLead: "完全不會廣東話？正好。",
     introBody: "這個網站讓你用幾分鐘試試看：一個你聽得到的聲音，用你熟悉的文字系統，到底寫不寫得出來。",
-    introNote: "請開聲音或戴耳機。你的答案只會留在你的手機上，不會被傳送或記錄。",
+    introNote: "請開聲音或戴耳機。",
+    introNoteLocal: "你的答案只會留在你的手機上，不會被傳送或記錄。",
+    levelQ: "你會說廣東話嗎？（可不填）",
+    levels: { none: "完全不會", some: "會一點", fluent: "會說" },
+    consent: "允許匿名保存我寫的答案和選擇，作為這個研究的展覽資料。不會記錄你的名字或任何身分資訊。",
     start: "開始",
 
     hearTitle: "聽完，寫下來",
@@ -142,7 +150,11 @@ window.COPY = {
 
     introLead: "Don't speak any Cantonese? Perfect.",
     introBody: "This takes a few minutes. You'll hear sounds and try to write them with the writing systems you already know, and find out where those systems break.",
-    introNote: "Turn your sound on or use headphones. Your answers stay on your phone. Nothing is sent or recorded.",
+    introNote: "Turn your sound on or use headphones.",
+    introNoteLocal: "Your answers stay on your phone. Nothing is sent or recorded.",
+    levelQ: "Do you speak Cantonese? (optional)",
+    levels: { none: "Not at all", some: "A little", fluent: "Yes" },
+    consent: "Let my written answers and choices be saved anonymously as exhibition data for this research. Your name and identity are not recorded.",
     start: "Start",
 
     hearTitle: "Hear it, write it down",
