@@ -29,6 +29,7 @@
       upload: "上傳",
       uploading: "上傳中…",
       reupload: "再上傳一次",
+      showJp: "顯示粵拼",
       quiet: "好像沒錄到聲音，要不要再錄一次？",
       uploadAnyway: "還是上傳",
       saved: "已儲存",
@@ -68,6 +69,7 @@
       upload: "Upload",
       uploading: "Uploading…",
       reupload: "Upload again",
+      showJp: "Show Jyutping",
       quiet: "This sounds empty. Record it again?",
       uploadAnyway: "Upload anyway",
       saved: "Saved",
@@ -103,7 +105,8 @@
     consentResearch: false,
     formError: false,
     items: {},       // key -> { blob, url, mime, status }
-    done: JSON.parse(store.get("rec-done") || "{}")
+    done: JSON.parse(store.get("rec-done") || "{}"),
+    showJp: store.get("rec-jp") === "1"
   };
   store.set("rec-code", state.code);
   const t = () => COPY[state.lang];
@@ -122,6 +125,16 @@
       n.append(k instanceof Node ? k : document.createTextNode(String(k)));
     }
     return n;
+  }
+
+  // "nei5 hou2" → nei<sup>5</sup> hou<sup>2</sup>
+  function jpEl(str) {
+    const span = el("span", { class: "rec-jp latin", lang: "yue-Latn" });
+    str.split(/(\d)/).forEach(part => {
+      if (/^\d$/.test(part)) span.append(el("sup", null, part));
+      else if (part) span.append(part);
+    });
+    return span;
   }
 
   // ── recording ──────────────────────────────────────────
@@ -195,7 +208,7 @@
       if (old?.url) URL.revokeObjectURL(old.url);
       stopLevel();
       const quiet = peak < QUIET_RMS || Date.now() - recStart < MIN_MS;
-      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet };
+      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp };
       recorder = null; recKey = null;
       render();
     };
@@ -228,7 +241,8 @@
     const it = state.items[key];
     if (!it || !S.saveEndpoint) return;
     it.status = "uploading"; render();
-    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36);
+    // "-jp" at the end of the upload_id = Jyutping was showing when this take was recorded.
+    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36) + (it.jpShown ? "-jp" : "");
     try {
       const data = await toBase64(it.blob);
       await fetch(S.saveEndpoint, {
@@ -354,7 +368,7 @@
         el("div", null,
           el("div", { class: "rec-word", lang: "zh-Hant" }, w.hanzi),
           w.take ? el("div", { class: "rec-take" }, w.take) : null,
-          state.lang === "zh" && w.gloss.zh === w.hanzi ? null : el("div", { class: "rec-gloss" }, g(w.gloss))),
+          state.showJp && w.jp ? jpEl(w.jp) : null),
         el("div", { class: "done-mark" + (state.done[w.key] ? " on" : ""), "aria-hidden": "true" }, "✓"),
         el("div", { class: "rec-actions" },
           el("button", {
@@ -376,7 +390,15 @@
     const n = list.filter(w => state.done[w.key]).length;
     return [
       state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
-      el("section", { class: "panel quiet" }, el("p", null, L.howTo)),
+      el("section", { class: "panel quiet" },
+        el("p", null, L.howTo),
+        el("label", { class: "toggle" },
+          el("input", {
+            type: "checkbox", role: "switch", checked: state.showJp,
+            onchange: e => { state.showJp = e.target.checked; store.set("rec-jp", state.showJp ? "1" : "0"); render(); }
+          }),
+          el("span", { class: "toggle-track", "aria-hidden": "true" }),
+          el("span", null, L.showJp))),
       el("section", { class: "panel" }, ...rows),
       n === list.length ? el("section", { class: "panel mirror" }, el("p", null, el("strong", null, L.allDone))) : null,
       el("p", { style: "margin-top:1rem" },

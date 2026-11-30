@@ -13,21 +13,21 @@ window.SITE = {
   // Contributors only see characters + meaning, never Jyutping, so they say it their own way.
   // `key` names the word in the file name and the Sheet; it doesn't describe how anyone says it.
   recordList: [
-    { key: "m4goi1", hanzi: "唔該", gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" } },
-    { key: "sik6faan6", hanzi: "食飯", gloss: { zh: "吃飯", en: "to eat (a meal)" } },
-    { key: "jyut6jyu5", hanzi: "粵語", gloss: { zh: "粵語", en: "Cantonese" } },
-    { key: "nei5hou2", twice: true, hanzi: "你好", gloss: { zh: "你好", en: "hello" } },
-    { key: "jat1cai4", hanzi: "一齊", gloss: { zh: "一起", en: "together" } },
-    { key: "leng3", hanzi: "靚", gloss: { zh: "漂亮", en: "pretty, good-looking" } },
-    { key: "ngo5", twice: true, hanzi: "我", gloss: { zh: "我", en: "I, me" } },
-    { key: "nei5", twice: true, hanzi: "你", gloss: { zh: "你", en: "you" } },
-    { key: "gwong2dung1waa2", twice: true, hanzi: "廣東話", gloss: { zh: "廣東話", en: "Cantonese (the language)" } },
-    { key: "si1", hanzi: "詩", gloss: { zh: "詩歌的詩", en: "poem" } },
-    { key: "si2", hanzi: "史", gloss: { zh: "歷史的史", en: "history" } },
-    { key: "si3", hanzi: "試", gloss: { zh: "嘗試的試", en: "to try" } },
-    { key: "si4", hanzi: "時", gloss: { zh: "時間的時", en: "time" } },
-    { key: "si5", hanzi: "市", gloss: { zh: "城市的市", en: "city" } },
-    { key: "si6", hanzi: "事", gloss: { zh: "事情的事", en: "matter" } }
+    { key: "m4goi1", jp: "m4 goi1", hanzi: "唔該", gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" } },
+    { key: "sik6faan6", jp: "sik6 faan6", hanzi: "食飯", gloss: { zh: "吃飯", en: "to eat (a meal)" } },
+    { key: "jyut6jyu5", jp: "jyut6 jyu5", hanzi: "粵語", gloss: { zh: "粵語", en: "Cantonese" } },
+    { key: "nei5hou2", jp: "nei5 hou2", twice: true, hanzi: "你好", gloss: { zh: "你好", en: "hello" } },
+    { key: "jat1cai4", jp: "jat1 cai4", hanzi: "一齊", gloss: { zh: "一起", en: "together" } },
+    { key: "leng3", jp: "leng3", hanzi: "靚", gloss: { zh: "漂亮", en: "pretty, good-looking" } },
+    { key: "ngo5", jp: "ngo5", twice: true, hanzi: "我", gloss: { zh: "我", en: "I, me" } },
+    { key: "nei5", jp: "nei5", twice: true, hanzi: "你", gloss: { zh: "你", en: "you" } },
+    { key: "gwong2dung1waa2", jp: "gwong2 dung1 waa2", twice: true, hanzi: "廣東話", gloss: { zh: "廣東話", en: "Cantonese (the language)" } },
+    { key: "si1", jp: "si1", hanzi: "詩", gloss: { zh: "詩歌的詩", en: "poem" } },
+    { key: "si2", jp: "si2", hanzi: "史", gloss: { zh: "歷史的史", en: "history" } },
+    { key: "si3", jp: "si3", hanzi: "試", gloss: { zh: "嘗試的試", en: "to try" } },
+    { key: "si4", jp: "si4", hanzi: "時", gloss: { zh: "時間的時", en: "time" } },
+    { key: "si5", jp: "si5", hanzi: "市", gloss: { zh: "城市的市", en: "city" } },
+    { key: "si6", jp: "si6", hanzi: "事", gloss: { zh: "事情的事", en: "matter" } }
   ],
 
   // ── Step 1: hear it, write it down ─────────────────────────────

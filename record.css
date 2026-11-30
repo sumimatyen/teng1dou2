@@ -39,3 +39,12 @@ main { padding-bottom: 3rem; }
 .rec-take { display: inline-block; margin: 0.15rem 0 0.1rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: #FFF7DA; color: var(--ink); font-size: var(--s-1); font-weight: 700; }
 .level { flex: 1; min-width: 6rem; height: 0.6rem; border-radius: 999px; background: var(--line); overflow: hidden; }
 .level-fill { display: block; height: 100%; width: 0; background: var(--jade); transition: width 0.05s linear; }
+.rec-jp { display: block; font-size: var(--s1); color: var(--ink-soft); margin-top: 0.15rem; }
+.rec-jp sup { font-size: 0.6em; color: var(--red); margin-left: 1px; }
+.toggle { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1rem; cursor: pointer; font-weight: 700; }
+.toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.toggle-track { position: relative; width: 2.75rem; height: 1.5rem; border-radius: 999px; background: var(--line); transition: background 0.15s ease; flex: none; }
+.toggle-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: 50%; background: #fff; transition: transform 0.15s ease; }
+.toggle input:checked + .toggle-track { background: var(--jade); }
+.toggle input:checked + .toggle-track::after { transform: translateX(1.25rem); }
+.toggle input:focus-visible + .toggle-track { outline: 3px solid var(--yellow); outline-offset: 2px; }
