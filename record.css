@@ -1,0 +1,38 @@
+/* Record page: builds on style.css */
+main { padding-bottom: 3rem; }
+.form-row { margin-bottom: 1.25rem; }
+.form-row label.text-label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+.form-row .field { margin: 0; }
+.consent + .consent { margin-top: 0.75rem; }
+.consent strong { color: var(--ink); }
+.code-box { margin-top: 1rem; padding: 0.9rem 1rem; background: #E3EEEA; border-radius: 6px; }
+.code-box b { font-family: var(--latin); font-size: 1.2em; letter-spacing: 0.06em; color: var(--jade-deep); }
+
+.rec-item { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem 1rem; align-items: center; }
+.rec-item + .rec-item { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.rec-word { font-family: var(--cjk); font-size: var(--s2); font-weight: 700; line-height: 1.2; }
+.rec-gloss { color: var(--ink-soft); font-size: 0.9em; }
+.rec-status { font-size: var(--s-1); color: var(--ink-soft); min-height: 1.4em; }
+.rec-status.ok { color: var(--jade); font-weight: 700; }
+.rec-status.err { color: var(--red); font-weight: 700; }
+.rec-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.rec-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0 1.1rem 0 0.9rem;
+  border-radius: 999px; border: 2px solid var(--red); background: var(--tile); color: var(--red);
+  font-weight: 700; cursor: pointer;
+}
+.rec-btn .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--red); }
+.rec-btn.is-recording { background: var(--red); color: #fff; }
+.rec-btn.is-recording .dot { background: #fff; border-radius: 2px; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.4; } }
+.small-btn {
+  min-height: 2.75rem; padding: 0 1rem; border-radius: 999px;
+  border: 2px solid var(--jade); background: var(--tile); color: var(--jade); font-weight: 700; cursor: pointer;
+}
+.small-btn.solid { background: var(--jade); color: #fff; }
+.small-btn[disabled], .rec-btn[disabled] { opacity: 0.4; cursor: default; }
+.rec-item audio { display: none; }
+.done-mark { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: #fff; font-weight: 700; }
+.done-mark.on { background: var(--jade); }
+.error-box { padding: 0.9rem 1rem; background: #FBE7E4; border-left: 4px solid var(--red); border-radius: 0 4px 4px 0; }

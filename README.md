@@ -16,6 +16,11 @@ Until a file exists, standard items use the phone's built-in Cantonese voice if 
 | 1 聽完寫低 | `m4goi1` `sik6faan6` `jyut6jyu5` |
 | 2 六個聲調 | `si1` `si2` `si3` `si4` `si5` `si6` |
 | 3 不靠注音 | `nei5hou2` `jat1cai4` `leng3` |
-| 4 聽唔聽到分別 | `ngo5` `o5` `nei5` `lei5` `gwong2` `gong2` |
+| 4 聽唔聽到分別 | `ngo5` `o5` `nei5` `lei5` `gwong2dung1waa2` `gong2dung1waa2` |
 
 18 clips total. Tip: record each standalone, leave ~0.3 s silence at each end, phone voice memo is fine.
+
+## Collecting recordings from other people
+`record.html` (not linked from the main site) lets contributors record each word on their phone.
+They see only characters and meanings, never Jyutping. Recordings go to the Drive folder
+"teng1dou2 recordings", with one row per clip in the Sheet's "recordings" tab (contributor code, group, place, consent).

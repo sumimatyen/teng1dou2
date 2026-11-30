@@ -9,6 +9,27 @@ window.SITE = {
   // Leave it empty and the site works exactly the same, without saving anything.
   saveEndpoint: "https://script.google.com/macros/s/AKfycbwMYG4DU-YbmB_vlbnOocaOFPLgk5wMnK9TX7FFKVSsGzRbBCSOuw6FRZpepy4X23PXoQ/exec",
 
+  // ── Record page (record.html): what contributors are asked to say ──
+  // Contributors only see characters + meaning, never Jyutping, so they say it their own way.
+  // `key` names the word in the file name and the Sheet; it doesn't describe how anyone says it.
+  recordList: [
+    { key: "m4goi1", hanzi: "唔該", gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" } },
+    { key: "sik6faan6", hanzi: "食飯", gloss: { zh: "吃飯", en: "to eat (a meal)" } },
+    { key: "jyut6jyu5", hanzi: "粵語", gloss: { zh: "粵語", en: "Cantonese" } },
+    { key: "nei5hou2", hanzi: "你好", gloss: { zh: "你好", en: "hello" } },
+    { key: "jat1cai4", hanzi: "一齊", gloss: { zh: "一起", en: "together" } },
+    { key: "leng3", hanzi: "靚", gloss: { zh: "漂亮", en: "pretty, good-looking" } },
+    { key: "ngo5", hanzi: "我", gloss: { zh: "我", en: "I, me" } },
+    { key: "nei5", hanzi: "你", gloss: { zh: "你", en: "you" } },
+    { key: "gwong2dung1waa2", hanzi: "廣東話", gloss: { zh: "廣東話", en: "Cantonese (the language)" } },
+    { key: "si1", hanzi: "詩", gloss: { zh: "詩歌的詩", en: "poem" } },
+    { key: "si2", hanzi: "史", gloss: { zh: "歷史的史", en: "history" } },
+    { key: "si3", hanzi: "試", gloss: { zh: "嘗試的試", en: "to try" } },
+    { key: "si4", hanzi: "時", gloss: { zh: "時間的時", en: "time" } },
+    { key: "si5", hanzi: "市", gloss: { zh: "城市的市", en: "city" } },
+    { key: "si6", hanzi: "事", gloss: { zh: "事情的事", en: "matter" } }
+  ],
+
   // ── Step 1: hear it, write it down ─────────────────────────────
   // 諧音 entries are placeholders: replace them with real ones your students used.
   hear: [
@@ -69,8 +90,8 @@ window.SITE = {
       a: { id: "nei5", jp: "nei5" }, b: { id: "lei5", jp: "lei5" }
     },
     {
-      hanzi: "廣", gloss: { zh: "廣（廣東話的廣）", en: "the 'Gwong' in Gwongdung (Canton)" },
-      a: { id: "gwong2", jp: "gwong2" }, b: { id: "gong2", jp: "gong2" }
+      hanzi: "廣東話", gloss: { zh: "廣東話", en: "Cantonese (the language)" },
+      a: { id: "gwong2dung1waa2", jp: "gwong2 dung1 waa2" }, b: { id: "gong2dung1waa2", jp: "gong2 dung1 waa2" }
     }
   ]
 };
@@ -93,8 +114,8 @@ window.COPY = {
     introBody: "這個網站讓你用幾分鐘試試看：一個你聽得到的聲音，用你熟悉的文字系統，到底寫不寫得出來。",
     introNote: "請開聲音或戴耳機。",
     introNoteLocal: "你的答案只會留在你的手機上，不會被傳送或記錄。",
-    levelQ: "你會說廣東話嗎？（可不填）",
-    levels: { none: "完全不會", some: "會一點", fluent: "會說" },
+    levelQ: "你和廣東話的關係？（可不填）",
+    levels: { none: "完全不會", learning: "正在學", native: "母語／會說，沒學過粵拼", nativeJp: "母語／會說，也會粵拼" },
     consent: "允許匿名保存我寫的答案和選擇，作為這個研究的展覽資料。不會記錄你的名字或任何身分資訊。",
     start: "開始",
 
@@ -193,8 +214,8 @@ window.COPY = {
     introBody: "This takes a few minutes. You'll hear sounds and try to write them with the writing systems you already know, and find out where those systems break.",
     introNote: "Turn your sound on or use headphones.",
     introNoteLocal: "Your answers stay on your phone. Nothing is sent or recorded.",
-    levelQ: "Do you speak Cantonese? (optional)",
-    levels: { none: "Not at all", some: "A little", fluent: "Yes" },
+    levelQ: "How well do you know Cantonese? (optional)",
+    levels: { none: "Not at all", learning: "Learning it", native: "Native/fluent, never learned Jyutping", nativeJp: "Native/fluent, and I know Jyutping" },
     consent: "Let my written answers and choices be saved anonymously as exhibition data for this research. Your name and identity are not recorded.",
     start: "Start",
 

@@ -1,0 +1,345 @@
+(() => {
+  "use strict";
+  const S = window.SITE;
+
+  const COPY = {
+    zh: {
+      title: "錄音收集",
+      langBtn: "EN",
+      introTitle: "幫忙錄幾個詞",
+      introBody: "這些錄音會放在「聽得到，寫不出」展覽網站上，讓觀眾聽到不同的人怎麼說同一個詞。每個詞只要一兩秒，請用你平常說話的方式唸，不用刻意「標準」。",
+      groupQ: "你是：",
+      groups: { native: "廣東話母語者", learner: "正在學廣東話", other: "其他" },
+      originQ: "你在哪裡長大？（可不填，會和錄音一起顯示）",
+      originPh: "例如：香港、廣州、澳門、吉隆坡",
+      consentPublic: "我同意這些錄音在展覽網站上公開播放。網站不會顯示我的名字，只會顯示代號和我填的地區。",
+      consentResearch: "我也同意這些錄音和資料用於陳巽熙的研究（可不勾）。",
+      required: "請先勾選第一個同意項目。",
+      yourCode: "你的代號",
+      codeNote: "如果之後想撤回錄音，把這個代號告訴陳巽熙就可以。",
+      start: "開始錄音",
+      micHelp: "第一次按錄音時，瀏覽器會詢問麥克風權限，請按允許。",
+      record: "錄音",
+      stop: "停止",
+      listen: "聽一次",
+      redo: "重錄",
+      upload: "上傳",
+      uploading: "上傳中…",
+      saved: "已儲存",
+      sent: "已送出",
+      failed: "上傳失敗，請再試一次",
+      count: (n, t) => `已完成 ${n} / ${t}`,
+      micDenied: "沒有麥克風權限。請在瀏覽器設定裡允許這個網站使用麥克風，然後重新整理頁面。",
+      noRecorder: "這個瀏覽器不支援錄音。請改用手機上的 Chrome 或 Safari。",
+      noEndpoint: "這個頁面還沒連到儲存位置，錄音不會被保存。",
+      allDone: "全部完成，謝謝你！可以直接關掉這個頁面。",
+      back: "修改基本資料",
+      newPerson: "換另一個人錄（產生新代號）"
+    },
+    en: {
+      title: "Recording collection",
+      langBtn: "中",
+      introTitle: "Record a few words",
+      introBody: "These recordings go on the 'Heard it, can't write it' exhibition site, so visitors can hear different people saying the same word. Each word takes a second or two. Say it the way you normally would; don't try to sound 'standard'.",
+      groupQ: "You are:",
+      groups: { native: "A native Cantonese speaker", learner: "Learning Cantonese", other: "Other" },
+      originQ: "Where did you grow up? (optional, shown with your recordings)",
+      originPh: "e.g. Hong Kong, Guangzhou, Macau, Kuala Lumpur",
+      consentPublic: "I agree that these recordings can be played publicly on the exhibition site. My name won't be shown, only a code and the place I enter.",
+      consentResearch: "I also agree that these recordings and details can be used in Vera Chan's research (optional).",
+      required: "Please tick the first consent box first.",
+      yourCode: "Your code",
+      codeNote: "To withdraw your recordings later, send this code to Vera Chan.",
+      start: "Start recording",
+      micHelp: "The first time you press record, your browser will ask for the microphone. Please allow it.",
+      record: "Record",
+      stop: "Stop",
+      listen: "Play back",
+      redo: "Redo",
+      upload: "Upload",
+      uploading: "Uploading…",
+      saved: "Saved",
+      sent: "Sent",
+      failed: "Upload failed, please try again",
+      count: (n, t) => `${n} of ${t} done`,
+      micDenied: "No microphone permission. Allow this site to use the microphone in your browser settings, then reload the page.",
+      noRecorder: "This browser can't record audio. Please use Chrome or Safari on your phone.",
+      noEndpoint: "This page isn't connected to storage yet, so recordings won't be saved.",
+      allDone: "All done, thank you! You can close this page.",
+      back: "Edit your details",
+      newPerson: "Someone else is recording (new code)"
+    }
+  };
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const newCode = () => {
+    const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    let c = ""; for (let i = 0; i < 5; i++) c += a[Math.floor(Math.random() * a.length)];
+    return c;
+  };
+
+  const state = {
+    lang: store.get("lang") === "en" ? "en" : "zh",
+    phase: "form",
+    code: store.get("rec-code") || newCode(),
+    group: store.get("rec-group") || "",
+    origin: store.get("rec-origin") || "",
+    consentPublic: false,
+    consentResearch: false,
+    formError: false,
+    items: {},       // key -> { blob, url, mime, status }
+    done: JSON.parse(store.get("rec-done") || "{}")
+  };
+  store.set("rec-code", state.code);
+  const t = () => COPY[state.lang];
+  const g = x => x[state.lang];
+
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) {
+      if (k == null || k === false) continue;
+      n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    }
+    return n;
+  }
+
+  // ── recording ──────────────────────────────────────────
+  const MAX_MS = 6000;
+  let stream = null, recorder = null, recKey = null, stopTimer = null;
+
+  function pickMime() {
+    if (!window.MediaRecorder) return null;
+    for (const m of ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"]) {
+      if (MediaRecorder.isTypeSupported?.(m)) return m;
+    }
+    return "";
+  }
+  const extFor = mime => (/mp4|aac|m4a/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : "webm");
+
+  async function ensureStream() {
+    if (stream) return stream;
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } });
+    return stream;
+  }
+
+  async function startRec(key) {
+    if (recorder) stopRec();
+    let s;
+    try { s = await ensureStream(); }
+    catch (e) { state.micError = true; render(); return; }
+    const mime = pickMime();
+    const chunks = [];
+    recorder = new MediaRecorder(s, mime ? { mimeType: mime } : undefined);
+    recKey = key;
+    recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const type = recorder?.mimeType || mime || "audio/webm";
+      const blob = new Blob(chunks, { type });
+      const old = state.items[key];
+      if (old?.url) URL.revokeObjectURL(old.url);
+      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready" };
+      recorder = null; recKey = null;
+      render();
+    };
+    recorder.start();
+    stopTimer = setTimeout(stopRec, MAX_MS);
+    render();
+  }
+  function stopRec() {
+    clearTimeout(stopTimer);
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+  }
+
+  function playBack(key) {
+    const it = state.items[key];
+    if (!it) return;
+    new Audio(it.url).play().catch(() => {});
+  }
+
+  // ── upload ─────────────────────────────────────────────
+  function toBase64(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(",")[1] || "");
+      r.onerror = rej;
+      r.readAsDataURL(blob);
+    });
+  }
+
+  async function upload(key) {
+    const it = state.items[key];
+    if (!it || !S.saveEndpoint) return;
+    it.status = "uploading"; render();
+    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36);
+    try {
+      const data = await toBase64(it.blob);
+      await fetch(S.saveEndpoint, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          type: "audio", uploadId, contributor: state.code, group: state.group,
+          origin: state.origin.slice(0, 40), consentPublic: state.consentPublic,
+          consentResearch: state.consentResearch, word: key,
+          mime: it.mime, ext: extFor(it.mime), data
+        })
+      });
+      // The POST reply can't be read, so ask the script whether the file arrived.
+      it.status = (await confirmSaved(uploadId)) ? "saved" : "sent";
+      state.done[key] = true;
+      store.set("rec-done", JSON.stringify(state.done));
+    } catch (e) {
+      it.status = "failed";
+    }
+    render();
+  }
+
+  async function confirmSaved(uploadId) {
+    for (let i = 0; i < 4; i++) {
+      await new Promise(r => setTimeout(r, 1500));
+      try {
+        const r = await fetch(S.saveEndpoint + "?check=" + encodeURIComponent(uploadId));
+        const j = await r.json();
+        if (j.saved) return true;
+      } catch (e) { return false; } // can't read the reply: treat as sent, unconfirmed
+    }
+    return false;
+  }
+
+  // ── views ──────────────────────────────────────────────
+  const stage = document.getElementById("stage");
+  const langBtn = document.getElementById("langBtn");
+  const countLabel = document.getElementById("countLabel");
+
+  function formView() {
+    const L = t();
+    return [
+      !S.saveEndpoint ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.noEndpoint) : null,
+      el("section", { class: "panel" },
+        el("h1", { style: "font-size:var(--s2)" }, L.introTitle),
+        el("p", null, L.introBody)
+      ),
+      el("section", { class: "panel" },
+        el("fieldset", { class: "choice" },
+          el("legend", null, L.groupQ),
+          el("div", { class: "chips" }, ...Object.entries(L.groups).map(([k, label]) =>
+            el("button", {
+              type: "button", class: "chip" + (state.group === k ? " is-on" : ""),
+              "aria-pressed": state.group === k ? "true" : "false",
+              onclick: () => { state.group = k; store.set("rec-group", k); render(); }
+            }, label)))
+        ),
+        el("div", { class: "form-row" },
+          el("label", { class: "text-label", for: "origin" }, L.originQ),
+          el("input", {
+            id: "origin", class: "field", type: "text", maxlength: "40", value: state.origin,
+            placeholder: L.originPh, autocomplete: "off",
+            oninput: e => { state.origin = e.target.value; store.set("rec-origin", e.target.value); }
+          })
+        ),
+        el("label", { class: "consent" },
+          el("input", { type: "checkbox", checked: state.consentPublic, onchange: e => { state.consentPublic = e.target.checked; state.formError = false; } }),
+          el("span", null, el("strong", null, L.consentPublic))),
+        el("label", { class: "consent" },
+          el("input", { type: "checkbox", checked: state.consentResearch, onchange: e => { state.consentResearch = e.target.checked; } }),
+          el("span", null, L.consentResearch)),
+        el("div", { class: "code-box" },
+          el("div", null, L.yourCode, "：", el("b", null, state.code)),
+          el("div", { class: "muted" }, L.codeNote)),
+        state.formError ? el("p", { class: "rec-status err", style: "margin-top:1rem" }, L.required) : null,
+        el("p", { style: "margin-top:1.25rem" },
+          el("button", {
+            type: "button", class: "btn solid wide",
+            onclick: () => {
+              if (!state.consentPublic) { state.formError = true; render(); return; }
+              state.phase = "record"; render(true);
+            }
+          }, L.start)),
+        el("p", { class: "muted" }, L.micHelp),
+        el("p", null, el("button", {
+          type: "button", class: "small-btn",
+          onclick: () => {
+            state.code = newCode(); state.done = {}; state.items = {};
+            state.group = ""; state.origin = ""; state.consentPublic = false; state.consentResearch = false;
+            store.set("rec-code", state.code); store.set("rec-done", "{}");
+            store.set("rec-group", ""); store.set("rec-origin", "");
+            render(true);
+          }
+        }, L.newPerson))
+      )
+    ];
+  }
+
+  function recordView() {
+    const L = t();
+    if (!pickMime() && pickMime() !== "") return [el("div", { class: "error-box" }, L.noRecorder)];
+    const list = S.recordList;
+    const rows = list.map(w => {
+      const it = state.items[w.key];
+      const recording = recKey === w.key;
+      const busy = it?.status === "uploading";
+      let status = "", cls = "rec-status";
+      if (it?.status === "uploading") status = L.uploading;
+      else if (it?.status === "saved") { status = L.saved; cls += " ok"; }
+      else if (it?.status === "sent") { status = L.sent; cls += " ok"; }
+      else if (it?.status === "failed") { status = L.failed; cls += " err"; }
+      else if (state.done[w.key]) { status = L.saved; cls += " ok"; }
+      const uploaded = it && (it.status === "saved" || it.status === "sent");
+
+      return el("div", { class: "rec-item" },
+        el("div", null,
+          el("div", { class: "rec-word", lang: "zh-Hant" }, w.hanzi),
+          state.lang === "zh" && w.gloss.zh === w.hanzi ? null : el("div", { class: "rec-gloss" }, g(w.gloss))),
+        el("div", { class: "done-mark" + (state.done[w.key] ? " on" : ""), "aria-hidden": "true" }, "✓"),
+        el("div", { class: "rec-actions" },
+          el("button", {
+            type: "button", class: "rec-btn" + (recording ? " is-recording" : ""),
+            disabled: busy || (recKey && !recording) ? true : null,
+            onclick: () => (recording ? stopRec() : startRec(w.key))
+          }, el("span", { class: "dot", "aria-hidden": "true" }), recording ? L.stop : (it ? L.redo : L.record)),
+          it && !recording ? el("button", { type: "button", class: "small-btn", onclick: () => playBack(w.key) }, L.listen) : null,
+          it && !recording && !uploaded ? el("button", {
+            type: "button", class: "small-btn solid", disabled: busy || !S.saveEndpoint ? true : null,
+            onclick: () => upload(w.key)
+          }, L.upload) : null,
+          el("span", { class: cls, "aria-live": "polite" }, status)
+        )
+      );
+    });
+    const n = list.filter(w => state.done[w.key]).length;
+    return [
+      state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
+      el("section", { class: "panel" }, ...rows),
+      n === list.length ? el("section", { class: "panel mirror" }, el("p", null, el("strong", null, L.allDone))) : null,
+      el("p", { style: "margin-top:1rem" },
+        el("button", { type: "button", class: "btn ghost", onclick: () => { stopRec(); state.phase = "form"; render(true); } }, L.back))
+    ];
+  }
+
+  function render(moveFocus) {
+    const L = t();
+    document.documentElement.lang = state.lang === "zh" ? "zh-Hant-TW" : "en";
+    document.title = L.title;
+    document.getElementById("barTitle").textContent = L.title;
+    langBtn.textContent = L.langBtn;
+    const n = S.recordList.filter(w => state.done[w.key]).length;
+    countLabel.textContent = state.phase === "record" ? L.count(n, S.recordList.length) : "";
+    stage.replaceChildren(...(state.phase === "form" ? formView() : recordView()).filter(Boolean));
+    if (moveFocus) { stage.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
+  }
+
+  langBtn.addEventListener("click", () => {
+    state.lang = state.lang === "zh" ? "en" : "zh";
+    store.set("lang", state.lang);
+    render();
+  });
+  render();
+})();
