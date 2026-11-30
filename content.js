@@ -118,7 +118,7 @@ window.COPY = {
     readTitle: "不靠注音讀讀看",
     readBody: "這裡只給粵拼。先試著自己唸出來，再按播放對照。",
     readTry: "唸完了，聽聽看",
-    readNote: "香港的學生學中文，一般不用任何拼音或注音：字是一個一個看著、聽著學會的。大多數香港人其實也看不懂粵拼。",
+    readNote: "香港的學生學中文，一般不用任何拼音或注音：字是一個一個看著、聽著學會的。",
 
     pairTitle: "聽得出分別嗎？",
     pairBody: "下面兩個錄音是同一個字。你覺得哪一個才是「正確」的？",
@@ -127,7 +127,48 @@ window.COPY = {
     pairLazy: "常被叫做懶音",
     pairReveal: "兩個都是廣東話。",
     pairExplain: (std, lazy) => `${std} 是電台、電視採用的「標準」讀法，${lazy} 常被批評為「懶音」。但很多以廣東話為母語的人日常就是這樣說，而且一聽就懂。`,
-    pairQuestion: "你剛才沒辦法判斷，母語者其實也不一定分辨得出。那麼，是誰決定哪一個才算「對」的？",
+    pairQuestion: "你剛才大概判斷不出來。但對母語者來說，兩種說法都聽得懂。那麼，是誰決定哪一個才算「對」的？",
+
+    // 「換成台灣呢？」 cards: one per step, mirroring the Cantonese experience in Taiwanese schooling
+    mirrorTitle: "換成台灣呢？",
+    mirror: {
+      hear: {
+        q: "小時候學英文，你有沒有在單字旁邊寫注音或國字？像把 thank you 寫成「三Q」。",
+        opts: { often: "有，常常", some: "寫過幾次", never: "沒有", banned: "老師不准" },
+        note: "我們都會先用熟悉的文字去抓陌生的聲音。有的老師覺得這是偷懶，有的覺得這是起點。教台灣人粵語的老師，也常遇到學生用注音、諧音記音：該禁止，還是該利用？"
+      },
+      tones: {
+        q: "台語和客語的聲調也比國語多。你會說台語或客語嗎？是怎麼學的？",
+        opts: { home: "在家裡聽會的", school: "在學校本土語課學的", both: "兩種都有", no: "不太會" },
+        note: "在家聽會的人，通常說得出聲調，卻說不出規則；在課堂上學的人，先背規則，再練耳朵。在台灣學粵語的人，幾乎只能走第二條路。"
+      },
+      read: {
+        q: "很多台灣學生在國小的本土語課上學過台羅或客語拼音。你現在還看得懂嗎？",
+        opts: { yes: "看得懂", forgot: "學過但忘了", never: "沒學過" },
+        note: "拼音系統通常是寫給學習者的，不是給母語者的：大多數香港人看不懂粵拼，很多會說台語的人也不讀台羅。那麼，用拼音來定義「正確發音」，用的是誰的標準？"
+      },
+      pairs: {
+        q: "ㄓㄔㄕ 不捲舌、ㄣ ㄥ 不分，常被說成「台灣國語」。你有被糾正過嗎？",
+        opts: { me: "我被糾正過", others: "我糾正過別人", both: "兩種都有", none: "都沒有" },
+        note: "香港的「懶音」和台灣的「台灣國語」很像：標準由廣播和學校定下來，大多數人日常卻不完全那樣說。再往前一點，台灣有一段時間，學生在學校說台語還會被處罰。"
+      }
+    },
+
+    teachTitle: "誰可以教？教什麼？",
+    teachBody: "最後兩個問題，沒有標準答案。",
+    teach: [
+      {
+        key: "qualified",
+        q: "一位外國朋友想學中文，請你教他。你覺得自己有資格嗎？",
+        opts: { native: "有，我會說就能教", method: "要先學過怎麼教", cert: "要有證照才算", no: "我不適合教" }
+      },
+      {
+        key: "swear",
+        q: "他說最想先學的是髒話。你會教嗎？",
+        opts: { yes: "會，那也是語言的一部分", depends: "看情況", no: "不會" }
+      }
+    ],
+    teachNote: "這兩個問題，正是在台灣教粵語的人常遇到的：會說就能教嗎？要不要教粗口？要教「標準」的香港廣播腔，還是大家實際在說的粵語？這個研究想問的，是這些選擇背後的語言觀。",
 
     endTitle: "誰決定哪個音才算「對」？",
     endBody: "這個網站是一個研究的一部分：在台灣教粵語的人，怎麼處理「標準」、「懶音」、要不要教粗口這些問題，背後又有什麼樣的語言意識形態。",
@@ -177,7 +218,7 @@ window.COPY = {
     readTitle: "Read it without zhuyin",
     readBody: "Only Jyutping is shown. Try saying it out loud first, then press play to check.",
     readTry: "Done, let me hear it",
-    readNote: "Hong Kong students usually learn Chinese without any romanization or zhuyin: characters are learned one by one, by sight and sound. Most people in Hong Kong can't read Jyutping either.",
+    readNote: "Hong Kong students usually learn Chinese without any romanization or zhuyin: characters are learned one by one, by sight and sound.",
 
     pairTitle: "Can you hear the difference?",
     pairBody: "Both recordings below are the same word. Which one do you think is 'correct'?",
@@ -186,7 +227,47 @@ window.COPY = {
     pairLazy: "Often called 'lazy'",
     pairReveal: "Both are Cantonese.",
     pairExplain: (std, lazy) => `${std} is the 'standard' broadcast pronunciation; ${lazy} is often criticized as 'lazy sound'. But many native speakers say it this way every day, and everyone understands it.`,
-    pairQuestion: "You couldn't tell, and native speakers often can't either. So who decides which one counts as 'right'?",
+    pairQuestion: "You probably couldn't tell. To native speakers, both are perfectly understandable. So who decides which one counts as 'right'?",
+
+    mirrorTitle: "And in Taiwan?",
+    mirror: {
+      hear: {
+        q: "When you first learned English (or another language), did you write words out in zhuyin or Chinese characters? Like writing 'thank you' as 三Q.",
+        opts: { often: "Yes, a lot", some: "A few times", never: "No", banned: "My teacher didn't allow it" },
+        note: "Everyone first catches unfamiliar sounds with a script they already know. Some teachers call it lazy, others call it a starting point. Teachers of Cantonese in Taiwan face the same question when students note sounds in zhuyin or soundalikes: ban it, or use it?"
+      },
+      tones: {
+        q: "Taiwanese Hokkien and Hakka also have more tones than Mandarin. Do you speak either? How did you learn?",
+        opts: { home: "Picked it up at home", school: "In school language classes", both: "Both", no: "Not really" },
+        note: "People who learn at home can produce the tones but rarely state the rules. People who learn in class memorize the rules first, then train their ears. In Taiwan, Cantonese can almost only be learned the second way."
+      },
+      read: {
+        q: "Many students in Taiwan learn a romanization for Hokkien or Hakka in primary school. Could you still read it now?",
+        opts: { yes: "Yes", forgot: "Learned it, forgot it", never: "Never learned it" },
+        note: "Romanizations are usually written for learners, not native speakers: most people in Hong Kong can't read Jyutping, and many Hokkien speakers don't read its romanization either. So when romanization defines 'correct' pronunciation, whose standard is that?"
+      },
+      pairs: {
+        q: "In Taiwan, not curling the tongue on zh/ch/sh, or merging -n and -ng, gets called 'Taiwanese Mandarin'. Have you been corrected for it?",
+        opts: { me: "I've been corrected", others: "I've corrected others", both: "Both", none: "Neither" },
+        note: "Hong Kong's 'lazy sounds' and 'Taiwanese Mandarin' work the same way: broadcasters and schools set the standard, while most people don't fully speak that way. Further back, there was a period when students in Taiwan were punished for speaking Hokkien at school."
+      }
+    },
+
+    teachTitle: "Who can teach, and what?",
+    teachBody: "Two last questions. There's no right answer.",
+    teach: [
+      {
+        key: "qualified",
+        q: "A friend from abroad wants you to teach them your first language. Do you think you're qualified?",
+        opts: { native: "Yes, if I speak it I can teach it", method: "Only after learning how to teach", cert: "Only with a certificate", no: "I'm not the right person" }
+      },
+      {
+        key: "swear",
+        q: "They say the first thing they want to learn is swear words. Would you teach them?",
+        opts: { yes: "Yes, that's part of the language", depends: "Depends", no: "No" }
+      }
+    ],
+    teachNote: "These are exactly the questions people teaching Cantonese in Taiwan run into: does speaking it mean you can teach it? Should swear words be taught? Should learners get 'standard' Hong Kong broadcast Cantonese, or the Cantonese people actually speak? This research asks what views of language sit behind those choices.",
 
     endTitle: "Who decides which sound is 'right'?",
     endBody: "This site is part of a research project on people who teach Cantonese in Taiwan: how they handle 'standard' pronunciation, 'lazy sounds', and whether to teach swear words, and the language ideologies behind those choices.",

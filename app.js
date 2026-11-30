@@ -22,10 +22,12 @@
     level: "",
     consent: true,
     session: Math.random().toString(36).slice(2, 10),
-    sent: {}
+    sent: {},
+    mirror: {},
+    teach: {}
   };
-  const STEPS = ["intro", "hear", "tones", "read", "pairs", "end"];
-  const NUMBERED = 4; // steps 1–4 carry a number
+  const STEPS = ["intro", "hear", "tones", "read", "pairs", "teach", "end"];
+  const NUMBERED = 5; // steps 1–5 carry a number
 
   const t = () => C[state.lang];
 
@@ -163,6 +165,37 @@
     return [el("span", { class: "step-no", "aria-hidden": "true" }, n), el("h2", null, title)];
   }
 
+  // A question with tap-to-answer chips. Saves the pick; the parent decides what to reveal.
+  function choice(q, opts, picked, onPick) {
+    return el("fieldset", { class: "choice" },
+      el("legend", null, q),
+      el("div", { class: "chips" },
+        ...Object.entries(opts).map(([k, label]) =>
+          el("button", {
+            type: "button",
+            class: "chip" + (picked === k ? " is-on" : ""),
+            "aria-pressed": picked === k ? "true" : "false",
+            onclick: () => onPick(k)
+          }, label))
+      )
+    );
+  }
+
+  // 「換成台灣呢？」 card at the foot of steps 1–4
+  function mirrorCard(key) {
+    const m = t().mirror[key];
+    const picked = state.mirror[key];
+    return el("section", { class: "panel mirror" },
+      el("h3", null, t().mirrorTitle),
+      choice(m.q, m.opts, picked, k => {
+        state.mirror[key] = k;
+        save("mirror", key, k);
+        render();
+      }),
+      picked ? el("p", { class: "mirror-note reveal" }, m.note) : null
+    );
+  }
+
   const views = {
     intro() {
       return [
@@ -242,7 +275,7 @@
             : null
         ));
       }
-      return [el("section", { class: "panel" }, body)];
+      return [el("section", { class: "panel" }, body), mirrorCard("hear")];
     },
 
     tones() {
@@ -299,7 +332,7 @@
         el("p", null, t().toneBody),
         svg, glossLine, status,
         el("div", { class: "note" }, t().toneNote)
-      )];
+      ), mirrorCard("tones")];
     },
 
     read() {
@@ -324,7 +357,8 @@
       });
       return [
         el("section", { class: "panel" }, ...stepHeader(3, t().readTitle), el("p", null, t().readBody), ...rows),
-        el("section", { class: "panel quiet" }, el("p", null, t().readNote))
+        el("section", { class: "panel quiet" }, el("p", null, t().readNote)),
+        mirrorCard("read")
       ];
     },
 
@@ -380,7 +414,22 @@
         if (r.includes("missing")) missingNote.textContent = t().missing;
       });
       body.push(missingNote);
-      return [el("section", { class: "panel" }, body)];
+      return [el("section", { class: "panel" }, body), mirrorCard("pairs")];
+    },
+
+    teach() {
+      const qs = t().teach;
+      const allDone = qs.every(q => state.teach[q.key]);
+      return [el("section", { class: "panel" },
+        ...stepHeader(5, t().teachTitle),
+        el("p", null, t().teachBody),
+        ...qs.map(q => choice(q.q, q.opts, state.teach[q.key], k => {
+          state.teach[q.key] = k;
+          save("teach", q.key, k);
+          render();
+        })),
+        allDone ? el("div", { class: "note reveal" }, t().teachNote) : null
+      )];
     },
 
     end() {
@@ -395,7 +444,8 @@
               step: 0, hearIdx: 0, pairIdx: 0, toneOn: null,
               hearInput: S.hear.map(() => ""), hearShown: S.hear.map(() => false),
               readShown: S.read.map(() => false), pairPicked: S.pairs.map(() => null),
-              session: Math.random().toString(36).slice(2, 10), sent: {}
+              session: Math.random().toString(36).slice(2, 10), sent: {},
+              mirror: {}, teach: {}
             });
             render(true);
           }

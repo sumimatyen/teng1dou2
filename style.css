@@ -191,6 +191,17 @@ p:last-child { margin-bottom: 0; }
 .pair-opt .play { justify-content: center; padding: 0 1rem; }
 .std-label { font-size: var(--s-1); color: var(--ink-soft); min-height: 1.4em; }
 
+/* ── 「換成台灣呢？」 and step 5 choices ── */
+.panel.mirror { border-top-color: var(--yellow); }
+.panel.mirror h3 { margin: 0 0 0.75rem; font-size: var(--s1); color: var(--jade-deep); }
+.choice { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+.choice:last-child { margin-bottom: 0; }
+.choice legend { padding: 0; margin-bottom: 0.75rem; font-weight: 700; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips .chip { margin: 0; font-size: 0.95em; }
+.chips .chip:hover { border-color: var(--jade); }
+.mirror-note { margin-top: 1rem; color: var(--ink-soft); }
+
 /* ── end ── */
 .end-q { font-size: var(--s2); font-weight: 700; line-height: 1.35; }
 .credit { margin-top: var(--s2); font-size: var(--s-1); color: var(--ink-soft); }
