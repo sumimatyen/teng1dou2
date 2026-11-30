@@ -152,14 +152,18 @@
 
   async function ensureStream() {
     if (stream) return stream;
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false } });
+    // Browser defaults (auto gain on): turning auto gain off made some phones record almost nothing.
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     return stream;
   }
 
   // Level check: track the loudest moment while recording, so near-silent or tiny clips get flagged.
-  // Loudness of the loudest 50 ms window (RMS). Room hiss sits well under 0.01 (-40 dBFS);
-  // speech into a phone is usually 0.03–0.3. Auto gain is off so hiss isn't boosted to look like speech.
-  const QUIET_RMS = 0.01;
+  // Empty-clip check, robust to auto gain: speech makes the loudest 50 ms windows much louder
+  // than the quietest ones; silence or steady room hiss stays flat. Flag the clip when the
+  // loudest window is under ~2.5x the quiet floor, or when it is near digital silence.
+  const MIN_PEAK = 0.004;
+  const MIN_CONTRAST = 2.5;
+  let levels = [];
   const MIN_MS = 300;
   let audioCtx = null, analyser = null, levelTimer = null, peak = 0, recStart = 0;
 
@@ -172,18 +176,33 @@
       analyser.fftSize = 1024;
       src.connect(analyser);
       const buf = new Float32Array(analyser.fftSize);
-      peak = 0;
+      peak = 0; levels = [];
       levelTimer = setInterval(() => {
         analyser.getFloatTimeDomainData(buf);
         let sum = 0;
         for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
         const rms = Math.sqrt(sum / buf.length);
         if (rms > peak) peak = rms;
+        levels.push(rms);
         const bar = document.querySelector(".level-fill");
         if (bar) bar.style.width = Math.min(100, Math.round(rms * 600)) + "%";
       }, 50);
     } catch (e) { analyser = null; peak = 1; } // can't measure: don't block anyone
   }
+  function isQuiet() {
+    if (!levels.length) return peak < MIN_PEAK; // couldn't measure (peak was set to 1 → not quiet)
+    const sorted = levels.slice().sort((a, b) => a - b);
+    const floor = sorted[Math.floor(sorted.length * 0.2)] || 0;
+    if (peak < MIN_PEAK) return true;
+    return floor > 0 && peak / floor < MIN_CONTRAST;
+  }
+
+  // iPhones route playback to the quiet earpiece while the mic is open, so release it after each take.
+  function releaseMic() {
+    try { stream?.getTracks().forEach(t => t.stop()); } catch (e) {}
+    stream = null;
+  }
+
   function stopLevel() {
     clearInterval(levelTimer); levelTimer = null;
     analyser = null;
@@ -207,7 +226,8 @@
       const old = state.items[key];
       if (old?.url) URL.revokeObjectURL(old.url);
       stopLevel();
-      const quiet = peak < QUIET_RMS || Date.now() - recStart < MIN_MS;
+      releaseMic();
+      const quiet = isQuiet() || Date.now() - recStart < MIN_MS;
       state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp };
       recorder = null; recKey = null;
       render();
