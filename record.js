@@ -28,6 +28,7 @@
       redo: "重錄",
       upload: "上傳",
       uploading: "上傳中…",
+      reupload: "再上傳一次",
       saved: "已儲存",
       sent: "已送出",
       failed: "上傳失敗，請再試一次",
@@ -64,6 +65,7 @@
       redo: "Redo",
       upload: "Upload",
       uploading: "Uploading…",
+      reupload: "Upload again",
       saved: "Saved",
       sent: "Sent",
       failed: "Upload failed, please try again",
@@ -200,8 +202,10 @@
       });
       // The POST reply can't be read, so ask the script whether the file arrived.
       it.status = (await confirmSaved(uploadId)) ? "saved" : "sent";
-      state.done[key] = true;
-      store.set("rec-done", JSON.stringify(state.done));
+      if (it.status === "saved") {
+        state.done[key] = true;
+        store.set("rec-done", JSON.stringify(state.done));
+      }
     } catch (e) {
       it.status = "failed";
     }
@@ -298,10 +302,11 @@
       let status = "", cls = "rec-status";
       if (it?.status === "uploading") status = L.uploading;
       else if (it?.status === "saved") { status = L.saved; cls += " ok"; }
-      else if (it?.status === "sent") { status = L.sent; cls += " ok"; }
+      else if (it?.status === "sent") { status = L.sent; }
       else if (it?.status === "failed") { status = L.failed; cls += " err"; }
       else if (state.done[w.key]) { status = L.saved; cls += " ok"; }
-      const uploaded = it && (it.status === "saved" || it.status === "sent");
+      const uploaded = it && it.status === "saved";
+      const retry = it && (it.status === "sent" || it.status === "failed");
 
       return el("div", { class: "rec-item" },
         el("div", null,
@@ -319,7 +324,7 @@
           it && !recording && !uploaded ? el("button", {
             type: "button", class: "small-btn solid", disabled: busy || !S.saveEndpoint ? true : null,
             onclick: () => upload(w.key)
-          }, L.upload) : null,
+          }, retry ? L.reupload : L.upload) : null,
           el("span", { class: cls, "aria-live": "polite" }, status)
         )
       );
