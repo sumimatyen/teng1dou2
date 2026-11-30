@@ -1,0 +1,7 @@
+/* Transcribe page: builds on style.css + record.css */
+.answer-box { margin: 0.5rem 0 1.25rem; padding: 1rem; border-radius: 6px; background: #FFF7DA; border-left: 4px solid var(--yellow); }
+.answer-box .answer { margin-top: 0; }
+.jp-mid { font-size: var(--s1); color: var(--ink-soft); }
+.jp-mid sup { font-size: 0.6em; color: var(--red); margin-left: 1px; }
+.yours { color: var(--red); }
+.choice + .btn, .rec-status + .btn { margin-top: 0.5rem; }

@@ -24,3 +24,11 @@ Until a file exists, standard items use the phone's built-in Cantonese voice if 
 `record.html` (not linked from the main site) lets contributors record each word on their phone.
 They see only characters and meanings, never Jyutping. Recordings go to the Drive folder
 "teng1dou2 recordings", with one row per clip in the Sheet's "recordings" tab (contributor code, group, place, consent).
+
+## Transcription page
+`transcribe.html` plays the words in `transcribeList` (content.js) and asks people to write them down,
+plus which method they used. Rows go to the "responses" tab with step `transcribe` / `transcribe-method`.
+It uses the same audio files as the main site.
+
+## Thoughts box
+End of the main site and the transcription page. Rows have step `thoughts` (up to 1000 characters).

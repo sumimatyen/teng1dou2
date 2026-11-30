@@ -30,6 +30,19 @@ window.SITE = {
     { key: "si6", jp: "si6", hanzi: "事", gloss: { zh: "事情的事", en: "matter" } }
   ],
 
+  // ── Transcribe page (transcribe.html): words people hear and write down ──
+  // `id` is the audio file name, same as on the main site.
+  transcribeList: [
+    { id: "m4goi1", hanzi: "唔該", jp: "m4 goi1", gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" } },
+    { id: "sik6faan6", hanzi: "食飯", jp: "sik6 faan6", gloss: { zh: "吃飯", en: "to eat (a meal)" } },
+    { id: "jyut6jyu5", hanzi: "粵語", jp: "jyut6 jyu5", gloss: { zh: "粵語", en: "Cantonese" } },
+    { id: "nei5hou2", hanzi: "你好", jp: "nei5 hou2", gloss: { zh: "你好", en: "hello" } },
+    { id: "jat1cai4", hanzi: "一齊", jp: "jat1 cai4", gloss: { zh: "一起", en: "together" } },
+    { id: "leng3", hanzi: "靚", jp: "leng3", gloss: { zh: "漂亮", en: "pretty, good-looking" } },
+    { id: "ngo5", hanzi: "我", jp: "ngo5", gloss: { zh: "我", en: "I, me" } },
+    { id: "gwong2dung1waa2", hanzi: "廣東話", jp: "gwong2 dung1 waa2", gloss: { zh: "廣東話", en: "Cantonese (the language)" } }
+  ],
+
   // ── Step 1: hear it, write it down ─────────────────────────────
   // 諧音 entries are placeholders: replace them with real ones your students used.
   hear: [
@@ -195,6 +208,14 @@ window.COPY = {
     endBody: "這個網站是一個研究的一部分：在台灣教粵語的人，怎麼處理「標準」、「懶音」、要不要教粗口這些問題，背後又有什麼樣的語言意識形態。",
     endPoster: "回到海報，看看研究的其他部分。",
     endRestart: "從頭再玩一次",
+    thoughtsTitle: "有什麼想法？",
+    thoughtsBody: "對這個網站、對廣東話、對「標準」發音，想到什麼都可以寫。（可不填，匿名）",
+    thoughtsPh: "寫點什麼……",
+    thoughtsSend: "送出",
+    thoughtsThanks: "收到了，謝謝！",
+    moreTitle: "還想多玩一點？",
+    moreRecord: "幫忙錄音（不會廣東話也可以）",
+    moreTranscribe: "聽更多詞，寫下來",
     credit: "陳巽熙，國立政治大學校學士「語言與社會文化意義專長」總整專題"
   },
 
@@ -294,6 +315,14 @@ window.COPY = {
     endBody: "This site is part of a research project on people who teach Cantonese in Taiwan: how they handle 'standard' pronunciation, 'lazy sounds', and whether to teach swear words, and the language ideologies behind those choices.",
     endPoster: "Head back to the poster for the rest of the project.",
     endRestart: "Start over",
+    thoughtsTitle: "Any thoughts?",
+    thoughtsBody: "About this site, Cantonese, 'standard' pronunciation, anything. (Optional and anonymous.)",
+    thoughtsPh: "Write something…",
+    thoughtsSend: "Send",
+    thoughtsThanks: "Got it, thank you!",
+    moreTitle: "Want to do a bit more?",
+    moreRecord: "Record your voice (no Cantonese needed)",
+    moreTranscribe: "Hear more words and write them down",
     credit: "Vera Chan, capstone project, Interdisciplinary Bachelor's Program (Language and Sociocultural Meanings), National Chengchi University"
   }
 };

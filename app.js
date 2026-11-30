@@ -24,7 +24,9 @@
     session: Math.random().toString(36).slice(2, 10),
     sent: {},
     mirror: {},
-    teach: {}
+    teach: {},
+    thoughts: "",
+    thoughtsSent: false
   };
   const STEPS = ["intro", "hear", "tones", "read", "pairs", "teach", "end"];
   const NUMBERED = 5; // steps 1–5 carry a number
@@ -445,13 +447,40 @@
               hearInput: S.hear.map(() => ""), hearShown: S.hear.map(() => false),
               readShown: S.read.map(() => false), pairPicked: S.pairs.map(() => null),
               session: Math.random().toString(36).slice(2, 10), sent: {},
-              mirror: {}, teach: {}
+              mirror: {}, teach: {}, thoughts: "", thoughtsSent: false
             });
             render(true);
           }
         }, t().endRestart),
         el("p", { class: "credit" }, t().credit)
-      )];
+      ),
+      el("section", { class: "panel mirror" },
+        el("h3", null, t().thoughtsTitle),
+        el("p", { class: "muted" }, t().thoughtsBody),
+        state.thoughtsSent
+          ? el("p", { class: "reveal" }, el("strong", null, t().thoughtsThanks))
+          : el("div", null,
+              el("textarea", {
+                class: "field thoughts", rows: "4", maxlength: "1000",
+                placeholder: t().thoughtsPh, "aria-label": t().thoughtsTitle,
+                oninput: e => { state.thoughts = e.target.value; }
+              }, state.thoughts),
+              el("button", {
+                type: "button", class: "btn solid",
+                onclick: () => {
+                  const v = state.thoughts.trim();
+                  if (!v) return;
+                  save("thoughts", "main", v);
+                  state.thoughtsSent = true; render();
+                }
+              }, t().thoughtsSend))
+      ),
+      el("section", { class: "panel quiet" },
+        el("h3", { style: "margin:0 0 0.75rem;font-size:var(--s1)" }, t().moreTitle),
+        el("div", { class: "more-links" },
+          el("a", { class: "btn ghost", href: "record.html" }, t().moreRecord),
+          el("a", { class: "btn ghost", href: "transcribe.html" }, t().moreTranscribe)))
+      ];
     }
   };
 

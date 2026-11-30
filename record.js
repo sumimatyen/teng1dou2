@@ -12,7 +12,7 @@
       casual: "平常的說法",
       standard: "你覺得「標準」的說法",
       groupQ: "你是：",
-      groups: { native: "廣東話母語者", learner: "正在學廣東話", other: "其他" },
+      groups: { native: "廣東話母語者", learner: "正在學廣東話", none: "完全不會廣東話", other: "其他" },
       originQ: "你在哪裡長大？（可不填，會和錄音一起顯示）",
       originPh: "例如：香港、廣州、澳門、吉隆坡",
       consentPublic: "我同意這些錄音在展覽網站上公開播放。網站不會顯示我的名字，只會顯示代號和我填的地區。",
@@ -30,6 +30,9 @@
       uploading: "上傳中…",
       reupload: "再上傳一次",
       showJp: "顯示粵拼",
+      howToNone: "先按「聽示範」聽一次，再跟著唸。唸得不像完全沒關係，這正是我想聽的。",
+      demo: "聽示範",
+      demoMissing: "示範待補",
       quiet: "好像沒錄到聲音，要不要再錄一次？",
       uploadAnyway: "還是上傳",
       saved: "已儲存",
@@ -52,7 +55,7 @@
       casual: "How you'd normally say it",
       standard: "How you think is 'standard'",
       groupQ: "You are:",
-      groups: { native: "A native Cantonese speaker", learner: "Learning Cantonese", other: "Other" },
+      groups: { native: "A native Cantonese speaker", learner: "Learning Cantonese", none: "Don't speak Cantonese at all", other: "Other" },
       originQ: "Where did you grow up? (optional, shown with your recordings)",
       originPh: "e.g. Hong Kong, Guangzhou, Macau, Kuala Lumpur",
       consentPublic: "I agree that these recordings can be played publicly on the exhibition site. My name won't be shown, only a code and the place I enter.",
@@ -70,6 +73,9 @@
       uploading: "Uploading…",
       reupload: "Upload again",
       showJp: "Show Jyutping",
+      howToNone: "Press 'Hear it' first, then repeat what you heard. It doesn't need to sound right; that's exactly what I'm interested in.",
+      demo: "Hear it",
+      demoMissing: "Example to come",
       quiet: "This sounds empty. Record it again?",
       uploadAnyway: "Upload anyway",
       saved: "Saved",
@@ -299,6 +305,20 @@
     return false;
   }
 
+  // Example audio for people who don't speak Cantonese: real recording if there is one,
+  // otherwise the phone's Cantonese voice; disabled if neither exists.
+  function demoButton(w, L) {
+    const btn = el("button", { type: "button", class: "small-btn demo" }, "▶ " + L.demo);
+    btn.addEventListener("click", () => {
+      btn.classList.add("is-playing");
+      window.T2.play(w.key, w.hanzi, () => btn.classList.remove("is-playing"));
+    });
+    window.T2.source(w.key, w.hanzi).then(src => {
+      if (src === "none") { btn.disabled = true; btn.textContent = L.demoMissing; }
+    });
+    return btn;
+  }
+
   // ── views ──────────────────────────────────────────────
   const stage = document.getElementById("stage");
   const langBtn = document.getElementById("langBtn");
@@ -367,7 +387,8 @@
     const L = t();
     if (!pickMime() && pickMime() !== "") return [el("div", { class: "error-box" }, L.noRecorder)];
     // Words marked `twice` get two takes: normal first (so "standard" doesn't colour it), then standard.
-    const list = S.recordList.flatMap(w => w.twice
+    const imitating = state.group === "none";
+    const list = S.recordList.flatMap(w => w.twice && !imitating
       ? [{ ...w, key: w.key + "casual", take: L.casual }, { ...w, key: w.key + "standard", take: L.standard }]
       : [w]);
     const rows = list.map(w => {
@@ -396,6 +417,7 @@
             disabled: busy || (recKey && !recording) ? true : null,
             onclick: () => (recording ? stopRec() : startRec(w.key))
           }, el("span", { class: "dot", "aria-hidden": "true" }), recording ? L.stop : (it ? L.redo : L.record)),
+          imitating && !recording ? demoButton(w, L) : null,
           it && !recording ? el("button", { type: "button", class: "small-btn", onclick: () => playBack(w.key) }, L.listen) : null,
           it && !recording && !uploaded ? el("button", {
             type: "button", class: "small-btn solid", disabled: busy || !S.saveEndpoint ? true : null,
@@ -411,7 +433,7 @@
     return [
       state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
       el("section", { class: "panel quiet" },
-        el("p", null, L.howTo),
+        el("p", null, imitating ? L.howToNone : L.howTo),
         el("label", { class: "toggle" },
           el("input", {
             type: "checkbox", role: "switch", checked: state.showJp,
@@ -432,7 +454,7 @@
     document.title = L.introTitle;
     document.getElementById("barTitle").textContent = L.title;
     langBtn.textContent = L.langBtn;
-    const keys = S.recordList.flatMap(w => (w.twice ? [w.key + "casual", w.key + "standard"] : [w.key]));
+    const keys = S.recordList.flatMap(w => (w.twice && state.group !== "none" ? [w.key + "casual", w.key + "standard"] : [w.key]));
     const n = keys.filter(k => state.done[k]).length;
     countLabel.textContent = state.phase === "record" ? L.count(n, keys.length) : "";
     stage.replaceChildren(...(state.phase === "form" ? formView() : recordView()).filter(Boolean));

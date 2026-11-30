@@ -48,3 +48,5 @@ main { padding-bottom: 3rem; }
 .toggle input:checked + .toggle-track { background: var(--jade); }
 .toggle input:checked + .toggle-track::after { transform: translateX(1.25rem); }
 .toggle input:focus-visible + .toggle-track { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.small-btn.demo { border-color: var(--red); color: var(--red); }
+.small-btn.demo.is-playing { background: var(--red); color: #fff; }

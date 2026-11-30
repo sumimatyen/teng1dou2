@@ -206,6 +206,10 @@ p:last-child { margin-bottom: 0; }
 .end-q { font-size: var(--s2); font-weight: 700; line-height: 1.35; }
 .credit { margin-top: var(--s2); font-size: var(--s-1); color: var(--ink-soft); }
 
+.thoughts { min-height: 6rem; resize: vertical; font-size: 1rem; margin-top: 0.25rem; }
+.more-links { display: flex; flex-direction: column; gap: 0.6rem; }
+.more-links .btn { text-decoration: none; text-align: center; }
+
 /* ── pager ── */
 .pager {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
