@@ -29,6 +29,8 @@
       upload: "上傳",
       uploading: "上傳中…",
       reupload: "再上傳一次",
+      quiet: "好像沒錄到聲音，要不要再錄一次？",
+      uploadAnyway: "還是上傳",
       saved: "已儲存",
       sent: "已送出",
       failed: "上傳失敗，請再試一次",
@@ -66,6 +68,8 @@
       upload: "Upload",
       uploading: "Uploading…",
       reupload: "Upload again",
+      quiet: "This sounds empty. Record it again?",
+      uploadAnyway: "Upload anyway",
       saved: "Saved",
       sent: "Sent",
       failed: "Upload failed, please try again",
@@ -139,11 +143,43 @@
     return stream;
   }
 
+  // Level check: track the loudest moment while recording, so near-silent or tiny clips get flagged.
+  const QUIET_PEAK = 0.03;   // ~ -30 dBFS: below this the clip is effectively silent
+  const MIN_MS = 300;
+  let audioCtx = null, analyser = null, levelTimer = null, peak = 0, recStart = 0;
+
+  function startLevel(s) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume?.();
+      const src = audioCtx.createMediaStreamSource(s);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 1024;
+      src.connect(analyser);
+      const buf = new Float32Array(analyser.fftSize);
+      peak = 0;
+      levelTimer = setInterval(() => {
+        analyser.getFloatTimeDomainData(buf);
+        let p = 0;
+        for (let i = 0; i < buf.length; i++) { const v = Math.abs(buf[i]); if (v > p) p = v; }
+        if (p > peak) peak = p;
+        const bar = document.querySelector(".level-fill");
+        if (bar) bar.style.width = Math.min(100, Math.round(p * 250)) + "%";
+      }, 50);
+    } catch (e) { analyser = null; peak = 1; } // can't measure: don't block anyone
+  }
+  function stopLevel() {
+    clearInterval(levelTimer); levelTimer = null;
+    analyser = null;
+  }
+
   async function startRec(key) {
     if (recorder) stopRec();
     let s;
     try { s = await ensureStream(); }
     catch (e) { state.micError = true; render(); return; }
+    startLevel(s);
+    recStart = Date.now();
     const mime = pickMime();
     const chunks = [];
     recorder = new MediaRecorder(s, mime ? { mimeType: mime } : undefined);
@@ -154,7 +190,9 @@
       const blob = new Blob(chunks, { type });
       const old = state.items[key];
       if (old?.url) URL.revokeObjectURL(old.url);
-      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready" };
+      stopLevel();
+      const quiet = peak < QUIET_PEAK || Date.now() - recStart < MIN_MS;
+      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet };
       recorder = null; recKey = null;
       render();
     };
@@ -305,6 +343,7 @@
       else if (it?.status === "sent") { status = L.sent; }
       else if (it?.status === "failed") { status = L.failed; cls += " err"; }
       else if (state.done[w.key]) { status = L.saved; cls += " ok"; }
+      else if (it?.quiet && !recording) { status = L.quiet; cls += " err"; }
       const uploaded = it && it.status === "saved";
       const retry = it && (it.status === "sent" || it.status === "failed");
 
@@ -324,8 +363,10 @@
           it && !recording && !uploaded ? el("button", {
             type: "button", class: "small-btn solid", disabled: busy || !S.saveEndpoint ? true : null,
             onclick: () => upload(w.key)
-          }, retry ? L.reupload : L.upload) : null,
-          el("span", { class: cls, "aria-live": "polite" }, status)
+          }, retry ? L.reupload : (it.quiet ? L.uploadAnyway : L.upload)) : null,
+          recording
+            ? el("span", { class: "level", "aria-hidden": "true" }, el("span", { class: "level-fill" }))
+            : el("span", { class: cls, "aria-live": "polite" }, status)
         )
       );
     });

@@ -37,3 +37,5 @@ main { padding-bottom: 3rem; }
 .done-mark.on { background: var(--jade); }
 .error-box { padding: 0.9rem 1rem; background: #FBE7E4; border-left: 4px solid var(--red); border-radius: 0 4px 4px 0; }
 .rec-take { display: inline-block; margin: 0.15rem 0 0.1rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: #FFF7DA; color: var(--ink); font-size: var(--s-1); font-weight: 700; }
+.level { flex: 1; min-width: 6rem; height: 0.6rem; border-radius: 999px; background: var(--line); overflow: hidden; }
+.level-fill { display: block; height: 100%; width: 0; background: var(--jade); transition: width 0.05s linear; }
