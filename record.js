@@ -6,17 +6,20 @@
     zh: {
       title: "錄音收集",
       langBtn: "EN",
-      introTitle: "幫忙錄幾個詞",
-      introBody: "這些錄音會放在「聽得到，寫不出」展覽網站上，讓觀眾聽到不同的人怎麼說同一個詞。每個詞只要一兩秒，請用你平常說話的方式唸，不用刻意「標準」。",
+      introTitle: "幫我錄個音 唔該你吖🥹✨🙏",
+      introBody: "錄音會匿名放在我的期末展覽網站上，讓觀眾聽到不同的人怎麼說一樣的詞。",
+      howTo: "每個詞一兩秒就好。有幾個詞會請你錄兩次：先用你平常的說法，再用你覺得「標準」的說法。兩次一樣也完全沒問題。",
+      casual: "平常的說法",
+      standard: "你覺得「標準」的說法",
       groupQ: "你是：",
       groups: { native: "廣東話母語者", learner: "正在學廣東話", other: "其他" },
       originQ: "你在哪裡長大？（可不填，會和錄音一起顯示）",
       originPh: "例如：香港、廣州、澳門、吉隆坡",
       consentPublic: "我同意這些錄音在展覽網站上公開播放。網站不會顯示我的名字，只會顯示代號和我填的地區。",
-      consentResearch: "我也同意這些錄音和資料用於陳巽熙的研究（可不勾）。",
+      consentResearch: "我也同意這些錄音和資料用於我的研究（可不勾）。",
       required: "請先勾選第一個同意項目。",
       yourCode: "你的代號",
-      codeNote: "如果之後想撤回錄音，把這個代號告訴陳巽熙就可以。",
+      codeNote: "如果之後想撤回錄音，把這個代號告訴我就可以。",
       start: "開始錄音",
       micHelp: "第一次按錄音時，瀏覽器會詢問麥克風權限，請按允許。",
       record: "錄音",
@@ -39,17 +42,20 @@
     en: {
       title: "Recording collection",
       langBtn: "中",
-      introTitle: "Record a few words",
-      introBody: "These recordings go on the 'Heard it, can't write it' exhibition site, so visitors can hear different people saying the same word. Each word takes a second or two. Say it the way you normally would; don't try to sound 'standard'.",
+      introTitle: "Record a few words for me pls 🥹✨🙏",
+      introBody: "The recordings go anonymously on my end-of-term exhibition site, so visitors can hear different people saying the same words.",
+      howTo: "Each word takes a second or two. A few words ask for two takes: first the way you'd normally say it, then the way you think is 'standard'. If both come out the same, that's completely fine.",
+      casual: "How you'd normally say it",
+      standard: "How you think is 'standard'",
       groupQ: "You are:",
       groups: { native: "A native Cantonese speaker", learner: "Learning Cantonese", other: "Other" },
       originQ: "Where did you grow up? (optional, shown with your recordings)",
       originPh: "e.g. Hong Kong, Guangzhou, Macau, Kuala Lumpur",
       consentPublic: "I agree that these recordings can be played publicly on the exhibition site. My name won't be shown, only a code and the place I enter.",
-      consentResearch: "I also agree that these recordings and details can be used in Vera Chan's research (optional).",
+      consentResearch: "I also agree that these recordings and details can be used in my research (optional).",
       required: "Please tick the first consent box first.",
       yourCode: "Your code",
-      codeNote: "To withdraw your recordings later, send this code to Vera Chan.",
+      codeNote: "To withdraw your recordings later, just send me this code.",
       start: "Start recording",
       micHelp: "The first time you press record, your browser will ask for the microphone. Please allow it.",
       record: "Record",
@@ -281,7 +287,10 @@
   function recordView() {
     const L = t();
     if (!pickMime() && pickMime() !== "") return [el("div", { class: "error-box" }, L.noRecorder)];
-    const list = S.recordList;
+    // Words marked `twice` get two takes: normal first (so "standard" doesn't colour it), then standard.
+    const list = S.recordList.flatMap(w => w.twice
+      ? [{ ...w, key: w.key + "casual", take: L.casual }, { ...w, key: w.key + "standard", take: L.standard }]
+      : [w]);
     const rows = list.map(w => {
       const it = state.items[w.key];
       const recording = recKey === w.key;
@@ -297,6 +306,7 @@
       return el("div", { class: "rec-item" },
         el("div", null,
           el("div", { class: "rec-word", lang: "zh-Hant" }, w.hanzi),
+          w.take ? el("div", { class: "rec-take" }, w.take) : null,
           state.lang === "zh" && w.gloss.zh === w.hanzi ? null : el("div", { class: "rec-gloss" }, g(w.gloss))),
         el("div", { class: "done-mark" + (state.done[w.key] ? " on" : ""), "aria-hidden": "true" }, "✓"),
         el("div", { class: "rec-actions" },
@@ -317,6 +327,7 @@
     const n = list.filter(w => state.done[w.key]).length;
     return [
       state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
+      el("section", { class: "panel quiet" }, el("p", null, L.howTo)),
       el("section", { class: "panel" }, ...rows),
       n === list.length ? el("section", { class: "panel mirror" }, el("p", null, el("strong", null, L.allDone))) : null,
       el("p", { style: "margin-top:1rem" },
@@ -327,11 +338,12 @@
   function render(moveFocus) {
     const L = t();
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant-TW" : "en";
-    document.title = L.title;
+    document.title = L.introTitle;
     document.getElementById("barTitle").textContent = L.title;
     langBtn.textContent = L.langBtn;
-    const n = S.recordList.filter(w => state.done[w.key]).length;
-    countLabel.textContent = state.phase === "record" ? L.count(n, S.recordList.length) : "";
+    const keys = S.recordList.flatMap(w => (w.twice ? [w.key + "casual", w.key + "standard"] : [w.key]));
+    const n = keys.filter(k => state.done[k]).length;
+    countLabel.textContent = state.phase === "record" ? L.count(n, keys.length) : "";
     stage.replaceChildren(...(state.phase === "form" ? formView() : recordView()).filter(Boolean));
     if (moveFocus) { stage.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   }
