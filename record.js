@@ -139,12 +139,14 @@
 
   async function ensureStream() {
     if (stream) return stream;
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false } });
     return stream;
   }
 
   // Level check: track the loudest moment while recording, so near-silent or tiny clips get flagged.
-  const QUIET_PEAK = 0.03;   // ~ -30 dBFS: below this the clip is effectively silent
+  // Loudness of the loudest 50 ms window (RMS). Room hiss sits well under 0.01 (-40 dBFS);
+  // speech into a phone is usually 0.03–0.3. Auto gain is off so hiss isn't boosted to look like speech.
+  const QUIET_RMS = 0.01;
   const MIN_MS = 300;
   let audioCtx = null, analyser = null, levelTimer = null, peak = 0, recStart = 0;
 
@@ -160,11 +162,12 @@
       peak = 0;
       levelTimer = setInterval(() => {
         analyser.getFloatTimeDomainData(buf);
-        let p = 0;
-        for (let i = 0; i < buf.length; i++) { const v = Math.abs(buf[i]); if (v > p) p = v; }
-        if (p > peak) peak = p;
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const rms = Math.sqrt(sum / buf.length);
+        if (rms > peak) peak = rms;
         const bar = document.querySelector(".level-fill");
-        if (bar) bar.style.width = Math.min(100, Math.round(p * 250)) + "%";
+        if (bar) bar.style.width = Math.min(100, Math.round(rms * 600)) + "%";
       }, 50);
     } catch (e) { analyser = null; peak = 1; } // can't measure: don't block anyone
   }
@@ -191,7 +194,7 @@
       const old = state.items[key];
       if (old?.url) URL.revokeObjectURL(old.url);
       stopLevel();
-      const quiet = peak < QUIET_PEAK || Date.now() - recStart < MIN_MS;
+      const quiet = peak < QUIET_RMS || Date.now() - recStart < MIN_MS;
       state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet };
       recorder = null; recKey = null;
       render();
