@@ -18,6 +18,7 @@
       consentPublic: "我同意這些錄音在展覽網站上公開播放。網站不會顯示我的名字，只會顯示代號和我填的地區。",
       consentResearch: "我也同意這些錄音和資料用於這個研究（可不勾）。",
       required: "請先勾選第一個同意項目。",
+      groupRequired: "請先選擇你是哪一種（母語者、正在學……）。",
       yourCode: "你的代號",
       codeNote: "如果之後想撤回錄音，把這個代號告訴我就可以。",
       start: "開始錄音",
@@ -61,6 +62,7 @@
       consentPublic: "I agree that these recordings can be played publicly on the exhibition site. My name won't be shown, only a code and the place I enter.",
       consentResearch: "I also agree that these recordings and details can be used in this research (optional).",
       required: "Please tick the first consent box first.",
+      groupRequired: "Please choose which one describes you first.",
       yourCode: "Your code",
       codeNote: "To withdraw your recordings later, just send me this code.",
       start: "Start recording",
@@ -334,12 +336,12 @@
       ),
       el("section", { class: "panel" },
         el("fieldset", { class: "choice" },
-          el("legend", null, L.groupQ),
+          el("legend", null, L.groupQ, el("span", { class: "req", "aria-hidden": "true" }, " *")),
           el("div", { class: "chips" }, ...Object.entries(L.groups).map(([k, label]) =>
             el("button", {
               type: "button", class: "chip" + (state.group === k ? " is-on" : ""),
               "aria-pressed": state.group === k ? "true" : "false",
-              onclick: () => { state.group = k; store.set("rec-group", k); render(); }
+              onclick: () => { state.group = k; store.set("rec-group", k); if (state.formError === "group") state.formError = false; render(); }
             }, label)))
         ),
         el("div", { class: "form-row" },
@@ -359,12 +361,13 @@
         el("div", { class: "code-box" },
           el("div", null, L.yourCode, "：", el("b", null, state.code)),
           el("div", { class: "muted" }, L.codeNote)),
-        state.formError ? el("p", { class: "rec-status err", style: "margin-top:1rem" }, L.required) : null,
+        state.formError ? el("p", { class: "rec-status err", style: "margin-top:1rem" }, state.formError === "group" ? L.groupRequired : L.required) : null,
         el("p", { style: "margin-top:1.25rem" },
           el("button", {
             type: "button", class: "btn solid wide",
             onclick: () => {
-              if (!state.consentPublic) { state.formError = true; render(); return; }
+              if (!state.group) { state.formError = "group"; render(); return; }
+              if (!state.consentPublic) { state.formError = "consent"; render(); return; }
               state.phase = "record"; render(true);
             }
           }, L.start)),

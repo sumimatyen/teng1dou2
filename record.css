@@ -50,3 +50,4 @@ main { padding-bottom: 3rem; }
 .toggle input:focus-visible + .toggle-track { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .small-btn.demo { border-color: var(--red); color: var(--red); }
 .small-btn.demo.is-playing { background: var(--red); color: #fff; }
+.req { color: var(--red); }
