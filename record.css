@@ -58,3 +58,4 @@ main { padding-bottom: 3rem; }
 .privacy dt { font-weight: 700; margin-top: 0.75rem; }
 .privacy dd { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 0.95em; }
 .rec-hint { font-size: 1rem; font-weight: 400; color: var(--ink-soft); margin-left: 0.4rem; }
+.jp-note { margin-top: 0.6rem; }
