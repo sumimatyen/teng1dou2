@@ -59,3 +59,32 @@ main { padding-bottom: 3rem; }
 .privacy dd { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 0.95em; }
 .rec-hint { font-size: 1rem; font-weight: 400; color: var(--ink-soft); margin-left: 0.4rem; }
 .jp-note { margin-top: 0.6rem; }
+
+/* ── 長輩模式 ── */
+body.elder { font-size: 1.3rem; }
+body.elder .bar-title, body.elder .bar-step, body.elder .lang, body.elder .about-btn { font-size: 1rem; }
+body.elder .chip { min-height: 3.25rem; font-size: 1.15rem; }
+body.elder .consent input { width: 1.75rem; height: 1.75rem; }
+body.elder .btn { min-height: 3.75rem; font-size: 1.2rem; }
+.elder-card { text-align: center; }
+.elder-step { color: var(--ink-soft); font-size: 1.05rem; }
+.elder-word { font-family: var(--cjk); font-size: 5.5rem; font-weight: 700; line-height: 1.15; margin: 0.5rem 0 0.25rem; }
+.elder-hint { color: var(--ink-soft); font-size: 1.2rem; }
+.elder-take { display: inline-block; margin: 0.4rem 0 0.2rem; padding: 0.2rem 1rem; border-radius: 999px; background: #FFF7DA; font-weight: 700; }
+.elder-demo { margin: 0.75rem 0 0; }
+.elder-rec {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  width: 100%; min-height: 6rem; margin-top: 1.25rem; border-radius: 1.25rem;
+  border: 3px solid var(--red); background: var(--tile); color: var(--red);
+  font: inherit; font-size: 1.4rem; font-weight: 700; cursor: pointer;
+}
+.elder-rec .dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--red); }
+.elder-rec.is-recording { background: var(--red); color: #fff; }
+.elder-rec.is-recording .dot { background: #fff; border-radius: 4px; animation: pulse 1s ease-in-out infinite; }
+.elder-level { display: block; height: 0.9rem; margin-top: 1rem; }
+.elder-warn { font-size: 1.1rem; margin-top: 1rem; }
+.elder-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+.elder-done h1 { font-size: 1.8rem; }
+.elder-redo { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.25rem; min-height: 3rem;
+  border: 0; background: none; color: var(--red); font: inherit; font-size: 1.05rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.elder-redo .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--red); }

@@ -55,7 +55,20 @@
       noEndpoint: "這個頁面還沒連到儲存位置，錄音不會被保存。",
       allDone: "全部完成，謝謝你！可以直接關掉這個頁面。",
       back: "修改基本資料",
-      newPerson: "換另一個人錄（產生新代號）"
+      newPerson: "換另一個人錄（產生新代號）",
+      elderHowTo: "每個詞說一次就好，用平常說話的速度。有幾個詞會請你說兩次：先用平常的說法，再用你覺得「標準」的說法。",
+      elderTap: "按一下，開始錄音",
+      elderStop: "按一下，停止",
+      elderNext: "好，下一個",
+      elderKeep: "就用這個，下一個",
+      elderRedo: "再錄一次",
+      elderListen: "再聽一次",
+      elderBack: "上一個",
+      elderStep: (n, t) => `第 ${n} 個，共 ${t} 個`,
+      elderDone: "全部錄好了，謝謝你！",
+      elderSaving: n => `還有 ${n} 個正在上傳，請先不要關掉這一頁。`,
+      elderAllSaved: "全部都上傳好了，可以關掉這一頁。",
+      elderRetry: n => `有 ${n} 個沒有上傳成功，按這裡再試一次`
     },
     en: {
       title: "Recording collection",
@@ -109,9 +122,26 @@
       noEndpoint: "This page isn't connected to storage yet, so recordings won't be saved.",
       allDone: "All done, thank you! You can close this page.",
       back: "Edit your details",
-      newPerson: "Someone else is recording (new code)"
+      newPerson: "Someone else is recording (new code)",
+      elderHowTo: "Say each word once, at your normal speaking speed. A few words ask for two takes: first the way you'd normally say it, then the way you think is 'standard'.",
+      elderTap: "Tap to start recording",
+      elderStop: "Tap to stop",
+      elderNext: "OK, next",
+      elderKeep: "Use this one, next",
+      elderRedo: "Record again",
+      elderListen: "Play it again",
+      elderBack: "Previous",
+      elderStep: (n, t) => `Word ${n} of ${t}`,
+      elderDone: "All done, thank you!",
+      elderSaving: n => `${n} still uploading. Please keep this page open.`,
+      elderAllSaved: "Everything is uploaded. You can close this page.",
+      elderRetry: n => `${n} didn't upload. Tap here to try again`
     }
   };
+
+  // 長輩模式: record.html?mode=elder — big type, one word per screen, auto playback.
+  const ELDER = new URLSearchParams(location.search).get("mode") === "elder";
+  if (ELDER) document.body.classList.add("elder");
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -134,7 +164,8 @@
     formError: false,
     items: {},       // key -> { blob, url, mime, status }
     done: JSON.parse(store.get("rec-done") || "{}"),
-    showJp: store.get("rec-jp") === "1"
+    showJp: !ELDER && store.get("rec-jp") === "1",
+    eIdx: 0
   };
   store.set("rec-code", state.code);
   const t = () => COPY[state.lang];
@@ -259,6 +290,7 @@
       state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp };
       recorder = null; recKey = null;
       render();
+      if (ELDER && !quiet) new Audio(state.items[key].url).play().catch(() => {});
     };
     recorder.start();
     stopTimer = setTimeout(stopRec, MAX_MS);
@@ -409,14 +441,71 @@
     ];
   }
 
+  function takeList(L) {
+    // Words marked `twice` get two takes: normal first (so "standard" doesn't colour it), then standard.
+    const imitating = state.group === "none";
+    return S.recordList.flatMap(w => w.twice && !imitating
+      ? [{ ...w, key: w.key + "casual", take: L.casual }, { ...w, key: w.key + "standard", take: L.standard }]
+      : [w]);
+  }
+
+  // ── 長輩模式: one word per screen ──
+  function elderView() {
+    const L = t();
+    if (!pickMime() && pickMime() !== "") return [el("div", { class: "error-box" }, L.noRecorder)];
+    const list = takeList(L);
+    const pending = list.filter(w => state.items[w.key]?.status === "uploading").length;
+    const failed = list.filter(w => ["failed", "sent"].includes(state.items[w.key]?.status));
+
+    if (state.eIdx >= list.length) {
+      return [el("section", { class: "panel elder-done" },
+        el("h1", null, L.elderDone),
+        el("p", null, pending ? L.elderSaving(pending) : failed.length ? "" : L.elderAllSaved),
+        failed.length ? el("button", { type: "button", class: "btn solid wide", onclick: () => failed.forEach(w => upload(w.key)) }, L.elderRetry(failed.length)) : null,
+        el("p", null, el("button", { type: "button", class: "btn ghost", onclick: () => { state.eIdx = list.length - 1; render(true); } }, L.elderBack)))];
+    }
+
+    const w = list[state.eIdx];
+    const it = state.items[w.key];
+    const recording = recKey === w.key;
+    const next = () => {
+      if (it && !["saved", "uploading"].includes(it.status)) upload(w.key);
+      state.eIdx++; render(true);
+    };
+    const imitating = state.group === "none";
+
+    return [
+      state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
+      state.eIdx === 0 ? el("section", { class: "panel quiet" }, el("p", null, imitating ? L.howToNone : L.elderHowTo)) : null,
+      el("section", { class: "panel elder-card" },
+        el("div", { class: "elder-step" }, L.elderStep(state.eIdx + 1, list.length)),
+        el("div", { class: "elder-word", lang: "zh-Hant" }, w.hanzi),
+        w.hint ? el("div", { class: "elder-hint" }, g(w.hint)) : null,
+        w.take ? el("div", { class: "elder-take" }, w.take) : null,
+        imitating ? el("div", { class: "elder-demo" }, demoButton(w, L)) : null,
+        // before a take (or while recording): one big record button
+        !it || recording ? el("button", {
+          type: "button", class: "elder-rec" + (recording ? " is-recording" : ""),
+          onclick: () => (recording ? stopRec() : startRec(w.key))
+        }, el("span", { class: "dot", "aria-hidden": "true" }), recording ? L.elderStop : L.elderTap) : null,
+        recording ? el("div", { class: "level elder-level", "aria-hidden": "true" }, el("span", { class: "level-fill" })) : null,
+        it && !recording && it.quiet ? el("p", { class: "rec-status err elder-warn" }, L.quiet) : null,
+        // after a take: "next" comes first, re-record last and smaller, so it isn't tapped by mistake
+        it && !recording ? el("div", { class: "elder-actions" },
+          el("button", { type: "button", class: "btn solid wide elder-big", onclick: next }, it.quiet ? L.elderKeep : L.elderNext),
+          el("button", { type: "button", class: "btn ghost wide", onclick: () => playBack(w.key) }, L.elderListen),
+          el("button", { type: "button", class: "elder-redo", onclick: () => startRec(w.key) },
+            el("span", { class: "dot", "aria-hidden": "true" }), L.elderRedo)) : null
+      ),
+      state.eIdx > 0 ? el("p", null, el("button", { type: "button", class: "btn ghost", onclick: () => { stopRec(); state.eIdx--; render(true); } }, L.elderBack)) : null
+    ];
+  }
+
   function recordView() {
     const L = t();
     if (!pickMime() && pickMime() !== "") return [el("div", { class: "error-box" }, L.noRecorder)];
-    // Words marked `twice` get two takes: normal first (so "standard" doesn't colour it), then standard.
     const imitating = state.group === "none";
-    const list = S.recordList.flatMap(w => w.twice && !imitating
-      ? [{ ...w, key: w.key + "casual", take: L.casual }, { ...w, key: w.key + "standard", take: L.standard }]
-      : [w]);
+    const list = takeList(L);
     const rows = list.map(w => {
       const it = state.items[w.key];
       const recording = recKey === w.key;
@@ -485,7 +574,7 @@
     const keys = S.recordList.flatMap(w => (w.twice && state.group !== "none" ? [w.key + "casual", w.key + "standard"] : [w.key]));
     const n = keys.filter(k => state.done[k]).length;
     countLabel.textContent = state.phase === "record" ? L.count(n, keys.length) : "";
-    stage.replaceChildren(...(state.phase === "form" ? formView() : recordView()).filter(Boolean));
+    stage.replaceChildren(...(state.phase === "form" ? formView() : ELDER ? elderView() : recordView()).filter(Boolean));
     if (moveFocus) { stage.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   }
 
