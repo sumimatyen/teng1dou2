@@ -431,7 +431,8 @@
 
       return el("div", { class: "rec-item" },
         el("div", null,
-          el("div", { class: "rec-word", lang: "zh-Hant" }, w.hanzi),
+          el("div", { class: "rec-word", lang: "zh-Hant" }, w.hanzi,
+            w.hint ? el("span", { class: "rec-hint" }, g(w.hint)) : null),
           w.take ? el("div", { class: "rec-take" }, w.take) : null,
           state.showJp && w.jp ? jpEl(w.jp) : null),
         el("div", { class: "done-mark" + (state.done[w.key] ? " on" : ""), "aria-hidden": "true" }, "✓"),

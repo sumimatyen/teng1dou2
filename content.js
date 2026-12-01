@@ -24,7 +24,7 @@ window.SITE = {
     { key: "gwong2dung1waa2", jp: "gwong2 dung1 waa2", twice: true, hanzi: "廣東話", gloss: { zh: "廣東話", en: "Cantonese (the language)" } },
     { key: "si1", jp: "si1", hanzi: "詩", gloss: { zh: "詩歌的詩", en: "poem" } },
     { key: "si2", jp: "si2", hanzi: "史", gloss: { zh: "歷史的史", en: "history" } },
-    { key: "si3", jp: "si3", hanzi: "試", gloss: { zh: "嘗試的試", en: "to try" } },
+    { key: "si3", jp: "si3", hanzi: "試", hint: { zh: "（嘗試、嗜）", en: "(as in 嘗試; same sound as 嗜)" }, gloss: { zh: "嘗試的試", en: "to try" } },
     { key: "si4", jp: "si4", hanzi: "時", gloss: { zh: "時間的時", en: "time" } },
     { key: "si5", jp: "si5", hanzi: "市", gloss: { zh: "城市的市", en: "city" } },
     { key: "si6", jp: "si6", hanzi: "事", gloss: { zh: "事情的事", en: "matter" } }
