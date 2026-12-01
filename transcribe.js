@@ -269,6 +269,7 @@
     document.title = L.title;
     document.getElementById("barTitle").textContent = L.title;
     langBtn.textContent = L.langBtn;
+    document.getElementById("footLabel").textContent = state.lang === "zh" ? "聯絡：" : "Contact: ";
     countLabel.textContent = state.phase === "words" ? L.counter(state.idx + 1, list.length) : "";
     const v = state.phase === "intro" ? introView() : state.phase === "words" ? wordView() : doneView();
     stage.replaceChildren(...v.filter(Boolean));

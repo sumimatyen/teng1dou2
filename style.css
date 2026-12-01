@@ -70,7 +70,7 @@ main {
   flex: 1;
   width: 100%; max-width: var(--measure);
   margin: 0 auto;
-  padding: var(--s2) 1.25rem 7rem;
+  padding: var(--s2) 1.25rem 1rem;
   outline: none;
 }
 .panel {
@@ -209,6 +209,16 @@ p:last-child { margin-bottom: 0; }
 .thoughts { min-height: 6rem; resize: vertical; font-size: 1rem; margin-top: 0.25rem; }
 .more-links { display: flex; flex-direction: column; gap: 0.6rem; }
 .more-links .btn { text-decoration: none; text-align: center; }
+
+/* ── footer ── */
+.site-foot {
+  max-width: var(--measure); width: 100%; margin: 0 auto;
+  padding: 0.5rem 1.25rem 1.5rem;
+  font-size: var(--s-1); color: var(--ink-soft);
+}
+.site-foot a { color: var(--jade-deep); }
+/* main site: leave room for the fixed Back/Next bar */
+.site-foot.clear-pager { padding-bottom: 6.5rem; }
 
 /* ── pager ── */
 .pager {
