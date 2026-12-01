@@ -1,3 +1,10 @@
+/* Atkinson Hyperlegible, served from this site (SIL Open Font License, see fonts/OFL-LICENSE.txt),
+   so pages don't depend on Google Fonts, which is blocked in some regions. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+
 /* Palette: MTR tile wall. Jade tile, minibus red, signal yellow on grout grey-white. */
 :root {
   --grout: #EEF1EE;
