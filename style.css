@@ -223,7 +223,21 @@ p:last-child { margin-bottom: 0; }
   padding: 0.5rem 1.25rem 1.5rem;
   font-size: var(--s-1); color: var(--ink-soft);
 }
+.site-foot { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 .site-foot a { color: var(--jade-deep); }
+
+/* ── about panel ── */
+.about-btn {
+  border: 0; background: transparent; color: #fff; font: inherit; font-size: var(--s-1); font-weight: 700;
+  padding: 0 0.4rem; height: 2rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.about-panel { background: var(--tile); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px rgba(24,37,42,0.12); max-height: 70vh; overflow-y: auto; }
+.about-inner { max-width: var(--measure); margin: 0 auto; padding: 1.25rem 1.25rem 1.5rem; }
+.about-inner h2 { font-size: var(--s1); margin: 0 0 0.75rem; }
+.about-inner p { font-size: 0.95em; }
+.about-inner a { color: var(--jade-deep); }
+.about-page { padding: 0.6rem 0.8rem; background: #FFF7DA; border-left: 4px solid var(--yellow); border-radius: 0 4px 4px 0; }
+.about-close { margin-top: 0.5rem; border: 2px solid var(--jade); background: var(--tile); color: var(--jade); border-radius: 999px; min-height: 2.5rem; padding: 0 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
 /* main site: leave room for the fixed Back/Next bar */
 .site-foot.clear-pager { padding-bottom: 6.5rem; }
 

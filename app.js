@@ -499,7 +499,6 @@
     document.querySelectorAll("[data-copy]").forEach(n => { n.textContent = L[n.dataset.copy]; });
     langBtn.textContent = L.langBtn;
     langBtn.setAttribute("aria-label", L.langLabel);
-    document.getElementById("footLabel").textContent = state.lang === "zh" ? "聯絡：" : "Contact: ";
 
     const name = STEPS[state.step];
     stage.replaceChildren(...views[name]());

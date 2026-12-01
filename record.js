@@ -482,7 +482,6 @@
     document.title = L.introTitle;
     document.getElementById("barTitle").textContent = L.title;
     langBtn.textContent = L.langBtn;
-    document.getElementById("footLabel").textContent = state.lang === "zh" ? "聯絡：" : "Contact: ";
     const keys = S.recordList.flatMap(w => (w.twice && state.group !== "none" ? [w.key + "casual", w.key + "standard"] : [w.key]));
     const n = keys.filter(k => state.done[k]).length;
     countLabel.textContent = state.phase === "record" ? L.count(n, keys.length) : "";

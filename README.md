@@ -1,4 +1,4 @@
-# 識聽唔識寫？ / Can hear it, can't write it?
+# 識聽識講，唔識寫 / Can hear it, can say it, can't write it
 
 Interactive companion for the 校學士 capstone exhibition (X.EDU, 12/18–12/20). Visitors scan the QR code on the poster.
 Static site: no backend, nothing is recorded. Hosted on GitHub Pages.

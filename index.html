@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>識聽唔識寫？</title>
+<title>識聽識講，唔識寫</title>
 <meta name="description" content="A short interactive piece on hearing Cantonese and trying to write it down.">
 <meta name="theme-color" content="#13705F">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="main">
 <header class="bar">
   <div class="bar-inner">
-    <span class="bar-title" data-copy="title">識聽唔識寫？</span>
+    <span class="bar-title" data-copy="title">識聽識講，唔識寫</span>
     <span class="bar-step" id="stepLabel" aria-live="polite"></span>
     <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
   </div>
@@ -19,7 +19,7 @@
 </header>
 
 <main id="stage" tabindex="-1"></main>
-<footer class="site-foot clear-pager"><span id="footLabel">聯絡：</span><a href="mailto:111506025@g.nccu.edu.tw">111506025@g.nccu.edu.tw</a></footer>
+<footer class="site-foot clear-pager"></footer>
 
 <nav class="pager" id="pager">
   <button type="button" class="btn ghost" id="backBtn">上一步</button>
@@ -29,5 +29,6 @@
 <noscript><p class="noscript">This page needs JavaScript to play audio.</p></noscript>
 <script src="content.js"></script>
 <script src="app.js"></script>
+<script src="about.js"></script>
 </body>
 </html>

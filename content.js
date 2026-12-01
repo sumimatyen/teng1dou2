@@ -112,7 +112,7 @@ window.SITE = {
 // Interface copy. Keys are the same in both languages.
 window.COPY = {
   zh: {
-    title: "識聽唔識寫？",
+    title: "識聽識講，唔識寫",
     langBtn: "EN",
     langLabel: "Switch to English",
     stepOf: (n, t) => `第 ${n} 步，共 ${t} 步`,
@@ -220,7 +220,7 @@ window.COPY = {
   },
 
   en: {
-    title: "Can hear it, can't write it?",
+    title: "Can hear it, can say it, can't write it",
     langBtn: "中",
     langLabel: "切換成中文",
     stepOf: (n, t) => `Step ${n} of ${t}`,

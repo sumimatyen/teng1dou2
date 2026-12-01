@@ -5,7 +5,7 @@
 
   const COPY = {
     zh: {
-      title: "識聽唔識寫？聽寫",
+      title: "識聽識講，唔識寫｜聽寫",
       langBtn: "EN",
       introTitle: "聽一聽，寫下來",
       introBody: "你會聽到幾個廣東話詞。用任何你想得到的方法寫下來：注音、同音字、拼音、英文字母都可以。寫錯完全沒關係，我想知道的就是大家怎麼寫。",
@@ -39,7 +39,7 @@
       toMain: "回到主網站"
     },
     en: {
-      title: "Can hear it, can't write it? Transcription",
+      title: "Can hear it, can say it, can't write it | Transcription",
       langBtn: "中",
       introTitle: "Listen, then write it down",
       introBody: "You'll hear a few Cantonese words. Write each one down any way you can: zhuyin, similar-sounding characters, pinyin, English spelling. Getting it 'wrong' is completely fine; how people write it is exactly what I want to see.",
@@ -269,7 +269,6 @@
     document.title = L.title;
     document.getElementById("barTitle").textContent = L.title;
     langBtn.textContent = L.langBtn;
-    document.getElementById("footLabel").textContent = state.lang === "zh" ? "聯絡：" : "Contact: ";
     countLabel.textContent = state.phase === "words" ? L.counter(state.idx + 1, list.length) : "";
     const v = state.phase === "intro" ? introView() : state.phase === "words" ? wordView() : doneView();
     stage.replaceChildren(...v.filter(Boolean));
