@@ -51,3 +51,9 @@ main { padding-bottom: 3rem; }
 .small-btn.demo { border-color: var(--red); color: var(--red); }
 .small-btn.demo.is-playing { background: var(--red); color: #fff; }
 .req { color: var(--red); }
+.privacy { margin: 0 0 1.25rem; border: 2px solid var(--line); border-radius: 6px; background: #FAFBFA; }
+.privacy summary { cursor: pointer; padding: 0.75rem 1rem; font-weight: 700; color: var(--jade-deep); list-style-position: inside; }
+.privacy[open] summary { border-bottom: 1px solid var(--line); }
+.privacy dl { margin: 0; padding: 0.5rem 1rem 1rem; }
+.privacy dt { font-weight: 700; margin-top: 0.75rem; }
+.privacy dd { margin: 0.2rem 0 0; color: var(--ink-soft); font-size: 0.95em; }

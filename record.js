@@ -19,6 +19,15 @@
       consentResearch: "我也同意這些錄音和資料用於這個研究（可不勾）。",
       required: "請先勾選第一個同意項目。",
       groupRequired: "請先選擇你是哪一種（母語者、正在學……）。",
+      privacyTitle: "錄音資料怎麼處理？（點開看）",
+      privacy: [
+        ["收集什麼", "你錄的音檔、你選的身分（母語者／正在學……）、你填的地區（可不填）、隨機代號、上傳時間，以及錄音時有沒有開著粵拼。不會收集名字、電郵或任何帳號資料。"],
+        ["存在哪裡", "音檔和資料存放在研究者本人的 Google 雲端硬碟和試算表，只有研究者能看到，不會分享給其他人。"],
+        ["怎麼使用", "勾選第一項同意後，錄音會經過音量調整和剪裁，在展覽網站上匿名播放，只顯示代號（例如 S3）和你填的地區。勾選第二項同意，錄音和資料才會用於研究分析和報告。不會用於商業用途。"],
+        ["聲音也可能被認出", "雖然不會顯示名字，認識你的人仍可能聽出你的聲音。如果介意，可以不參加，或只錄部分詞。"],
+        ["隨時可以撤回", "想撤回時，把你的代號寄到 111506025@g.nccu.edu.tw，就會把你的錄音從網站和儲存位置刪除。已經印出或發表的整體統計（例如人數）無法收回，但不會包含你的聲音。"],
+        ["完全自願", "參加與否、錄幾個詞都由你決定，可以隨時停止。沒有報酬，也不會因為不參加有任何影響。"]
+      ],
       yourCode: "你的代號",
       codeNote: "如果之後想撤回錄音，把這個代號告訴我就可以。",
       start: "開始錄音",
@@ -63,6 +72,15 @@
       consentResearch: "I also agree that these recordings and details can be used in this research (optional).",
       required: "Please tick the first consent box first.",
       groupRequired: "Please choose which one describes you first.",
+      privacyTitle: "How is the recording data handled? (tap to open)",
+      privacy: [
+        ["What's collected", "Your audio clips, the group you chose (native speaker, learning…), the place you enter (optional), a random code, upload time, and whether Jyutping was showing while you recorded. No names, emails or account details."],
+        ["Where it's stored", "In the researcher's own Google Drive and spreadsheet. Only the researcher can access it, and it isn't shared with anyone else."],
+        ["How it's used", "With the first consent box ticked, clips are volume-adjusted and trimmed, then played anonymously on the exhibition site, labelled only with a code (e.g. S3) and the place you entered. Only with the second box ticked are recordings and details used in research analysis and reports. Nothing is used commercially."],
+        ["Voices can be recognised", "Your name isn't shown, but people who know you might still recognise your voice. If that matters to you, you can skip this or record only some words."],
+        ["You can withdraw any time", "Email your code to 111506025@g.nccu.edu.tw and your recordings will be deleted from the site and from storage. Overall figures already printed or presented (e.g. how many people took part) can't be recalled, but they don't contain your voice."],
+        ["Fully voluntary", "Whether you take part, and how many words you record, is up to you. You can stop at any point. There's no payment, and no consequence for not taking part."]
+      ],
       yourCode: "Your code",
       codeNote: "To withdraw your recordings later, just send me this code.",
       start: "Start recording",
@@ -352,6 +370,9 @@
             oninput: e => { state.origin = e.target.value; store.set("rec-origin", e.target.value); }
           })
         ),
+        el("details", { class: "privacy" },
+          el("summary", null, L.privacyTitle),
+          el("dl", null, ...L.privacy.flatMap(([h, txt]) => [el("dt", null, h), el("dd", null, txt)]))),
         el("label", { class: "consent" },
           el("input", { type: "checkbox", checked: state.consentPublic, onchange: e => { state.consentPublic = e.target.checked; state.formError = false; } }),
           el("span", null, el("strong", null, L.consentPublic))),
