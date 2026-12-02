@@ -501,7 +501,7 @@
     langBtn.setAttribute("aria-label", L.langLabel);
 
     const name = STEPS[state.step];
-    stage.replaceChildren(...views[name]());
+    stage.replaceChildren(...views[name]().filter(Boolean));
 
     const n = state.step;
     stepLabel.textContent = n >= 1 && n <= NUMBERED ? L.stepOf(n, NUMBERED) : "";
