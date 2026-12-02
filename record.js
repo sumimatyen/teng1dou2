@@ -13,7 +13,7 @@
       casual: "平常的說法",
       standard: "你覺得「標準」的說法",
       groupQ: "你是：",
-      groups: { native: "廣東話母語者", learner: "正在學廣東話", none: "完全不會廣東話", other: "其他" },
+      groups: { native: "廣東話母語者", heritage: "會說廣東話，但看不懂中文字", learner: "正在學廣東話", none: "完全不會廣東話", other: "其他" },
       originQ: "你在哪裡長大？平常在家說什麼話？（可不填，願意的話可以寫詳細一點，會和錄音一起顯示）",
       originPh: "例如：香港新界，家裡說客家話",
       consentPublic: "我同意這些錄音在展覽網站上公開播放。網站不會顯示我的名字，只會顯示代號和我填的地區。",
@@ -80,7 +80,7 @@
       casual: "How you'd normally say it",
       standard: "How you think is 'standard'",
       groupQ: "You are:",
-      groups: { native: "A native Cantonese speaker", learner: "Learning Cantonese", none: "Don't speak Cantonese at all", other: "Other" },
+      groups: { native: "A native Cantonese speaker", heritage: "I speak Cantonese but can't read Chinese", learner: "Learning Cantonese", none: "Don't speak Cantonese at all", other: "Other" },
       originQ: "Where did you grow up, and what do you speak at home? (optional; add detail if you like, shown with your recordings)",
       originPh: "e.g. New Territories, Hong Kong; Hakka at home",
       consentPublic: "I agree that these recordings can be played publicly on the exhibition site. My name won't be shown, only a code and the place I enter.",
@@ -165,6 +165,7 @@
     items: {},       // key -> { blob, url, mime, status }
     done: JSON.parse(store.get("rec-done") || "{}"),
     showJp: !ELDER && store.get("rec-jp") === "1",
+    demoHeard: {},
     eIdx: 0
   };
   store.set("rec-code", state.code);
@@ -287,7 +288,7 @@
       stopLevel();
       releaseMic();
       const quiet = isQuiet() || Date.now() - recStart < MIN_MS;
-      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp };
+      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp, demoHeard: !!state.demoHeard[key] };
       recorder = null; recKey = null;
       render();
       if (ELDER && !quiet) new Audio(state.items[key].url).play().catch(() => {});
@@ -322,7 +323,7 @@
     if (!it || !S.saveEndpoint) return;
     it.status = "uploading"; render();
     // "-jp" at the end of the upload_id = Jyutping was showing when this take was recorded.
-    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36) + (it.jpShown ? "-jp" : "");
+    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36) + (it.jpShown ? "-jp" : "") + (it.demoHeard ? "-demo" : "");
     try {
       const data = await toBase64(it.blob);
       await fetch(S.saveEndpoint, {
@@ -361,13 +362,33 @@
 
   // Example audio for people who don't speak Cantonese: real recording if there is one,
   // otherwise the phone's Cantonese voice; disabled if neither exists.
+  // One contributor's recording, picked at random once per word so replays sound the same.
+  // Playing it before recording marks that take "-demo" (it may shape how the word is said).
+  const demoPick = {};
+  function demoClip(w) {
+    if (!(w.key in demoPick)) {
+      const C = window.CLIPS || {};
+      const pool = C[w.key] || C[w.key + "casual"] || [];
+      demoPick[w.key] = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    }
+    return demoPick[w.key];
+  }
   function demoButton(w, L) {
     const btn = el("button", { type: "button", class: "small-btn demo" }, "▶ " + L.demo);
+    const clip = demoClip(w);
     btn.addEventListener("click", () => {
+      state.demoHeard[w.key] = true;
       btn.classList.add("is-playing");
-      window.T2.play(w.key, w.hanzi, () => btn.classList.remove("is-playing"));
+      if (clip) {
+        const a = new Audio(clip.file);
+        const off = () => btn.classList.remove("is-playing");
+        a.addEventListener("ended", off); a.addEventListener("error", off);
+        a.play().catch(off);
+      } else {
+        window.T2.play(w.key, w.hanzi, () => btn.classList.remove("is-playing"));
+      }
     });
-    window.T2.source(w.key, w.hanzi).then(src => {
+    if (!clip) window.T2.source(w.key, w.hanzi).then(src => {
       if (src === "none") { btn.disabled = true; btn.textContent = L.demoMissing; }
     });
     return btn;
