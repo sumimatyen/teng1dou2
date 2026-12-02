@@ -106,3 +106,5 @@ body.elder .btn { min-height: 3.75rem; font-size: 1.2rem; }
 .elder-take { background: none; border-radius: 0; padding: 0; color: var(--jade-deep); font-size: 1.1rem; }
 .elder-rec { border-radius: 999px; background: transparent; }
 .elder-card { padding-top: var(--s1); }
+/* main card: the base rule's bottom space for the fixed pager isn't needed here */
+main { padding-bottom: var(--s2); }

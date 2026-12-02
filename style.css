@@ -341,3 +341,29 @@ main { padding-top: var(--s3); }
 /* footer & pager */
 .site-foot { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: var(--s2); }
 .pager::before { background: rgba(245,247,245,0.96); }
+
+/* ── Grid background + one main card (2026-12-02) ──
+   The tile grid returns behind the page; all content sits on a single white sheet:
+   square corners, a thin outline, no shadow, no accent bar. Sections inside stay open. */
+body {
+  background: var(--grout);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+main {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  margin-top: var(--s2);
+  margin-bottom: var(--s1);
+  padding: var(--s2) 1.25rem var(--s2);
+  width: calc(100% - 2rem);
+}
+.site-foot { border-top: 0; margin-top: 0; }
+.pager::before { background: rgba(238,241,238,0.96); }
+.about-panel { background: #FFFFFF; }
+@media (min-width: 40rem) { main { padding: var(--s3) 2.5rem; } }
