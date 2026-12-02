@@ -9,6 +9,10 @@ window.SITE = {
   // Leave it empty and the site works exactly the same, without saving anything.
   saveEndpoint: "https://script.google.com/macros/s/AKfycbwMYG4DU-YbmB_vlbnOocaOFPLgk5wMnK9TX7FFKVSsGzRbBCSOuw6FRZpepy4X23PXoQ/exec",
 
+  // Speakers whose clips are NOT used as "hear an example" for non-speakers on the record page
+  // (they still appear everywhere else). S4: different variety; S6: recorded with Jyutping visible.
+  demoExclude: ["S4", "S6"],
+
   // ── Record page (record.html): what contributors are asked to say ──
   // Contributors only see characters + meaning, never Jyutping, so they say it their own way.
   // `key` names the word in the file name and the Sheet; it doesn't describe how anyone says it.

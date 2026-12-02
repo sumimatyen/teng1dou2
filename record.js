@@ -288,7 +288,7 @@
       stopLevel();
       releaseMic();
       const quiet = isQuiet() || Date.now() - recStart < MIN_MS;
-      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp, demoHeard: !!state.demoHeard[key] };
+      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp, demoHeard: state.demoHeard[key] || "" };
       recorder = null; recKey = null;
       render();
       if (ELDER && !quiet) new Audio(state.items[key].url).play().catch(() => {});
@@ -323,7 +323,7 @@
     if (!it || !S.saveEndpoint) return;
     it.status = "uploading"; render();
     // "-jp" at the end of the upload_id = Jyutping was showing when this take was recorded.
-    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36) + (it.jpShown ? "-jp" : "") + (it.demoHeard ? "-demo" : "");
+    const uploadId = state.code + "-" + key + "-" + Date.now().toString(36) + (it.jpShown ? "-jp" : "") + (it.demoHeard ? "-demo" + it.demoHeard : "");
     try {
       const data = await toBase64(it.blob);
       await fetch(S.saveEndpoint, {
@@ -368,7 +368,8 @@
   function demoClip(w) {
     if (!(w.key in demoPick)) {
       const C = window.CLIPS || {};
-      const pool = C[w.key] || C[w.key + "casual"] || [];
+      const skip = new Set(S.demoExclude || []);
+      const pool = (C[w.key] || C[w.key + "casual"] || []).filter(e => !skip.has(e.s));
       demoPick[w.key] = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
     }
     return demoPick[w.key];
@@ -377,7 +378,7 @@
     const btn = el("button", { type: "button", class: "small-btn demo" }, "▶ " + L.demo);
     const clip = demoClip(w);
     btn.addEventListener("click", () => {
-      state.demoHeard[w.key] = true;
+      state.demoHeard[w.key] = clip ? clip.s : "tts"; // which voice they heard
       btn.classList.add("is-playing");
       if (clip) {
         const a = new Audio(clip.file);
