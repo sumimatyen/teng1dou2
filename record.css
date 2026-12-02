@@ -88,3 +88,21 @@ body.elder .btn { min-height: 3.75rem; font-size: 1.2rem; }
 .elder-redo { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.25rem; min-height: 3rem;
   border: 0; background: none; color: var(--red); font: inherit; font-size: 1.05rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .elder-redo .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--red); }
+
+/* ── Open layout overrides ── */
+.code-box { background: none; border-radius: 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); }
+.rec-item + .rec-item { border-top: 1px solid var(--line); }
+.error-box { background: none; border: 0; border-radius: 0; padding: 0; color: var(--red); font-weight: 700; }
+.privacy { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.privacy summary { padding: 0.75rem 0; }
+.privacy[open] summary { border-bottom: 0; }
+.privacy dl { padding: 0 0 1rem; }
+.rec-take { background: none; border-radius: 0; padding: 0; color: var(--jade-deep); font-size: var(--s-1); letter-spacing: 0.02em; }
+.small-btn { background: transparent; }
+.small-btn.solid { background: var(--jade); }
+.done-mark { background: none; color: var(--line); border: 1.5px solid var(--line); }
+.done-mark.on { background: none; color: var(--jade); border-color: var(--jade); }
+/* 長輩模式 */
+.elder-take { background: none; border-radius: 0; padding: 0; color: var(--jade-deep); font-size: 1.1rem; }
+.elder-rec { border-radius: 999px; background: transparent; }
+.elder-card { padding-top: var(--s1); }

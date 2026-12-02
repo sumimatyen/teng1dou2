@@ -272,3 +272,72 @@ p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   Open layout (2026-12-02): no cards, no side-accent boxes, no rounded
+   containers, no shadows. Hierarchy comes from whitespace, alignment,
+   type size and thin rules.
+   ════════════════════════════════════════════════════════════════ */
+body { background: #F5F7F5; background-image: none; }
+main { padding-top: var(--s3); }
+
+/* sections instead of cards */
+.panel, .panel.quiet, .panel.mirror {
+  background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0;
+}
+.panel + .panel { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.panel.quiet { color: var(--ink-soft); }
+.panel.mirror h3 { font-size: var(--step); letter-spacing: 0.02em; color: var(--jade-deep); margin-bottom: 0.5rem; }
+
+/* step number: type, not a badge */
+.step-no {
+  display: block; width: auto; height: auto; margin: 0 0 0.25rem;
+  background: none; border-radius: 0; color: var(--jade);
+  font-size: var(--s2); line-height: 1; font-weight: 700;
+}
+
+/* intro: the word itself is the hero */
+.sign { background: none; color: var(--jade); padding: 0 0 var(--s1); margin-bottom: var(--s2); border-radius: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+.sign::after { content: none; }
+.sign .big { font-size: clamp(4.5rem, 22vw, 7rem); letter-spacing: 0.06em; }
+.sign .jp { color: var(--ink-soft); opacity: 1; margin-top: 0.25rem; }
+
+/* inputs: a single underline */
+.field {
+  border: 0; border-bottom: 2px solid var(--ink-soft); border-radius: 0;
+  background: transparent; padding: 0.6rem 0;
+}
+.field:focus { border-bottom-color: var(--jade); box-shadow: none; }
+
+/* notes: quieter type above a thin rule, no tinted box */
+.note {
+  background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line);
+  padding: var(--s1) 0 0; color: var(--ink-soft); font-size: 0.95em;
+}
+.note strong { color: var(--ink); }
+
+/* step 3 rows */
+.read-row + .read-row { border-top: 1px solid var(--line); }
+
+/* step 4: two columns split by a hairline, not two cards */
+.pair-grid { gap: 0; }
+.pair-opt { border: 0; border-radius: 0; padding: 0.25rem 1rem 0.25rem 0; }
+.pair-opt + .pair-opt { border-left: 1px solid var(--line); padding-left: 1rem; padding-right: 0; }
+.pair-opt.is-picked { border-color: var(--line); }
+.pair-opt.is-picked .tag { color: var(--jade-deep); }
+.pair-opt .pick { border-radius: 999px; background: none; }
+.pair-opt .pick:hover { background: none; text-decoration: underline; }
+
+/* buttons keep their shape; no fills on hover */
+.btn.ghost { background: transparent; }
+.btn.ghost:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.chip { background: transparent; }
+.chip.is-on { background: var(--jade); border-color: var(--jade); color: #fff; }
+
+/* about panel: a sheet under the header, separated by a rule */
+.about-panel { box-shadow: none; border-bottom: 1px solid var(--ink-soft); background: #F5F7F5; }
+.about-page { background: none; border: 0; border-radius: 0; padding: 0.75rem 0 0; border-top: 1px solid var(--line); color: var(--jade-deep); }
+
+/* footer & pager */
+.site-foot { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: var(--s2); }
+.pager::before { background: rgba(245,247,245,0.96); }

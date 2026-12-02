@@ -5,3 +5,7 @@
 .jp-mid sup { font-size: 0.6em; color: var(--red); margin-left: 1px; }
 .yours { color: var(--red); }
 .choice + .btn, .rec-status + .btn { margin-top: 0.5rem; }
+
+/* ── Open layout overrides ── */
+.answer-box { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 1.25rem 0; }
+.speaker-box { border: 0; border-radius: 0; padding: 0; margin: 0 0 1.5rem; }
