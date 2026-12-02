@@ -4,893 +4,2042 @@ window.CLIPS = {
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2casual/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2casual/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S19.mp3"
   }
  ],
  "gwong2dung1waa2standard": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/gwong2dung1waa2standard/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2standard/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2standard/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S19.mp3"
   }
  ],
  "jat1cai4": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jat1cai4/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/jat1cai4/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/jat1cai4/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S19.mp3"
   }
  ],
  "jyut6jyu5": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/jyut6jyu5/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/jyut6jyu5/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/jyut6jyu5/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S19.mp3"
   }
  ],
  "leng3": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/leng3/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/leng3/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/leng3/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/leng3/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/leng3/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/leng3/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/leng3/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/leng3/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/leng3/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/leng3/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/leng3/S19.mp3"
   }
  ],
  "m4goi1": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/m4goi1/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/m4goi1/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/m4goi1/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/m4goi1/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S19.mp3"
   }
  ],
  "nei5casual": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/nei5casual/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5casual/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/nei5casual/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/nei5casual/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S19.mp3"
   }
  ],
  "nei5hou2casual": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2casual/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2casual/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2casual/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S19.mp3"
   }
  ],
  "nei5hou2standard": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5hou2standard/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2standard/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2standard/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S19.mp3"
   }
  ],
  "nei5standard": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/nei5standard/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/nei5standard/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/nei5standard/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/nei5standard/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S19.mp3"
   }
  ],
  "ngo5casual": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5casual/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/ngo5casual/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/ngo5casual/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S19.mp3"
   }
  ],
  "ngo5standard": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/ngo5standard/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/ngo5standard/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/ngo5standard/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S19.mp3"
   }
  ],
  "si1": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/si1/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si1/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/si1/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/si1/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si1/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si1/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/si1/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si1/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/si1/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si1/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/si1/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/si1/S19.mp3"
   }
  ],
  "si2": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/si2/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si2/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/si2/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/si2/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si2/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si2/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/si2/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si2/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/si2/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si2/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/si2/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/si2/S19.mp3"
   }
  ],
  "si3": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si3/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si3/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si3/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/si3/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si3/S5.mp3"
-  },
-  {
-   "s": "S6",
-   "origin": "香港",
-   "file": "audio/clips/si3/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si3/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si3/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/si3/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/si3/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si3/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si3/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/si3/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si3/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/si3/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si3/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/si3/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/si3/S19.mp3"
   }
  ],
  "si4": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/si4/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si4/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/si4/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/si4/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si4/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si4/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/si4/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si4/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/si4/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si4/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/si4/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/si4/S19.mp3"
   }
  ],
  "si5": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/si5/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si5/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/si5/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/si5/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si5/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si5/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/si5/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si5/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/si5/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si5/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/si5/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/si5/S19.mp3"
   }
  ],
  "si6": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/si6/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/si6/S8.mp3"
   },
   {
-   "s": "S9",
+   "s": "S10",
    "origin": "香港",
-   "file": "audio/clips/si6/S9.mp3"
+   "group": "native",
+   "file": "audio/clips/si6/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si6/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si6/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/si6/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si6/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/si6/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/si6/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/si6/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/si6/S19.mp3"
   }
  ],
  "sik6faan6": [
   {
    "s": "S1",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S1.mp3"
   },
   {
    "s": "S2",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S2.mp3"
   },
   {
    "s": "S3",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S3.mp3"
   },
   {
    "s": "S4",
    "origin": "化州",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S4.mp3"
   },
   {
    "s": "S5",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S5.mp3"
   },
   {
    "s": "S6",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S6.mp3"
   },
   {
    "s": "S7",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S7.mp3"
   },
   {
    "s": "S8",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S8.mp3"
   },
   {
    "s": "S9",
    "origin": "香港",
+   "group": "native",
    "file": "audio/clips/sik6faan6/S9.mp3"
+  },
+  {
+   "s": "S10",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S10.mp3"
+  },
+  {
+   "s": "S11",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S11.mp3"
+  },
+  {
+   "s": "S12",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S12.mp3"
+  },
+  {
+   "s": "S13",
+   "origin": "廣州",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S13.mp3"
+  },
+  {
+   "s": "S14",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S14.mp3"
+  },
+  {
+   "s": "S15",
+   "origin": "台灣，母語是台灣華語",
+   "group": "learner",
+   "file": "audio/clips/sik6faan6/S15.mp3"
+  },
+  {
+   "s": "S17",
+   "origin": "香港九龍",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S17.mp3"
+  },
+  {
+   "s": "S18",
+   "origin": "",
+   "group": "learner",
+   "file": "audio/clips/sik6faan6/S18.mp3"
+  },
+  {
+   "s": "S19",
+   "origin": "廣州出身",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S19.mp3"
   }
  ]
 };

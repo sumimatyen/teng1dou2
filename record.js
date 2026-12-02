@@ -369,7 +369,9 @@
     if (!(w.key in demoPick)) {
       const C = window.CLIPS || {};
       const skip = new Set(S.demoExclude || []);
-      const pool = (C[w.key] || C[w.key + "casual"] || []).filter(e => !skip.has(e.s));
+      // examples model fluent speech: native speakers (and heritage speakers) only, minus excluded voices
+      const pool = (C[w.key] || C[w.key + "casual"] || [])
+        .filter(e => !skip.has(e.s) && (!e.group || e.group === "native" || e.group === "heritage"));
       demoPick[w.key] = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
     }
     return demoPick[w.key];
