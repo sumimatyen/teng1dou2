@@ -49,7 +49,9 @@ body {
   font-size: var(--step);
   line-height: 1.6;
 }
-html[lang="zh-Hant-TW"] body { font-family: var(--cjk); line-height: 1.75; }
+html[lang^="zh"] body { font-family: var(--cjk); line-height: 1.75; }
+html[lang="zh-Hans-CN"] { --cjk: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif; }
+#scriptBtn[hidden] { display: none; }
 
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }

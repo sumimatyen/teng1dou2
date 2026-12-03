@@ -53,6 +53,18 @@
       micDenied: "沒有麥克風權限。請在瀏覽器設定裡允許這個網站使用麥克風，然後重新整理頁面。",
       noRecorder: "這個瀏覽器不支援錄音。請改用手機上的 Chrome 或 Safari。",
       noEndpoint: "這個頁面還沒連到儲存位置，錄音不會被保存。",
+      offlineBanner: "這支手機連不上資料伺服器（在中國大陸很常見）。沒關係：錄音會先留在這一頁，錄完後下載成一個壓縮檔，再用微信傳給我就可以。下載之前請不要關掉或重新整理這一頁。",
+      local: "已錄好（存在這一頁）",
+      sendTitle: "最後一步：把錄音傳給我",
+      sendStep1: "1. 下載錄音壓縮檔",
+      downloadBtn: n => `下載 ${n} 個錄音（.zip）`,
+      downloaded: "已下載。如果找不到檔案，可以再按一次。",
+      sendStep2: "2. 加我微信",
+      wechatOpen: "在微信中打開",
+      qrHint: "也可以長按 QR 圖存到相簿，再用微信「掃一掃」，按右上角從相簿選這張圖。",
+      sendStep3: "3. 把檔案傳給我",
+      sendHow: "iPhone：打開「檔案」App →「下載項目」→ 長按這個檔案 → 分享 → 微信 → 選我。Android：在微信和我的對話裡按「＋」→「檔案」，選剛下載的檔案。",
+      sendNotYet: "錄好至少一個詞之後，這裡就可以下載。",
       allDone: "全部完成，謝謝你！可以直接關掉這個頁面。",
       back: "修改基本資料",
       newPerson: "換另一個人錄（產生新代號）",
@@ -120,6 +132,18 @@
       micDenied: "No microphone permission. Allow this site to use the microphone in your browser settings, then reload the page.",
       noRecorder: "This browser can't record audio. Please use Chrome or Safari on your phone.",
       noEndpoint: "This page isn't connected to storage yet, so recordings won't be saved.",
+      offlineBanner: "This phone can't reach the data server (common in mainland China). That's fine: your recordings stay on this page, and when you're done you download them as one zip file and send it to me on WeChat. Please don't close or reload this page before downloading.",
+      local: "Recorded (kept on this page)",
+      sendTitle: "Last step: send me your recordings",
+      sendStep1: "1. Download your recordings",
+      downloadBtn: n => `Download ${n} recordings (.zip)`,
+      downloaded: "Downloaded. If you can't find the file, tap again.",
+      sendStep2: "2. Add me on WeChat",
+      wechatOpen: "Open in WeChat",
+      qrHint: "Or long-press the QR code to save it, then in WeChat use Scan and pick the image from your photos (top right).",
+      sendStep3: "3. Send me the file",
+      sendHow: "iPhone: open the Files app → Downloads → long-press the file → Share → WeChat → choose me. Android: in our WeChat chat, tap + → File and pick the file you just downloaded.",
+      sendNotYet: "Once you've recorded at least one word, you can download here.",
       allDone: "All done, thank you! You can close this page.",
       back: "Edit your details",
       newPerson: "Someone else is recording (new code)",
@@ -166,6 +190,9 @@
     done: JSON.parse(store.get("rec-done") || "{}"),
     showJp: !ELDER && store.get("rec-jp") === "1",
     demoHeard: {},
+    // offline: Google can't be reached (or ?offline=1): keep takes on the page, zip them, send on WeChat
+    offline: new URLSearchParams(location.search).get("offline") === "1",
+    zipped: false,
     eIdx: 0
   };
   store.set("rec-code", state.code);
@@ -290,7 +317,8 @@
       stopLevel();
       releaseMic();
       const quiet = isQuiet() || Date.now() - recStart < MIN_MS;
-      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: "ready", quiet, jpShown: state.showJp, demoHeard: state.demoHeard[key] || "" };
+      state.items[key] = { blob, url: URL.createObjectURL(blob), mime: type, status: state.offline ? "local" : "ready", quiet, jpShown: state.showJp, demoHeard: state.demoHeard[key] || "" };
+      state.zipped = false;
       recorder = null; recKey = null;
       render();
       if (ELDER && !quiet) new Audio(state.items[key].url).play().catch(() => {});
@@ -310,6 +338,88 @@
     new Audio(it.url).play().catch(() => {});
   }
 
+  // ── offline mode ───────────────────────────────────────
+  function goOffline() {
+    if (state.offline) return;
+    state.offline = true;
+    Object.values(state.items).forEach(it => { if (["failed", "sent", "uploading", "ready"].includes(it.status)) it.status = "local"; });
+    render();
+  }
+  async function probeServer() {
+    if (state.offline || !S.saveEndpoint) return;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 7000);
+    try { await fetch(S.saveEndpoint + "?ping=" + Date.now(), { mode: "no-cors", cache: "no-store", signal: ctl.signal }); }
+    catch (e) { goOffline(); }
+    finally { clearTimeout(timer); }
+  }
+  window.addEventListener("beforeunload", e => {
+    if (state.offline && !state.zipped && Object.values(state.items).some(it => it.status === "local")) {
+      e.preventDefault(); e.returnValue = "";
+    }
+  });
+
+  // Minimal .zip writer (no compression: the audio is already compressed)
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function makeZip(files) {
+    const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+    const d = new Date();
+    const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    for (const f of files) {
+      const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, time, 2], [12, date, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, name.length, 2], [28, 0, 2]]
+        .forEach(([o, v, n]) => n === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, time, 2], [14, date, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, name.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, offset, 4]]
+        .forEach(([o, v, n]) => n === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    }
+    const size = central.reduce((a, b) => a + b.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, size, true); end.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: "application/zip" });
+  }
+  async function downloadZip() {
+    const enc = new TextEncoder(), files = [], clips = [];
+    for (const [key, it] of Object.entries(state.items)) {
+      if (!it.blob) continue;
+      const name = `${key}__${state.code}.${extFor(it.mime)}`;
+      files.push({ name, data: new Uint8Array(await it.blob.arrayBuffer()) });
+      clips.push({ word: key, file: name, jyutpingShown: !!it.jpShown, demo: it.demoHeard || "", quiet: !!it.quiet });
+    }
+    const info = {
+      project: "識聽識講，唔識寫", contributor: state.code, group: state.group, origin: state.origin.slice(0, 40),
+      consentPublic: state.consentPublic, consentResearch: state.consentResearch,
+      page: ELDER ? "elder" : "normal", language: HANS.on() ? "zh-Hans" : state.lang, created: new Date().toISOString(), clips
+    };
+    files.push({ name: "info.json", data: enc.encode(JSON.stringify(info, null, 1)) });
+    const blob = makeZip(files);
+    const a = el("a", { href: URL.createObjectURL(blob), download: `teng1dou2_${state.code}.zip` });
+    document.body.append(a); a.click(); a.remove();
+    state.zipped = true; render();
+  }
+  function sendPanel(L, list) {
+    const n = list.filter(w => state.items[w.key]?.blob).length;
+    const W = S.wechat || {};
+    return el("section", { class: "panel send-panel" },
+      el("h2", null, L.sendTitle),
+      el("h3", null, L.sendStep1),
+      n ? el("button", { type: "button", class: "btn solid wide", onclick: downloadZip }, L.downloadBtn(n)) : el("p", { class: "muted" }, L.sendNotYet),
+      state.zipped ? el("p", { class: "rec-status ok" }, L.downloaded) : null,
+      el("h3", null, L.sendStep2),
+      W.qr ? el("img", { src: W.qr, alt: "WeChat QR", class: "wechat-qr", width: "220", height: "220" }) : null,
+      W.url ? el("p", null, el("a", { class: "btn ghost", href: W.url }, L.wechatOpen)) : null,
+      el("p", { class: "muted" }, L.qrHint),
+      el("h3", null, L.sendStep3),
+      el("p", null, L.sendHow));
+  }
+
   // ── upload ─────────────────────────────────────────────
   function toBase64(blob) {
     return new Promise((res, rej) => {
@@ -322,7 +432,9 @@
 
   async function upload(key) {
     const it = state.items[key];
-    if (!it || !S.saveEndpoint) return;
+    if (!it) return;
+    if (state.offline) { it.status = "local"; render(); return; }
+    if (!S.saveEndpoint) return;
     it.status = "uploading"; render();
     // "-jp" at the end of the upload_id = Jyutping was showing when this take was recorded.
     const uploadId = state.code + "-" + key + "-" + Date.now().toString(36) + (it.jpShown ? "-jp" : "") + (it.demoHeard ? "-demo" + it.demoHeard : "");
@@ -346,6 +458,7 @@
       }
     } catch (e) {
       it.status = "failed";
+      goOffline(); // the server can't be reached: keep this and later takes on the page instead
     }
     render();
   }
@@ -407,7 +520,8 @@
   function formView() {
     const L = t();
     return [
-      !S.saveEndpoint ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.noEndpoint) : null,
+      state.offline ? el("p", { class: "offline-banner" }, L.offlineBanner)
+        : !S.saveEndpoint ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.noEndpoint) : null,
       el("section", { class: "panel" },
         el("h1", { style: "font-size:var(--s2)" }, L.introTitle),
         el("p", null, L.introBody)
@@ -483,6 +597,10 @@
     const pending = list.filter(w => state.items[w.key]?.status === "uploading").length;
     const failed = list.filter(w => ["failed", "sent"].includes(state.items[w.key]?.status));
 
+    if (state.eIdx >= list.length && state.offline) {
+      return [el("section", { class: "panel elder-done" }, el("h1", null, L.elderDone)), sendPanel(L, list),
+        el("p", null, el("button", { type: "button", class: "btn ghost", onclick: () => { state.eIdx = list.length - 1; render(true); } }, L.elderBack))];
+    }
     if (state.eIdx >= list.length) {
       return [el("section", { class: "panel elder-done" },
         el("h1", null, L.elderDone),
@@ -501,6 +619,7 @@
     const imitating = state.group === "none";
 
     return [
+      state.offline && state.eIdx === 0 ? el("p", { class: "offline-banner" }, L.offlineBanner) : null,
       state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
       state.eIdx === 0 ? el("section", { class: "panel quiet" }, el("p", null, imitating ? L.howToNone : L.elderHowTo)) : null,
       el("section", { class: "panel elder-card" },
@@ -541,9 +660,10 @@
       else if (it?.status === "saved") { status = L.saved; cls += " ok"; }
       else if (it?.status === "sent") { status = L.sent; }
       else if (it?.status === "failed") { status = L.failed; cls += " err"; }
+      else if (it?.status === "local") { status = L.local; cls += " ok"; }
       else if (state.done[w.key]) { status = L.saved; cls += " ok"; }
       else if (it?.quiet && !recording) { status = L.quiet; cls += " err"; }
-      const uploaded = it && it.status === "saved";
+      const uploaded = it && (it.status === "saved" || it.status === "local");
       const retry = it && (it.status === "sent" || it.status === "failed");
 
       return el("div", { class: "rec-item" },
@@ -552,7 +672,7 @@
             w.hint ? el("span", { class: "rec-hint" }, g(w.hint)) : null),
           w.take ? el("div", { class: "rec-take" }, w.take) : null,
           state.showJp && w.jp ? jpEl(w.jp) : null),
-        el("div", { class: "done-mark" + (state.done[w.key] ? " on" : ""), "aria-hidden": "true" }, "✓"),
+        el("div", { class: "done-mark" + (state.done[w.key] || it?.status === "local" ? " on" : ""), "aria-hidden": "true" }, "✓"),
         el("div", { class: "rec-actions" },
           el("button", {
             type: "button", class: "rec-btn" + (recording ? " is-recording" : ""),
@@ -573,6 +693,7 @@
     });
     const n = list.filter(w => state.done[w.key]).length;
     return [
+      state.offline ? el("p", { class: "offline-banner" }, L.offlineBanner) : null,
       state.micError ? el("div", { class: "error-box", style: "margin-bottom:1rem" }, L.micDenied) : null,
       el("section", { class: "panel quiet" },
         el("p", null, imitating ? L.howToNone : L.howTo),
@@ -585,7 +706,8 @@
           el("span", null, L.showJp)),
         state.showJp ? el("p", { class: "muted jp-note" }, L.jpNote) : null),
       el("section", { class: "panel" }, ...rows),
-      n === list.length ? el("section", { class: "panel mirror" }, el("p", null, el("strong", null, L.allDone))) : null,
+      n === list.length && !state.offline ? el("section", { class: "panel mirror" }, el("p", null, el("strong", null, L.allDone))) : null,
+      state.offline ? sendPanel(L, list) : null,
       el("p", { style: "margin-top:1rem" },
         el("button", { type: "button", class: "btn ghost", onclick: () => { stopRec(); state.phase = "form"; render(true); } }, L.back))
     ];
@@ -598,7 +720,7 @@
     document.getElementById("barTitle").textContent = L.title;
     langBtn.textContent = L.langBtn;
     const keys = S.recordList.flatMap(w => (w.twice && state.group !== "none" ? [w.key + "casual", w.key + "standard"] : [w.key]));
-    const n = keys.filter(k => state.done[k]).length;
+    const n = keys.filter(k => state.done[k] || state.items[k]?.status === "local").length;
     countLabel.textContent = state.phase === "record" ? L.count(n, keys.length) : "";
     stage.replaceChildren(...(state.phase === "form" ? formView() : ELDER ? elderView() : recordView()).filter(Boolean));
     if (moveFocus) { stage.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
@@ -610,4 +732,5 @@
     render();
   });
   render();
+  probeServer();
 })();
