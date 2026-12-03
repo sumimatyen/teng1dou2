@@ -396,7 +396,7 @@
     const info = {
       project: "識聽識講，唔識寫", contributor: state.code, group: state.group, origin: state.origin.slice(0, 40),
       consentPublic: state.consentPublic, consentResearch: state.consentResearch,
-      page: ELDER ? "elder" : "normal", language: state.lang, created: new Date().toISOString(), clips
+      page: ELDER ? "elder" : "normal", language: HANS.on() ? "zh-Hans" : state.lang, created: new Date().toISOString(), clips
     };
     files.push({ name: "info.json", data: enc.encode(JSON.stringify(info, null, 1)) });
     const blob = makeZip(files);
