@@ -108,3 +108,10 @@ body.elder .btn { min-height: 3.75rem; font-size: 1.2rem; }
 .elder-card { padding-top: var(--s1); }
 /* main card: the base rule's bottom space for the fixed pager isn't needed here */
 main { padding-bottom: var(--s2); }
+
+/* ── offline mode ── */
+.offline-banner { margin: 0 0 var(--s1); padding: 0 0 var(--s1); border-bottom: 1px solid var(--line); color: var(--jade-deep); font-weight: 700; }
+.send-panel h2 { font-size: var(--s1); }
+.send-panel h3 { font-size: var(--step); margin: var(--s1) 0 0.5rem; color: var(--jade-deep); }
+.wechat-qr { display: block; width: 220px; height: 220px; image-rendering: pixelated; border: 1px solid var(--line); margin: 0.25rem 0 0.75rem; }
+.send-panel a.btn { text-decoration: none; }

@@ -13,6 +13,10 @@ window.SITE = {
   // (they still appear everywhere else). S4: different variety; S6: recorded with Jyutping visible.
   demoExclude: ["S4", "S6"],
 
+  // Offline mode (e.g. mainland China, where Google is blocked): recordings are zipped on the phone
+  // and sent to the researcher on WeChat.
+  wechat: { url: "https://u.wechat.com/ICw3QOTGeEJUcIPu3pr-vcU?s=2", qr: "img/wechat-qr.png" },
+
   // ── Record page (record.html): what contributors are asked to say ──
   // Contributors only see characters + meaning, never Jyutping, so they say it their own way.
   // `key` names the word in the file name and the Sheet; it doesn't describe how anyone says it.

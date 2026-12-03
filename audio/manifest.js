@@ -1468,12 +1468,6 @@ window.CLIPS = {
    "file": "audio/clips/si2/S8.mp3"
   },
   {
-   "s": "S10",
-   "origin": "香港",
-   "group": "native",
-   "file": "audio/clips/si2/S10.mp3"
-  },
-  {
    "s": "S11",
    "origin": "香港",
    "group": "native",
