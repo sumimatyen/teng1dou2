@@ -367,3 +367,16 @@ main {
 .pager::before { background: rgba(238,241,238,0.96); }
 .about-panel { background: #FFFFFF; }
 @media (min-width: 40rem) { main { padding: var(--s3) 2.5rem; } }
+
+/* real voices on the main site */
+.voice-box { margin-top: var(--s1); padding-top: var(--s1); border-top: 1px solid var(--line); }
+.voice-box p { margin-bottom: 0.5rem; }
+.voice-label { display: block; font-size: var(--s-1); color: var(--ink-soft); margin-bottom: 0.3rem; }
+.voice-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.voice-btn { border: 0; border-top: 1px solid var(--line); background: none; min-height: 2.6rem; text-align: left; padding: 0 0.25rem; font: inherit; color: var(--ink); cursor: pointer; }
+.voice-btn:hover { color: var(--jade-deep); text-decoration: underline; text-underline-offset: 3px; }
+.voice-btn.is-playing { color: var(--red); font-weight: 700; }
+.tone-voices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.75rem; margin: 0.25rem 0 0.75rem; }
+.tone-voices .voice-label { display: inline; margin: 0 0.25rem 0 0; }
+.voice-pick { border: 0; background: none; padding: 0.3rem 0.1rem; font: inherit; font-family: var(--latin); color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; }
+.voice-pick.is-on { color: var(--jade-deep); font-weight: 700; border-bottom-color: var(--jade); }

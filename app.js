@@ -119,14 +119,14 @@
     current = null;
   }
 
-  async function play(id, ttsText, btn) {
+  async function play(id, ttsText, btn, file) {
     stopCurrent();
-    const status = await checkFile(id);
+    const status = file ? "clip" : await checkFile(id);
     if (btn) btn.classList.add("is-playing");
     const done = () => { if (current && current.btn === btn) { btn?.classList.remove("is-playing"); current = null; } };
 
-    if (status === "file") {
-      const a = new Audio(url(id));
+    if (status === "file" || status === "clip") {
+      const a = new Audio(file || url(id));
       current = { stop: () => { a.pause(); a.currentTime = 0; }, btn };
       a.addEventListener("ended", done);
       a.addEventListener("error", done);
@@ -151,15 +151,68 @@
     const btn = el("button", {
       type: "button", class: "play",
       "aria-label": opts.aria || t().play,
-      onclick: () => play(id, ttsText, btn)
+      onclick: () => play(id, ttsText, btn, opts.file)
     }, el("span", { class: "icon", "aria-hidden": "true" }), label);
     const badge = el("span", { class: "badge" });
-    checkFile(id).then(st => {
+    if (!opts.file) checkFile(id).then(st => {
       if (st === "file") return;
       if (ttsText && hkVoice) badge.textContent = t().ttsBadge;
       else { badge.textContent = t().missing; btn.disabled = true; }
     });
     return opts.noBadge ? btn : el("span", null, btn, badge);
+  }
+
+  // ── real recordings (audio/manifest.js, audio/lazy.js) ──
+  // Main-site voices: native / heritage speakers, minus excluded ones, so they match the notes about
+  // Hong Kong broadcast-standard sounds. Each visitor hears one speaker for steps 1 and 3.
+  const CL = window.CLIPS || {};
+  const LZ = window.LAZY || { pairs: {}, stats: {} };
+  const EXCL = new Set(S.demoExclude || []);
+  const okVoice = e => (!e.group || e.group === "native" || e.group === "heritage") && !EXCL.has(e.s);
+  const clipKey = id => (CL[id] ? id : CL[id + "casual"] ? id + "casual" : null);
+  const voicesFor = id => (clipKey(id) ? CL[clipKey(id)].filter(okVoice) : []);
+  const clipFor = (id, sp) => voicesFor(id).find(e => e.s === sp) || null;
+  function pickVoice(ids) {
+    const cover = {};
+    ids.forEach(id => voicesFor(id).forEach(e => { cover[e.s] = (cover[e.s] || 0) + 1; }));
+    const max = Math.max(0, ...Object.values(cover));
+    const best = Object.keys(cover).filter(k => cover[k] === max);
+    return best.length ? best[Math.floor(Math.random() * best.length)] : "";
+  }
+  state.voice = pickVoice([...S.hear.map(w => w.id), ...S.read.map(w => w.id)]);
+  // tone chart: speakers with all six tones; default is the lowest-numbered one, visitors can switch
+  const toneVoices = (() => {
+    const sets = S.tones.map(tn => new Set(voicesFor(tn.id).map(e => e.s)));
+    return [...sets[0]].filter(sp => sets.every(set => set.has(sp))).sort((a, b) => +a.slice(1) - +b.slice(1));
+  })();
+  state.toneVoice = toneVoices[0] || "";
+  state.othersPick = {};
+  // step 4: one speaker per pair, chosen at random from the researcher-labelled pairs
+  state.pairSpeaker = S.pairs.map(p => {
+    const pool = LZ.pairs[p.a.id] || [];
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  });
+  const placeOf = sp => { for (const v of Object.values(CL)) { const e = v.find(x => x.s === sp); if (e) return e.origin; } return ""; };
+
+  // after a reveal: who you heard + up to 10 other voices
+  function voiceBox(id, sp) {
+    if (!sp) return null;
+    const key = "o" + id;
+    if (!state.othersPick[key]) {
+      const pool = voicesFor(id).filter(e => e.s !== sp);
+      for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
+      state.othersPick[key] = pool.slice(0, 10).sort((a, b) => +a.s.slice(1) - +b.s.slice(1));
+    }
+    const others = state.othersPick[key];
+    return el("div", { class: "voice-box" },
+      el("p", null, el("strong", null, t().heardSpeaker(sp, placeOf(sp)))),
+      others.length ? el("div", { class: "voice-list" },
+        el("span", { class: "voice-label" }, t().othersLabel),
+        el("div", { class: "voice-grid" }, ...others.map(x => {
+          const b = el("button", { type: "button", class: "voice-btn" }, "▶ " + x.s + (x.origin ? "・" + x.origin : ""));
+          b.addEventListener("click", () => play(id, null, b, x.file));
+          return b;
+        }))) : null);
   }
 
   // ── steps ──────────────────────────────────────────────
@@ -242,7 +295,7 @@
       });
       function reveal() {
         state.hearShown[i] = true;
-        save("hear", w.id, state.hearInput[i].trim());
+        save("hear", w.id + "@" + (clipFor(w.id, state.voice) ? state.voice : "tts"), state.hearInput[i].trim());
         render();
       }
 
@@ -250,7 +303,7 @@
         ...stepHeader(1, t().hearTitle),
         el("p", null, t().hearBody),
         el("div", { class: "counter" }, t().wordOf(i + 1, S.hear.length)),
-        playButton(w.id, w.hanzi),
+        playButton(w.id, w.hanzi, { file: clipFor(w.id, state.voice)?.file }),
         field
       ];
 
@@ -271,6 +324,7 @@
             )
           ),
           el("div", { class: "note" }, gloss(w.note)),
+          clipFor(w.id, state.voice) ? voiceBox(w.id, state.voice) : null,
           i < S.hear.length - 1
             ? el("p", { style: "margin-top:1.25rem" },
                 el("button", { type: "button", class: "btn solid wide", onclick: () => { state.hearIdx++; render(); } }, t().hearNextWord))
@@ -315,7 +369,7 @@
           state.toneOn = k;
           svg.querySelectorAll(".tone-hit").forEach((n, j) => n.classList.toggle("is-on", j === k));
           glossLine.textContent = `${tn.hanzi}　${gloss(tn.gloss)}`;
-          play(tn.id, tn.hanzi, null);
+          play(tn.id, tn.hanzi, null, clipFor(tn.id, state.toneVoice)?.file);
         };
         g.addEventListener("click", go);
         g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -329,10 +383,17 @@
         status.textContent = hkVoice ? t().ttsBadge : t().missing;
       });
 
+      const voiceRow = toneVoices.length > 1 ? el("div", { class: "tone-voices" },
+        el("span", { class: "voice-label" }, t().toneVoice),
+        ...toneVoices.map(sp => el("button", {
+          type: "button", class: "voice-pick" + (sp === state.toneVoice ? " is-on" : ""),
+          "aria-pressed": sp === state.toneVoice ? "true" : "false",
+          onclick: () => { state.toneVoice = sp; render(); }
+        }, sp))) : null;
       return [el("section", { class: "panel" },
         ...stepHeader(2, t().toneTitle),
         el("p", null, t().toneBody),
-        svg, glossLine, status,
+        svg, glossLine, voiceRow, toneVoices.length ? null : status,
         el("div", { class: "note" }, t().toneNote)
       ), mirrorCard("tones")];
     },
@@ -344,7 +405,7 @@
           el("div", { class: "jp-big" }, jp(w.jp)),
           shown
             ? el("div", { class: "reveal" },
-                playButton(w.id, w.hanzi),
+                playButton(w.id, w.hanzi, { file: clipFor(w.id, state.voice)?.file }),
                 el("div", { class: "answer" },
                   el("span", { class: "h", lang: "zh-Hant" }, w.hanzi),
                   glossFor(w.gloss, w.hanzi) ? el("span", { class: "g" }, glossFor(w.gloss, w.hanzi)) : null))
@@ -352,7 +413,7 @@
                 type: "button", class: "btn ghost",
                 onclick: () => {
                   state.readShown[i] = true; render();
-                  play(w.id, w.hanzi, null);
+                  play(w.id, w.hanzi, null, clipFor(w.id, state.voice)?.file);
                 }
               }, t().readTry)
         );
@@ -370,10 +431,25 @@
       const picked = state.pairPicked[i];
       const order = state.pairOrder[i];
 
+      const real = state.pairSpeaker[i]; // { s, origin, casual, standard, casualLabel, standardLabel } or null
       const opts = order.map((key, slot) => {
         const v = p[key];
         const letter = slot === 0 ? "A" : "B";
         const isStd = key === "a";
+        if (real) {
+          return el("div", { class: "pair-opt" + (picked === key ? " is-picked" : "") },
+            el("div", { class: "tag" }, picked ? jp(isStd ? real.standardLabel : real.casualLabel) : letter),
+            picked ? el("div", { class: "std-label" }, isStd ? t().pairTakeStd : t().pairTakeCasual) : null,
+            playButton(v.id, null, { noBadge: true, aria: `${t().play} ${letter}`, file: isStd ? real.standard : real.casual }),
+            picked ? null : el("button", {
+              type: "button", class: "pick",
+              onclick: () => {
+                state.pairPicked[i] = key;
+                save("pair", p.hanzi + "@" + real.s, isStd ? "standard:" + real.standardLabel : "casual:" + real.casualLabel);
+                render();
+              }
+            }, t().pairPickA));
+        }
         return el("div", { class: "pair-opt" + (picked === key ? " is-picked" : "") },
           el("div", { class: "tag" }, picked ? jp(v.jp) : letter),
           picked ? el("div", { class: "std-label" }, isStd ? t().pairStd : t().pairLazy) : null,
@@ -399,20 +475,24 @@
         el("div", { class: "pair-grid" }, opts)
       ];
       if (picked) {
+        const st = LZ.stats[p.a.id];
         body.push(el("div", { class: "reveal" },
-          el("div", { class: "note" },
-            el("p", null, el("strong", null, t().pairReveal)),
-            el("p", null, t().pairExplain(p.a.jp, p.b.jp))
-          ),
+          real
+            ? el("div", { class: "note" },
+                el("p", null, el("strong", null, t().pairRealReveal(real.s, real.origin, real.casualLabel, real.standardLabel))),
+                st && st.n ? el("p", null, t().pairStats(st)) : null)
+            : el("div", { class: "note" },
+                el("p", null, el("strong", null, t().pairReveal)),
+                el("p", null, t().pairExplain(p.a.jp, p.b.jp))),
           i < S.pairs.length - 1
             ? el("p", { style: "margin-top:1.25rem" },
                 el("button", { type: "button", class: "btn solid wide", onclick: () => { state.pairIdx++; render(); } }, t().hearNextWord))
             : el("p", { class: "end-q", style: "margin-top:1.25rem;font-size:1.2em" }, t().pairQuestion)
         ));
       }
-      // tell people when a pair can't be compared yet
+      // tell people when a pair can't be compared yet (only when there's no real pair)
       const missingNote = el("p", { class: "muted" });
-      Promise.all([checkFile(p.a.id), checkFile(p.b.id)]).then(r => {
+      if (!real) Promise.all([checkFile(p.a.id), checkFile(p.b.id)]).then(r => {
         if (r.includes("missing")) missingNote.textContent = t().missing;
       });
       body.push(missingNote);
