@@ -122,23 +122,23 @@ window.LAZY = {
  },
  "stats": {
   "ngo5": {
-   "n": 9,
-   "casualLazy": 5,
-   "standardStd": 9,
+   "n": 8,
+   "casualLazy": 4,
+   "standardStd": 8,
    "lazy": "o5",
    "std": "ngo5"
   },
   "nei5": {
-   "n": 9,
+   "n": 8,
    "casualLazy": 4,
-   "standardStd": 8,
+   "standardStd": 7,
    "lazy": "lei5",
    "std": "nei5"
   },
   "gwong2dung1waa2": {
-   "n": 10,
+   "n": 9,
    "casualLazy": 3,
-   "standardStd": 9,
+   "standardStd": 8,
    "lazy": "gong2",
    "std": "gwong2"
   }
