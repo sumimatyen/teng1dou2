@@ -6,7 +6,7 @@ window.shareSection = (() => {
   "use strict";
   const LINES = {
     main: { zh: "聽得懂，寫得出來嗎？用幾分鐘試試看廣東話。", en: "Can you write down Cantonese you hear? Try it in a few minutes." },
-    transcribe: { zh: "完全不會廣東話？最歡迎你來聽一聽，寫下來。", en: "Don't speak any Cantonese? You're the most welcome: listen and write it down." },
+    transcribe: { zh: "聽幾個廣東話詞，寫下來。完全不會廣東話也歡迎。", en: "Hear a few Cantonese words and write them down. No Cantonese needed." },
     native: { zh: "你分得出誰是廣東話母語者嗎？", en: "Can you tell who's a native Cantonese speaker?" }
   };
   const COPY = {
@@ -43,7 +43,7 @@ window.moreGames = (() => {
   "use strict";
   const GAMES = [
     { key: "main", href: "./", name: { zh: "識聽識講，唔識寫", en: "Can hear it, can't write it" }, line: { zh: "五個小步驟，試試看寫下聽到的廣東話。", en: "Five short steps: try writing down the Cantonese you hear." } },
-    { key: "transcribe", href: "transcribe.html", name: { zh: "聽一聽，寫下來", en: "Listen, then write it down" }, line: { zh: "完全不會廣東話？最歡迎你來聽一聽，寫下來。", en: "Don't speak any Cantonese? You're the most welcome: listen and write it down." } },
+    { key: "transcribe", href: "transcribe.html", name: { zh: "聽一聽，寫下來", en: "Listen, then write it down" }, line: { zh: "聽幾個廣東話詞，寫下來。完全不會廣東話也歡迎。", en: "Hear a few Cantonese words and write them down. No Cantonese needed." } },
     { key: "native", href: "native.html", name: { zh: "像不像母語者？", en: "Native or not?" }, line: { zh: "你分得出誰是廣東話母語者嗎？", en: "Can you tell who's a native Cantonese speaker?" } },
     { key: "record", href: "record.html", name: { zh: "幫我錄個音", en: "Record your voice" }, line: { zh: "錄幾個廣東話詞，不會廣東話也可以。", en: "Record a few Cantonese words. No Cantonese needed." } }
   ];
