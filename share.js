@@ -48,13 +48,15 @@ window.moreGames = (() => {
     { key: "record", href: "record.html", name: { zh: "幫我錄個音", en: "Record your voice" }, line: { zh: "錄幾個廣東話詞，不會廣東話也可以。", en: "Record a few Cantonese words. No Cantonese needed." } }
   ];
   const T = { zh: "還想玩嗎？", en: "Want to play more?" };
+  // games not linked from the others yet (the main site is still being finalised)
+  const HIDE = new Set(["main"]);
   return function moreGames(page) {
     const lang = (document.documentElement.lang || "").startsWith("en") ? "en" : "zh";
     const sec = document.createElement("section"); sec.className = "panel quiet more-games";
     const h = document.createElement("h3"); h.textContent = T[lang]; sec.append(h);
     const list = document.createElement("div"); list.className = "more-links";
     for (const g of GAMES) {
-      if (g.key === page) continue;
+      if (g.key === page || HIDE.has(g.key)) continue;
       const a = document.createElement("a"); a.className = "game-link"; a.href = g.href;
       const n = document.createElement("strong"); n.textContent = g.name[lang] + " →";
       const l = document.createElement("span"); l.textContent = g.line[lang];
