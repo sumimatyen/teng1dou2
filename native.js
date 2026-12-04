@@ -44,6 +44,8 @@
       whyTextPh: "想多說一點的話寫在這裡（可不填）",
       pickFirst: "請先選一個判斷。",
       skip: "跳過這個聲音",
+      skipWhy: "為什麼跳過？（選一個就會跳到下一個）",
+      skipReasons: { unclear: "聽不清楚", cant: "真的判斷不了", me: "這是我自己的聲音", know: "我認得這個人", other: "其他" },
       skipped: "（跳過）",
       next: "下一個聲音",
       finish: "看看他們是誰",
@@ -107,6 +109,8 @@
       whyTextPh: "Say more here if you like (optional)",
       pickFirst: "Please pick one first.",
       skip: "Skip this voice",
+      skipWhy: "Why skip? (picking one moves on)",
+      skipReasons: { unclear: "Can't hear it clearly", cant: "I really can't tell", me: "This is my own voice", know: "I know this person", other: "Other" },
       skipped: "(skipped)",
       next: "Next voice",
       finish: "See who they are",
@@ -179,7 +183,7 @@
     judge: voices.map(() => ""),
     why: voices.map(() => []),
     whyText: voices.map(() => ""),
-    pickError: false,
+    pickError: false, skipOpen: false,
     mirror: "",
     thoughts: "", thoughtsSent: false
   };
@@ -293,13 +297,15 @@
     playBtn.addEventListener("click", () => playSix(v, playBtn, syls));
 
     const advance = () => {
+      state.skipOpen = false;
       if (i < voices.length - 1) { state.idx++; render(true); }
       else { state.phase = "reveal"; render(true); }
     };
-    const skip = () => {
+    const skip = reason => {
       stopAll();
-      state.judge[i] = "skip"; state.why[i] = []; state.pickError = false;
+      state.judge[i] = "skip"; state.why[i] = []; state.pickError = false; state.skipOpen = false;
       save("native-judge", itemOf(v), "skip");
+      save("native-skip", itemOf(v), reason);
       advance();
     };
     const commit = () => {
@@ -336,8 +342,12 @@
       state.pickError ? el("p", { class: "rec-status err" }, L.pickFirst) : null,
       el("button", { type: "button", class: "btn solid wide", onclick: commit },
         i < voices.length - 1 ? L.next : L.finish),
-      el("p", { style: "margin-top:0.75rem;text-align:center" },
-        el("button", { type: "button", class: "link-btn", onclick: skip }, L.skip)))];
+      state.skipOpen
+        ? el("fieldset", { class: "choice reveal", style: "margin-top:1.25rem" },
+            el("legend", null, L.skipWhy),
+            chips(L.skipReasons, () => false, k => skip(k)))
+        : el("p", { style: "margin-top:0.75rem;text-align:center" },
+            el("button", { type: "button", class: "link-btn", onclick: () => { state.skipOpen = true; render(); } }, L.skip)))];
   }
 
   function revealView() {
