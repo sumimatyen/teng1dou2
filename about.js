@@ -25,6 +25,7 @@
       school: "國立政治大學",
       contact: "聯絡：",
       updated: "最後更新：",
+      method: "網站上的錄音由參與者用自己的手機或電腦錄製上傳，音質不一。本計畫沒有經過 Praat 等專業語音分析，對聲調和發音的判斷都是用耳朵聽的。",
       sep: "｜"
     },
     en: {
@@ -48,6 +49,7 @@
       school: "National Chengchi University",
       contact: "Contact: ",
       updated: "Last updated: ",
+      method: "Recordings on this site were made and uploaded by participants on their own devices, so their quality varies. This project has not used professional phonetic analysis (such as Praat); all judgements about tones and sounds were made by ear.",
       sep: " | "
     }
   };
@@ -104,7 +106,8 @@
     if (foot) foot.replaceChildren(
       el("span", { class: "foot-credit" }, L.credit, L.sep, L.school),
       el("span", { class: "foot-contact" }, L.contact, mail()),
-      updated ? el("span", { class: "foot-updated" }, L.updated, updated) : null);
+      updated ? el("span", { class: "foot-updated" }, L.updated, updated) : null,
+      el("span", { class: "foot-method" }, L.method));
   }
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   render();

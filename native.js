@@ -60,6 +60,7 @@
       noteMatch: "你的判斷和說話者的身分都對得上，或者你選了說不準。即使如此：你剛才靠的那些線索，是從哪裡學來的？",
       noteTonal: "這一頁的學習者，母語都有聲調（例如華語、台語）。之後會加入母語沒有聲調的學習者（例如英語、日語），到時候大家判斷的理由會不會不一樣？",
       noteMixed: "這一頁的學習者裡，有些人的母語有聲調（例如華語、台語），有些沒有（例如英語、日語）。你的判斷有沒有跟著這一點走？",
+      toneMerge: "不少香港母語者的第 3、6 聲（試／事）或第 2、5 聲（史／市）聽起來很接近，甚至唸成一樣，這是正在發生的語音變化，不是唸錯。另外，這些錄音是單獨唸一個字，聲調可能和同一個字在句子裡自然說出來時不太一樣。",
       metaTitle: "我們一直在評論別人怎麼說話",
       metaBody: "判斷「像不像母語者」的時候，我們用的往往是一些說不太出來、卻大家默認的標準。語言人類學把這種「對說話方式的評論和分類」叫做後設語用（metapragmatics）。這一頁收集的，就是這些評論。",
       mirrorTitle: "換成台灣呢？",
@@ -120,6 +121,7 @@
       noteMatch: "Your judgements lined up with how the speakers describe themselves, or you said you couldn't tell. Even so: where did you learn the cues you just used?",
       noteTonal: "Every learner on this page has a first language with tones (e.g. Mandarin, Taiwanese Hokkien). Learners whose first language has no tones (e.g. English, Japanese) will be added later. Will people's reasons change?",
       noteMixed: "Some learners on this page have a first language with tones (e.g. Mandarin, Taiwanese Hokkien), others don't (e.g. English, Japanese). Did your judgements follow that line?",
+      toneMerge: "Many Hong Kong native speakers say tones 3 and 6 (試/事), or 2 and 5 (史/市), very close together or even the same. That's a sound change in progress, not a mistake. Also, these recordings are single syllables said on their own, so the tones may differ from how the same word sounds in a sentence.",
       metaTitle: "We are always commenting on how others speak",
       metaBody: "When we judge whether someone 'sounds native', we use standards we can rarely spell out, but that everyone seems to share. Linguistic anthropology calls this kind of commentary on ways of speaking metapragmatics. This page collects exactly that commentary.",
       mirrorTitle: "And in Taiwan?",
@@ -355,6 +357,7 @@
     if (learnerOn.length) notes.push(L.noteLearnerOn(join(learnerOn)));
     if (!notes.length) notes.push(L.noteMatch);
     const types = new Set(voices.filter(isLearner).map(v => l1Type(v.s)));
+    notes.push(L.toneMerge);
     if (types.size) notes.push(types.has("nontonal") && types.has("tonal") ? L.noteMixed : types.has("tonal") ? L.noteTonal : null);
 
     return [

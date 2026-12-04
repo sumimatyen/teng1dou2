@@ -394,7 +394,8 @@
         ...stepHeader(2, t().toneTitle),
         el("p", null, t().toneBody),
         svg, glossLine, voiceRow, toneVoices.length ? null : status,
-        el("div", { class: "note" }, t().toneNote)
+        el("div", { class: "note" }, t().toneNote),
+        el("p", { class: "muted" }, t().toneMerge)
       ), mirrorCard("tones")];
     },
 

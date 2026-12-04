@@ -382,3 +382,4 @@ main {
 .tone-voices .voice-label { display: inline; margin: 0 0.25rem 0 0; }
 .voice-pick { border: 0; background: none; padding: 0.3rem 0.1rem; font: inherit; font-family: var(--latin); color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; }
 .voice-pick.is-on { color: var(--jade-deep); font-weight: 700; border-bottom-color: var(--jade); }
+.site-foot .foot-method { flex-basis: 100%; margin-top: 0.4rem; font-size: 0.85em; color: var(--ink-soft); }
