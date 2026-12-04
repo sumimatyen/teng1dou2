@@ -556,12 +556,8 @@
                 }
               }, t().thoughtsSend))
       ),
-      el("section", { class: "panel quiet" },
-        el("h3", { style: "margin:0 0 0.75rem;font-size:var(--s1)" }, t().moreTitle),
-        el("div", { class: "more-links" },
-          el("a", { class: "btn ghost", href: "record.html" }, t().moreRecord),
-          el("a", { class: "btn ghost", href: "transcribe.html" }, t().moreTranscribe),
-          el("a", { class: "btn ghost", href: "native.html" }, t().moreNative)))
+      window.shareSection?.("main"),
+      window.moreGames?.("main")
       ];
     }
   };

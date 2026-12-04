@@ -383,3 +383,12 @@ main {
 .voice-pick { border: 0; background: none; padding: 0.3rem 0.1rem; font: inherit; font-family: var(--latin); color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; }
 .voice-pick.is-on { color: var(--jade-deep); font-weight: 700; border-bottom-color: var(--jade); }
 .site-foot .foot-method { flex-basis: 100%; margin-top: 0.4rem; font-size: 0.85em; color: var(--ink-soft); }
+/* end screens: share + more games */
+.panel.share .btn { margin-top: 0.25rem; }
+.more-games h3 { margin: 0 0 0.5rem; font-size: var(--s1); color: var(--jade-deep); }
+.more-games .more-links { gap: 0; }
+.game-link { display: block; padding: 0.85rem 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.game-link:last-child { border-bottom: 1px solid var(--line); }
+.game-link strong { display: block; color: var(--jade-deep); }
+.game-link span { color: var(--ink-soft); font-size: 0.92em; }
+.game-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }

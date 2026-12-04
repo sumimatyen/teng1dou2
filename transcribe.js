@@ -370,10 +370,8 @@
                   state.thoughtsSent = true; render();
                 }
               }, L.thoughtsSend))),
-      el("section", { class: "panel quiet" },
-        el("div", { class: "more-links" },
-          el("a", { class: "btn ghost", href: "record.html" }, L.toRecord),
-          el("a", { class: "btn ghost", href: "./" }, L.toMain)))
+      window.shareSection?.("transcribe"),
+      window.moreGames?.("transcribe")
     ];
   }
 
