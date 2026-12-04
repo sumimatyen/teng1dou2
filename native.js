@@ -43,6 +43,8 @@
       },
       whyTextPh: "想多說一點的話寫在這裡（可不填）",
       pickFirst: "請先選一個判斷。",
+      skip: "跳過這個聲音",
+      skipped: "（跳過）",
       next: "下一個聲音",
       finish: "看看他們是誰",
       missing: "錄音待補",
@@ -104,6 +106,8 @@
       },
       whyTextPh: "Say more here if you like (optional)",
       pickFirst: "Please pick one first.",
+      skip: "Skip this voice",
+      skipped: "(skipped)",
       next: "Next voice",
       finish: "See who they are",
       missing: "Recording to come",
@@ -288,6 +292,16 @@
       el("span", { class: "icon", "aria-hidden": "true" }), el("span", null, L.playAll));
     playBtn.addEventListener("click", () => playSix(v, playBtn, syls));
 
+    const advance = () => {
+      if (i < voices.length - 1) { state.idx++; render(true); }
+      else { state.phase = "reveal"; render(true); }
+    };
+    const skip = () => {
+      stopAll();
+      state.judge[i] = "skip"; state.why[i] = []; state.pickError = false;
+      save("native-judge", itemOf(v), "skip");
+      advance();
+    };
     const commit = () => {
       if (!state.judge[i]) { state.pickError = true; render(); return; }
       state.pickError = false;
@@ -296,8 +310,7 @@
       if (state.why[i].length) save("native-why", itemOf(v), state.why[i].join(","));
       const txt = state.whyText[i].trim();
       if (txt) save("native-why-text", itemOf(v), txt);
-      if (i < voices.length - 1) { state.idx++; render(true); }
-      else { state.phase = "reveal"; render(true); }
+      advance();
     };
 
     return [el("section", { class: "panel" },
@@ -322,7 +335,9 @@
         })),
       state.pickError ? el("p", { class: "rec-status err" }, L.pickFirst) : null,
       el("button", { type: "button", class: "btn solid wide", onclick: commit },
-        i < voices.length - 1 ? L.next : L.finish))];
+        i < voices.length - 1 ? L.next : L.finish),
+      el("p", { style: "margin-top:0.75rem;text-align:center" },
+        el("button", { type: "button", class: "link-btn", onclick: skip }, L.skip)))];
   }
 
   function revealView() {
@@ -339,7 +354,7 @@
       return el("li", { class: "who-row" },
         el("div", { class: "who-head" }, el("strong", null, label(v)), btn),
         el("dl", { class: "who-dl" },
-          el("dt", null, L.colYou), el("dd", null, L.judges[state.judge[i]] || "—"),
+          el("dt", null, L.colYou), el("dd", null, state.judge[i] === "skip" ? L.skipped : (L.judges[state.judge[i]] || "—")),
           el("dt", null, L.colThem), el("dd", null, el("strong", null, groupOf(v)), el("span", { class: "muted" }, "　" + who(v)))),
         row);
     });
@@ -351,7 +366,7 @@
 
     // notes that turn the mismatches into questions (never "wrong")
     const join = arr => arr.join(state.lang === "zh" ? "、" : ", ");
-    const nativeOff = voices.filter((v, i) => v.group !== "learner" && state.judge[i] !== "native").map(label);
+    const nativeOff = voices.filter((v, i) => v.group !== "learner" && state.judge[i] !== "native" && state.judge[i] !== "skip").map(label);
     const learnerOn = voices.filter((v, i) => v.group === "learner" && state.judge[i] === "native").map(label);
     const notes = [];
     if (nativeOff.length) notes.push(L.noteNativeOff(join(nativeOff)));
