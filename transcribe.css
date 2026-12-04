@@ -5,7 +5,25 @@
 .jp-mid sup { font-size: 0.6em; color: var(--red); margin-left: 1px; }
 .yours { color: var(--red); }
 .choice + .btn, .rec-status + .btn { margin-top: 0.5rem; }
+.jp-label { margin: 0.1rem 0 0.4rem; font-size: var(--s-1); color: var(--ink-soft); }
+.speaker-box { margin: -0.5rem 0 1.25rem; padding: 0.9rem 1rem; border: 2px solid var(--line); border-radius: 6px; }
+.speaker-box p { margin-bottom: 0.5rem; }
+.others-label { display: block; font-size: var(--s-1); color: var(--ink-soft); margin-bottom: 0.4rem; }
+.chip.voice { font-family: var(--latin), var(--cjk); }
+.chip.voice.is-playing { background: var(--red); border-color: var(--red); color: #fff; }
+.unclear-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; margin-top: 0.75rem; font-size: 0.92em; }
+.link-btn { border: 0; background: none; padding: 0.25rem 0; font: inherit; color: var(--jade-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-btn[disabled] { color: var(--ink-soft); text-decoration: none; cursor: default; }
 
 /* ── Open layout overrides ── */
 .answer-box { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 1.25rem 0; }
 .speaker-box { border: 0; border-radius: 0; padding: 0; margin: 0 0 1.5rem; }
+.others-label { margin-top: 0.75rem; }
+/* other voices: an aligned two-column list, no pills */
+.others .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.chip.voice {
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
+  min-height: 2.75rem; padding: 0 0.25rem; justify-content: flex-start; text-align: left; color: var(--ink); font-weight: 400;
+}
+.chip.voice:hover { color: var(--jade-deep); text-decoration: underline; text-underline-offset: 3px; }
+.chip.voice.is-playing { background: none; color: var(--red); font-weight: 700; border-color: var(--line); }

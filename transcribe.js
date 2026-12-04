@@ -8,8 +8,11 @@
       title: "識聽識講，唔識寫｜聽寫",
       langBtn: "EN",
       introTitle: "聽一聽，寫下來",
-      introBody: "你會聽到幾個廣東話詞。用任何你想得到的方法寫下來：注音、同音字、拼音、英文字母都可以。寫錯完全沒關係，我想知道的就是大家怎麼寫。",
+      introBody: "你會聽到幾個廣東話詞。用任何你想得到的方法寫下來：注音、同音字、拼音、英文字母都可以。沒有標準答案，請發揮創意和想象。",
       levelQ: "你和廣東話的關係？（可不填）",
+      step1Q: "你有參加過 Step 1（錄音）嗎？",
+      step1: { yes: "有", no: "沒有" },
+      step1Required: "請先選擇有沒有參加過 Step 1。",
       levels: { none: "完全不會", learning: "正在學", native: "母語／會說，沒學過粵拼", nativeJp: "母語／會說，也會粵拼" },
       consent: "我同意匿名保存我寫的內容，作為這個研究的資料。不會記錄名字或任何身分資訊。",
       required: "請先勾選同意。",
@@ -18,6 +21,15 @@
       play: "播放",
       again: "再聽一次",
       machine: "暫用機器語音",
+      heard: s => `你聽到的是說話者 ${s}`,
+      fromPlace: o => `（${o}）`,
+      jpLabel: "香港廣播標準粵拼",
+      unclear: "聽不清楚？",
+      switchVoice: "換一個聲音",
+      skipWord: "跳過這個詞",
+      noOther: "沒有其他聲音了",
+      others: "聽其他人怎麼說：",
+      starNote: "*說話者原本寫「中文」，這裡改成「華語」。",
       missing: "錄音待補",
       ph: "寫下你聽到的",
       methodQ: "你主要用了什麼方法？（可不選）",
@@ -42,8 +54,11 @@
       title: "Can hear it, can say it, can't write it | Transcription",
       langBtn: "中",
       introTitle: "Listen, then write it down",
-      introBody: "You'll hear a few Cantonese words. Write each one down any way you can: zhuyin, similar-sounding characters, pinyin, English spelling. Getting it 'wrong' is completely fine; how people write it is exactly what I want to see.",
+      introBody: "You'll hear a few Cantonese words. Write each one down any way you can: zhuyin, similar-sounding characters, pinyin, English spelling. There's no right answer, so get creative.",
       levelQ: "How well do you know Cantonese? (optional)",
+      step1Q: "Did you take part in Step 1 (recording)?",
+      step1: { yes: "Yes", no: "No" },
+      step1Required: "Please say whether you took part in Step 1 first.",
       levels: { none: "Not at all", learning: "Learning it", native: "Native/fluent, never learned Jyutping", nativeJp: "Native/fluent, and I know Jyutping" },
       consent: "I agree that what I write is saved anonymously as data for this research. No names or identifying details are recorded.",
       required: "Please tick the consent box first.",
@@ -52,6 +67,15 @@
       play: "Play",
       again: "Play again",
       machine: "Machine voice for now",
+      heard: s => `You heard speaker ${s}`,
+      fromPlace: o => ` (${o})`,
+      jpLabel: "Hong Kong broadcast-standard Jyutping",
+      unclear: "Can't hear it clearly?",
+      switchVoice: "Try another voice",
+      skipWord: "Skip this word",
+      noOther: "No other voices left",
+      others: "Hear how others say it:",
+      starNote: "*The speaker wrote 中文 (\"Chinese\"); shown here as 華語 (Mandarin).",
       missing: "Recording to come",
       ph: "Write what you hear",
       methodQ: "What did you mainly use? (optional)",
@@ -86,6 +110,7 @@
     level: "",
     consent: false,
     formError: false,
+    step1: "",
     idx: 0,
     text: list.map(() => ""),
     method: list.map(() => ""),
@@ -94,6 +119,36 @@
     thoughts: "",
     thoughtsSent: false
   };
+  // ── real recordings (audio/manifest.js) ──
+  // Each visitor gets one speaker for every word; if that speaker has no clip for a word,
+  // that word uses another speaker. The speaker heard is saved with each answer.
+  const CLIPS = window.CLIPS || {};
+  const entries = w => CLIPS[w.clip] || [];
+  const speakerPool = (() => {
+    const count = {};
+    list.forEach(w => entries(w).forEach(e => { count[e.s] = (count[e.s] || 0) + 1; }));
+    const max = Math.max(0, ...Object.values(count));
+    return Object.keys(count).filter(s => count[s] === max); // speakers who cover the most words
+  })();
+  state.speaker = speakerPool.length ? speakerPool[Math.floor(Math.random() * speakerPool.length)] : "";
+  state.used = list.map(w => {
+    const es = entries(w);
+    return es.find(e => e.s === state.speaker) || es[Math.floor(Math.random() * es.length)] || null;
+  });
+  state.tried = state.used.map(e => (e ? [e.s] : []));
+  const MAX_OTHERS = 10;
+  state.othersPick = list.map(() => null);
+  state.skipped = list.map(() => false);
+  let audio = null;
+  function playFile(file, btn) {
+    if (audio) { audio.pause(); document.querySelectorAll(".is-playing").forEach(b => b.classList.remove("is-playing")); }
+    audio = new Audio(file);
+    btn?.classList.add("is-playing");
+    const off = () => btn?.classList.remove("is-playing");
+    audio.addEventListener("ended", off); audio.addEventListener("error", off);
+    audio.play().catch(off);
+  }
+
   const t = () => COPY[state.lang];
   const g = x => x[state.lang];
 
@@ -127,7 +182,7 @@
       }, label)));
   }
   const save = (step, item, answer) => T2.save({
-    session: state.session, lang: HANS.on() ? "zh-Hans" : state.lang, level: state.level,
+    session: state.session, lang: window.HANS?.on() ? "zh-Hans" : state.lang, level: state.level,
     step, item, answer: String(answer).slice(0, step === "thoughts" ? 1000 : 200)
   });
 
@@ -143,15 +198,20 @@
         el("fieldset", { class: "choice" },
           el("legend", null, L.levelQ),
           chips(L.levels, state.level, k => { state.level = k; render(); })),
+        el("fieldset", { class: "choice" },
+          el("legend", null, L.step1Q, el("span", { class: "req", "aria-hidden": "true" }, " *")),
+          chips(L.step1, state.step1, k => { state.step1 = k; if (state.formError === "step1") state.formError = false; render(); })),
         el("label", { class: "consent" },
           el("input", { type: "checkbox", checked: state.consent, onchange: e => { state.consent = e.target.checked; state.formError = false; } }),
           el("span", null, el("strong", null, L.consent))),
-        state.formError ? el("p", { class: "rec-status err", style: "margin-top:1rem" }, L.required) : null,
+        state.formError ? el("p", { class: "rec-status err", style: "margin-top:1rem" }, state.formError === "step1" ? L.step1Required : L.required) : null,
         el("p", { style: "margin-top:1.25rem" },
           el("button", {
             type: "button", class: "btn solid wide",
             onclick: () => {
-              if (!state.consent) { state.formError = true; render(); return; }
+              if (!state.step1) { state.formError = "step1"; render(); return; }
+              if (!state.consent) { state.formError = "consent"; render(); return; }
+              save("step1", "transcribe", state.step1); // one row per visitor; join to answers by session
               state.phase = "words"; render(true);
               setTimeout(() => playCurrent(), 300);
             }
@@ -161,8 +221,53 @@
 
   function playCurrent(btn) {
     const w = list[state.idx];
+    const e = state.used[state.idx];
+    if (e) { playFile(e.file, btn); return; }
     btn?.classList.add("is-playing");
     T2.play(w.id, w.hanzi, () => btn?.classList.remove("is-playing"));
+  }
+
+  // "Can't hear it clearly?": log a report, then switch to another speaker or skip the word.
+  function reportUnclear(i, what) {
+    const w = list[i], e = state.used[i];
+    save("unclear", w.id + "@" + (e ? e.s : "tts"), what);
+  }
+  function switchVoice(i) {
+    const w = list[i];
+    const pool = entries(w).filter(x => !state.tried[i].includes(x.s));
+    if (!pool.length) return false;
+    reportUnclear(i, "switch");
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    state.used[i] = next; state.tried[i].push(next.s);
+    return true;
+  }
+  function skipWord(i) {
+    reportUnclear(i, "skip");
+    state.skipped[i] = true;
+    if (i < list.length - 1) { state.idx++; render(true); setTimeout(() => playCurrent(), 300); }
+    else { state.phase = "done"; render(true); }
+  }
+
+  function speakerInfo(i, w, L) {
+    const e = state.used[i];
+    if (!e) return null;
+    // a random mix of at most 10 other voices, picked once per word so it doesn't reshuffle on re-render
+    if (!state.othersPick[i]) {
+      const pool = entries(w).filter(x => x.s !== e.s);
+      for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
+      state.othersPick[i] = pool.slice(0, MAX_OTHERS).sort((a, b) => +a.s.slice(1) - +b.s.slice(1));
+    }
+    const others = state.othersPick[i];
+    return el("div", { class: "speaker-box reveal" },
+      el("p", null, el("strong", null, L.heard(e.s)), e.origin ? L.fromPlace(e.origin) : ""),
+      others.length ? el("div", { class: "others" },
+        el("span", { class: "others-label" }, L.others),
+        el("div", { class: "chips" }, ...others.map(x => {
+          const b = el("button", { type: "button", class: "chip voice", title: x.origin || "" }, "▶ " + x.s + (x.origin ? "・" + x.origin : ""));
+          b.addEventListener("click", () => playFile(x.file, b));
+          return b;
+        }))) : null,
+      [e, ...others].some(x => (x.origin || "").includes("*")) ? el("p", { class: "muted", style: "margin-top:0.5rem;font-size:0.85em" }, L.starNote) : null);
   }
 
   function wordView() {
@@ -175,7 +280,7 @@
       el("span", { class: "icon", "aria-hidden": "true" }), el("span", null, shown ? L.again : L.play));
     playBtn.addEventListener("click", () => playCurrent(playBtn));
     const badge = el("span", { class: "badge" });
-    T2.source(w.id, w.hanzi).then(src => {
+    if (!state.used[i]) T2.source(w.id, w.hanzi).then(src => {
       if (src === "tts") badge.textContent = L.machine;
       if (src === "none") { badge.textContent = L.missing; playBtn.disabled = true; }
     });
@@ -185,13 +290,24 @@
       if (!v) { state.emptyError = true; render(); return; }
       state.emptyError = false;
       state.shown[i] = true;
-      save("transcribe", w.id, v);
-      if (state.method[i]) save("transcribe-method", w.id, state.method[i]);
+      const item = w.id + (state.used[i] ? "@" + state.used[i].s : "@tts");
+      save("transcribe", item, v);
+      if (state.method[i]) save("transcribe-method", item, state.method[i]);
       render();
     };
 
     const body = [
       el("span", null, playBtn, badge),
+      !shown && state.used[i] ? el("div", { class: "unclear-row" },
+        el("span", { class: "muted" }, L.unclear),
+        (() => {
+          const left = entries(w).some(x => !state.tried[i].includes(x.s));
+          const b = el("button", { type: "button", class: "link-btn", disabled: left ? null : true },
+            left ? L.switchVoice : L.noOther);
+          b.addEventListener("click", () => { if (switchVoice(i)) { render(); setTimeout(() => playCurrent(document.querySelector(".play")), 150); } });
+          return b;
+        })(),
+        el("button", { type: "button", class: "link-btn", onclick: () => skipWord(i) }, L.skipWord)) : null,
       el("input", {
         class: "field", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
         placeholder: L.ph, "aria-label": L.ph, value: state.text[i], readonly: shown ? true : null,
@@ -213,9 +329,11 @@
         el("div", { class: "answer" },
           el("span", { class: "h", lang: "zh-Hant" }, w.hanzi),
           el("span", { class: "jp-mid" }, jpEl(w.jp))),
+        el("p", { class: "jp-label" }, L.jpLabel),
         state.lang === "zh" && w.gloss.zh === w.hanzi ? null : el("p", { class: "muted" }, g(w.gloss)),
         el("p", null, L.yours, "：", el("strong", { class: "yours" }, state.text[i]))
       ),
+      speakerInfo(i, w, L),
       el("button", {
         type: "button", class: "btn solid wide",
         onclick: () => {

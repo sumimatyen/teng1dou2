@@ -152,7 +152,8 @@
   const isLearner = e => e.group === "learner";
   const pickVoices = () => {
     const learners = shuffle(speakers.filter(isLearner));
-    const natives = shuffle(speakers.filter(e => !isLearner(e)));
+    // native pool: native speakers and heritage speakers; "other" / "none" groups take no part here
+    const natives = shuffle(speakers.filter(e => !e.group || e.group === "native" || e.group === "heritage"));
     const nL = Math.min(learners.length, CFG.maxLearners, Math.max(0, CFG.total - Math.min(natives.length, CFG.minNatives)));
     const nN = Math.min(natives.length, CFG.total - nL);
     return shuffle([...learners.slice(0, nL), ...natives.slice(0, nN)]);

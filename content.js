@@ -54,14 +54,14 @@ window.SITE = {
   // ── Transcribe page (transcribe.html): words people hear and write down ──
   // `id` is the audio file name, same as on the main site.
   transcribeList: [
-    { id: "m4goi1", hanzi: "唔該", jp: "m4 goi1", gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" } },
-    { id: "sik6faan6", hanzi: "食飯", jp: "sik6 faan6", gloss: { zh: "吃飯", en: "to eat (a meal)" } },
-    { id: "jyut6jyu5", hanzi: "粵語", jp: "jyut6 jyu5", gloss: { zh: "粵語", en: "Cantonese" } },
-    { id: "nei5hou2", hanzi: "你好", jp: "nei5 hou2", gloss: { zh: "你好", en: "hello" } },
-    { id: "jat1cai4", hanzi: "一齊", jp: "jat1 cai4", gloss: { zh: "一起", en: "together" } },
-    { id: "leng3", hanzi: "靚", jp: "leng3", gloss: { zh: "漂亮", en: "pretty, good-looking" } },
-    { id: "ngo5", hanzi: "我", jp: "ngo5", gloss: { zh: "我", en: "I, me" } },
-    { id: "gwong2dung1waa2", hanzi: "廣東話", jp: "gwong2 dung1 waa2", gloss: { zh: "廣東話", en: "Cantonese (the language)" } }
+    { id: "m4goi1", clip: "m4goi1", hanzi: "唔該", jp: "m4 goi1", gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" } },
+    { id: "sik6faan6", clip: "sik6faan6", hanzi: "食飯", jp: "sik6 faan6", gloss: { zh: "吃飯", en: "to eat (a meal)" } },
+    { id: "jyut6jyu5", clip: "jyut6jyu5", hanzi: "粵語", jp: "jyut6 jyu5", gloss: { zh: "粵語", en: "Cantonese" } },
+    { id: "nei5hou2", clip: "nei5hou2casual", hanzi: "你好", jp: "nei5 hou2", gloss: { zh: "你好", en: "hello" } },
+    { id: "jat1cai4", clip: "jat1cai4", hanzi: "一齊", jp: "jat1 cai4", gloss: { zh: "一起", en: "together" } },
+    { id: "leng3", clip: "leng3", hanzi: "靚", jp: "leng3", gloss: { zh: "漂亮", en: "pretty, good-looking" } },
+    { id: "ngo5", clip: "ngo5casual", hanzi: "我", jp: "ngo5", gloss: { zh: "我", en: "I, me" } },
+    { id: "gwong2dung1waa2", clip: "gwong2dung1waa2casual", hanzi: "廣東話", jp: "gwong2 dung1 waa2", gloss: { zh: "廣東話", en: "Cantonese (the language)" } }
   ],
 
   // ── Step 1: hear it, write it down ─────────────────────────────
