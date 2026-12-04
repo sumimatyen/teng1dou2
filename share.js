@@ -7,7 +7,7 @@ window.shareSection = (() => {
   const LINES = {
     main: { zh: "聽得懂，寫得出來嗎？用幾分鐘試試看廣東話。", en: "Can you write down Cantonese you hear? Try it in a few minutes." },
     transcribe: { zh: "聽幾個廣東話詞，用你會的任何方法寫下來。", en: "Hear a few Cantonese words and write them down any way you can." },
-    native: { zh: "六個人唸同樣六個字，你聽得出誰是母語者嗎？", en: "Six people say the same six syllables. Can you tell who's a native speaker?" }
+    native: { zh: "你分得出誰是廣東話母語者嗎？", en: "Can you tell who's a native Cantonese speaker?" }
   };
   const COPY = {
     zh: { title: "分享給朋友", btn: "分享", copied: "已複製連結，可以貼給朋友了。", fail: "複製不了，請手動複製：" },
@@ -44,7 +44,7 @@ window.moreGames = (() => {
   const GAMES = [
     { key: "main", href: "./", name: { zh: "識聽識講，唔識寫", en: "Can hear it, can't write it" }, line: { zh: "五個小步驟，試試看寫下聽到的廣東話。", en: "Five short steps: try writing down the Cantonese you hear." } },
     { key: "transcribe", href: "transcribe.html", name: { zh: "聽一聽，寫下來", en: "Listen, then write it down" }, line: { zh: "聽幾個廣東話詞，用你會的任何方法寫下來。", en: "Hear a few Cantonese words and write them down any way you can." } },
-    { key: "native", href: "native.html", name: { zh: "像不像母語者？", en: "Native or not?" }, line: { zh: "六個人唸同樣六個字，你聽得出誰是母語者嗎？", en: "Six people say the same six syllables. Can you tell who's a native speaker?" } },
+    { key: "native", href: "native.html", name: { zh: "像不像母語者？", en: "Native or not?" }, line: { zh: "你分得出誰是廣東話母語者嗎？", en: "Can you tell who's a native Cantonese speaker?" } },
     { key: "record", href: "record.html", name: { zh: "幫我錄個音", en: "Record your voice" }, line: { zh: "錄幾個廣東話詞，不會廣東話也可以。", en: "Record a few Cantonese words. No Cantonese needed." } }
   ];
   const T = { zh: "還想玩嗎？", en: "Want to play more?" };
