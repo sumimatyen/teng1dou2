@@ -79,7 +79,8 @@
       toMain: "回到主網站",
       toTranscribe: "聽一聽，寫下來",
       toRecord: "也來錄自己的聲音（不會廣東話也可以）",
-      empty: "現在還沒有可以播放的聲音。"
+      empty: "現在還沒有可以播放的聲音。",
+      starNote: "*說話者原本寫「國語」或「中文」，這裡統一寫成「華語」。"
     },
     en: {
       title: "Can hear it, can say it, can't write it | Native or not?",
@@ -144,7 +145,8 @@
       toMain: "Back to the main site",
       toTranscribe: "Listen, then write it down",
       toRecord: "Record your own voice too (no Cantonese needed)",
-      empty: "There are no voices to play yet."
+      empty: "There are no voices to play yet.",
+      starNote: "*The speaker wrote 國語 or 中文 (\"Chinese\"); shown here as 華語 (Mandarin) throughout."
     }
   };
 
@@ -390,7 +392,8 @@
       el("section", { class: "panel" },
         el("h1", { style: "font-size:var(--s2)" }, L.revealTitle),
         el("p", null, L.revealLead),
-        el("ol", { class: "who-list" }, ...rows)),
+        el("ol", { class: "who-list" }, ...rows),
+        voices.some(v => v.origin.includes("*")) ? el("p", { class: "muted", style: "font-size:0.85em;margin-top:0.75rem" }, L.starNote) : null),
       el("section", { class: "panel" },
         el("h3", { class: "sub" }, L.reasonsTitle),
         top.length ? el("p", null, top.map(([k, n]) => L.reasonsLine(L.whys[k], n)).join(state.lang === "zh" ? "、" : ", "))

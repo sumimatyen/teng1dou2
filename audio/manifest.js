@@ -87,7 +87,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2casual/S15.mp3"
   },
@@ -111,31 +111,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2casual/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2casual/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/gwong2dung1waa2casual/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/gwong2dung1waa2casual/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2casual/S24.mp3"
   },
@@ -227,7 +227,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2standard/S15.mp3"
   },
@@ -251,31 +251,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2standard/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2standard/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/gwong2dung1waa2standard/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/gwong2dung1waa2standard/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/gwong2dung1waa2standard/S24.mp3"
   },
@@ -373,7 +373,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/jat1cai4/S15.mp3"
   },
@@ -397,31 +397,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/jat1cai4/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/jat1cai4/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/jat1cai4/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/jat1cai4/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/jat1cai4/S24.mp3"
   },
@@ -519,7 +519,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/jyut6jyu5/S15.mp3"
   },
@@ -543,31 +543,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/jyut6jyu5/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/jyut6jyu5/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/jyut6jyu5/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/jyut6jyu5/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/jyut6jyu5/S24.mp3"
   },
@@ -665,7 +665,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/leng3/S15.mp3"
   },
@@ -689,31 +689,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/leng3/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/leng3/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/leng3/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/leng3/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/leng3/S24.mp3"
   },
@@ -811,7 +811,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/m4goi1/S15.mp3"
   },
@@ -835,31 +835,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/m4goi1/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/m4goi1/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/m4goi1/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/m4goi1/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/m4goi1/S24.mp3"
   },
@@ -957,7 +957,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/nei5casual/S15.mp3"
   },
@@ -981,31 +981,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/nei5casual/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/nei5casual/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5casual/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5casual/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/nei5casual/S24.mp3"
   },
@@ -1103,7 +1103,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/nei5hou2casual/S15.mp3"
   },
@@ -1127,31 +1127,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/nei5hou2casual/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/nei5hou2casual/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5hou2casual/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5hou2casual/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/nei5hou2casual/S24.mp3"
   },
@@ -1249,7 +1249,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/nei5hou2standard/S15.mp3"
   },
@@ -1273,31 +1273,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/nei5hou2standard/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/nei5hou2standard/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5hou2standard/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5hou2standard/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/nei5hou2standard/S24.mp3"
   },
@@ -1395,7 +1395,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/nei5standard/S15.mp3"
   },
@@ -1419,31 +1419,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/nei5standard/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/nei5standard/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5standard/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/nei5standard/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/nei5standard/S24.mp3"
   },
@@ -1541,7 +1541,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/ngo5casual/S15.mp3"
   },
@@ -1565,31 +1565,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/ngo5casual/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/ngo5casual/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/ngo5casual/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/ngo5casual/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/ngo5casual/S24.mp3"
   },
@@ -1687,7 +1687,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/ngo5standard/S15.mp3"
   },
@@ -1711,31 +1711,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/ngo5standard/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/ngo5standard/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/ngo5standard/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/ngo5standard/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/ngo5standard/S24.mp3"
   },
@@ -1827,7 +1827,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/si1/S15.mp3"
   },
@@ -1851,31 +1851,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/si1/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/si1/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si1/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si1/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/si1/S24.mp3"
   },
@@ -1961,7 +1961,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/si2/S15.mp3"
   },
@@ -1985,31 +1985,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/si2/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/si2/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si2/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si2/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/si2/S24.mp3"
   },
@@ -2095,7 +2095,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/si3/S15.mp3"
   },
@@ -2119,31 +2119,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/si3/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/si3/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si3/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si3/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/si3/S24.mp3"
   },
@@ -2235,7 +2235,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/si4/S15.mp3"
   },
@@ -2259,31 +2259,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/si4/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/si4/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si4/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si4/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/si4/S24.mp3"
   },
@@ -2375,7 +2375,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/si5/S15.mp3"
   },
@@ -2399,25 +2399,25 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/si5/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/si5/S21.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si5/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/si5/S24.mp3"
   },
@@ -2509,7 +2509,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/si6/S15.mp3"
   },
@@ -2533,31 +2533,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/si6/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/si6/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si6/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/si6/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/si6/S24.mp3"
   },
@@ -2655,7 +2655,7 @@ window.CLIPS = {
   },
   {
    "s": "S15",
-   "origin": "台灣，母語是台灣華語",
+   "origin": "台灣（華語）",
    "group": "learner",
    "file": "audio/clips/sik6faan6/S15.mp3"
   },
@@ -2679,31 +2679,31 @@ window.CLIPS = {
   },
   {
    "s": "S20",
-   "origin": "台北，家裡講國語，我跟我媽媽偶爾講一些廣東話跟廣西方言",
+   "origin": "台北（華語*、廣東話、廣西方言）",
    "group": "learner",
    "file": "audio/clips/sik6faan6/S20.mp3"
   },
   {
    "s": "S21",
-   "origin": "馬來西亞，不是廣東人，家裡一般講華語*",
+   "origin": "馬來西亞（華語*）",
    "group": "learner",
    "file": "audio/clips/sik6faan6/S21.mp3"
   },
   {
    "s": "S22",
-   "origin": "马来西亚沙巴斗湖，平时在家马来西亚华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/sik6faan6/S22.mp3"
   },
   {
    "s": "S23",
-   "origin": "马来西亚沙巴斗湖，这边流行的方言是惠州腔客家话，我家里平时是说华语*",
+   "origin": "馬來西亞沙巴斗湖（華語*）",
    "group": "other",
    "file": "audio/clips/sik6faan6/S23.mp3"
   },
   {
    "s": "S24",
-   "origin": "台灣高雄，平常在家說台灣台語和華語",
+   "origin": "台灣高雄（台語、華語）",
    "group": "learner",
    "file": "audio/clips/sik6faan6/S24.mp3"
   },
