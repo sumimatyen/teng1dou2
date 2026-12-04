@@ -18,7 +18,8 @@
       ],
       page: {
         record: "這一頁收集不同的人怎麼說同一組詞，包括母語者、學習者，以及完全不會廣東話的人。",
-        transcribe: "這一頁請你聽幾個廣東話詞，用你想得到的任何方法寫下來，看看同一個聲音會被寫成多少種樣子。"
+        transcribe: "這一頁請你聽幾個廣東話詞，用你想得到的任何方法寫下來，看看同一個聲音會被寫成多少種樣子。",
+        native: "這一頁請你聽幾個人唸同樣六個字，憑感覺判斷誰像母語者，再看看你是用什麼來判斷的。"
       },
       credit: "陳巽熙（Vera Chan）",
       school: "國立政治大學",
@@ -40,7 +41,8 @@
       ],
       page: {
         record: "This page collects how different people say the same set of words: native speakers, learners, and people who don't speak Cantonese at all.",
-        transcribe: "This page asks you to listen to a few Cantonese words and write them down however you can, to see how many ways the same sound gets written."
+        transcribe: "This page asks you to listen to a few Cantonese words and write them down however you can, to see how many ways the same sound gets written.",
+        native: "This page plays several people saying the same six syllables. Judge who sounds native, then see what you based that on."
       },
       credit: "Vera Chan (陳巽熙)",
       school: "National Chengchi University",

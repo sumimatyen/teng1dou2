@@ -13,6 +13,19 @@ window.SITE = {
   // (they still appear everywhere else). S4: different variety; S6: recorded with Jyutping visible.
   demoExclude: ["S4", "S6"],
 
+  // ── native.html (「聽起來像母語者嗎？」): unlabelled six-tone voices, visitors judge native or learner ──
+  // Voices come from audio/manifest.js: learners (group "learner") with all six tones, mixed with native
+  // speakers. `exclude` removes speakers from this page only. S4 (化州) is deliberately kept in: a native
+  // speaker whose tones differ from the Hong Kong standard is part of the point.
+  // learnerL1: "tonal" (e.g. Mandarin, Hokkien) or "nontonal" (e.g. English, Japanese) per learner;
+  // anyone not listed counts as learnerL1Default. All learners so far have tonal first languages.
+  nativeJudge: {
+    total: 6, maxLearners: 3, minNatives: 2,
+    exclude: [],
+    learnerL1: {},
+    learnerL1Default: "tonal"
+  },
+
   // Offline mode (e.g. mainland China, where Google is blocked): recordings are zipped on the phone
   // and sent to the researcher on WeChat.
   wechat: { url: "https://u.wechat.com/ICw3QOTGeEJUcIPu3pr-vcU?s=2", qr: "img/wechat-qr.png" },
@@ -231,6 +244,7 @@ window.COPY = {
     moreTitle: "還想多玩一點？",
     moreRecord: "幫忙錄音（不會廣東話也可以）",
     moreTranscribe: "聽更多詞，寫下來",
+    moreNative: "聽聽看：哪個聲音像母語者？",
     credit: "陳巽熙，國立政治大學校學士「語言與社會文化意義專長」總整專題"
   },
 
@@ -345,6 +359,7 @@ window.COPY = {
     moreTitle: "Want to do a bit more?",
     moreRecord: "Record your voice (no Cantonese needed)",
     moreTranscribe: "Hear more words and write them down",
+    moreNative: "Which voices sound native to you?",
     credit: "Vera Chan, capstone project, Interdisciplinary Bachelor's Program (Language and Sociocultural Meanings), National Chengchi University"
   }
 };

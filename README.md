@@ -32,3 +32,15 @@ It uses the same audio files as the main site.
 
 ## Thoughts box
 End of the main site and the transcription page. Rows have step `thoughts` (up to 1000 characters).
+
+## 像不像母語者？ page
+`native.html` plays several unlabelled voices saying 詩史試時市事 (learners mixed with native speakers, taken from
+`audio/manifest.js`), asks "does this sound native? why?", then reveals who each voice was without scoring.
+Settings: `nativeJudge` in content.js (how many voices, max learners, exclusions, each learner's L1 tonal/nontonal).
+Rows: `native-set` (which speaker was A–F), `native-judge`, `native-why`, `native-why-text`, `native-mirror`, `thoughts`.
+Linked from the end of the main site.
+
+## Booth kiosk mode
+Open any page with `?kiosk=1` on the booth tablet (e.g. `https://…/teng1dou2/?kiosk=1`). After 60 s untouched it asks
+"還有人在嗎？" and, with no answer in 15 s, goes back to the start with a new session and default language.
+`?idle=90` changes the wait; `?kiosk=0` turns it off. Not active on record.html.

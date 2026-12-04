@@ -1,0 +1,16 @@
+/* native.html: builds on style.css + record.css + transcribe.css. Open layout: rules, whitespace, no cards. */
+.voice-name { font-size: var(--s2); margin: 0 0 1rem; }
+.syls { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1rem 0 0.25rem; }
+.syl { font: inherit; background: none; border: 0; border-bottom: 2px solid var(--line); padding: 0.15rem 0.35rem; cursor: pointer; color: var(--ink); }
+.syl.big { font-size: var(--s2); }
+.syl.is-playing { border-bottom-color: var(--red); color: var(--red); }
+.play.small { padding: 0.3rem 0.8rem 0.3rem 0.4rem; font-size: 0.9em; }
+.play.small .icon { width: 1.25rem; height: 1.25rem; }
+.who-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+.who-row { border-top: 1px solid var(--line); padding: 1rem 0; }
+.who-row:last-child { border-bottom: 1px solid var(--line); }
+.who-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.who-dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0.6rem 0 0; }
+.who-dl dt { color: var(--ink-soft); font-size: 0.92em; }
+.who-dl dd { margin: 0; }
+h3.sub { margin: 0 0 0.75rem; font-size: var(--s1); color: var(--jade-deep); }
