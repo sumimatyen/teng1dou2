@@ -187,6 +187,7 @@
     level: "", rom: "", consent: false, formError: false,
     idx: 0,
     judge: voices.map(() => ""),
+    sentJudge: voices.map(() => ""), // last judgement saved, so a tap saves at once without repeating rows
     why: voices.map(() => []),
     whyText: voices.map(() => ""),
     pickError: false, skipOpen: false,
@@ -322,7 +323,7 @@
       if (!state.judge[i]) { state.pickError = true; render(); return; }
       state.pickError = false;
       stopAll();
-      save("native-judge", itemOf(v), state.judge[i]);
+      if (state.judge[i] !== state.sentJudge[i]) save("native-judge", itemOf(v), state.judge[i]);
       if (state.why[i].length) save("native-why", itemOf(v), state.why[i].join(","));
       const txt = state.whyText[i].trim();
       if (txt) save("native-why-text", itemOf(v), txt);
@@ -336,7 +337,12 @@
       el("p", { class: "muted" }, L.tapOne),
       el("fieldset", { class: "choice" },
         el("legend", null, L.judgeQ),
-        chips(L.judges, k => state.judge[i] === k, k => { state.judge[i] = k; state.pickError = false; render(); })),
+        chips(L.judges, k => state.judge[i] === k, k => {
+          state.judge[i] = k; state.pickError = false;
+          // saved on tap so a visitor who leaves mid-voice still counts; if they change it, the later row wins
+          if (k !== state.sentJudge[i]) { save("native-judge", itemOf(v), k); state.sentJudge[i] = k; }
+          render();
+        })),
       el("fieldset", { class: "choice" },
         el("legend", null, L.whyQ),
         chips(L.whys, k => state.why[i].includes(k), k => {
