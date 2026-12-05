@@ -13,7 +13,12 @@
       step1Q: "你有參加過 Step 1（錄音）嗎？",
       step1: { yes: "有", no: "沒有" },
       step1Required: "請先選擇有沒有參加過 Step 1。",
-      levels: { none: "完全不會", learning: "正在學", native: "母語／會說，沒學過粵拼", nativeJp: "母語／會說，也會粵拼" },
+      levels: { none: "完全不會", learning: "正在學", native: "母語／會說" },
+      romQ: "你對粵語拼音的掌握程度？（可不填）",
+      romLevels: { "1": "完全不會", "2": "看過一點", "3": "會一些", "4": "大致會", "5": "完全掌握" },
+      romSysQ: "你會哪些拼音系統？（可複選）",
+      romSys: { jyutping: "粵拼 Jyutping", yale: "耶魯 Yale", other: "其他" },
+      romOtherPh: "其他是哪一種？（可不填）",
       consent: "我同意匿名保存我寫的內容，作為這個研究的資料。不會記錄名字或任何身分資訊。",
       required: "請先勾選同意。",
       sound: "請開聲音或戴耳機。",
@@ -59,7 +64,12 @@
       step1Q: "Did you take part in Step 1 (recording)?",
       step1: { yes: "Yes", no: "No" },
       step1Required: "Please say whether you took part in Step 1 first.",
-      levels: { none: "Not at all", learning: "Learning it", native: "Native/fluent, never learned Jyutping", nativeJp: "Native/fluent, and I know Jyutping" },
+      levels: { none: "Not at all", learning: "Learning it", native: "Native/fluent" },
+      romQ: "How well do you know Cantonese romanisation? (optional)",
+      romLevels: { "1": "Not at all", "2": "Seen a little", "3": "Some", "4": "Mostly", "5": "Fully" },
+      romSysQ: "Which systems do you know? (pick any)",
+      romSys: { jyutping: "Jyutping", yale: "Yale", other: "Other" },
+      romOtherPh: "Which other one? (optional)",
       consent: "I agree that what I write is saved anonymously as data for this research. No names or identifying details are recorded.",
       required: "Please tick the consent box first.",
       sound: "Turn your sound on or use headphones.",
@@ -111,6 +121,9 @@
     consent: false,
     formError: false,
     step1: "",
+    rom: "",
+    romSys: [],
+    romOther: "",
     idx: 0,
     text: list.map(() => ""),
     method: list.map(() => ""),
@@ -197,7 +210,23 @@
       el("section", { class: "panel" },
         el("fieldset", { class: "choice" },
           el("legend", null, L.levelQ),
-          chips(L.levels, state.level, k => { state.level = k; render(); })),
+          chips(L.levels, state.level, k => { state.level = state.level === k ? "" : k; render(); })),
+        el("fieldset", { class: "choice" },
+          el("legend", null, L.romQ),
+          chips(L.romLevels, state.rom, k => { state.rom = state.rom === k ? "" : k; render(); })),
+        state.rom && state.rom !== "1" ? el("fieldset", { class: "choice" },
+          el("legend", null, L.romSysQ),
+          el("div", { class: "chips" }, ...Object.entries(L.romSys).map(([k, label]) => {
+            const on = state.romSys.includes(k);
+            return el("button", {
+              type: "button", class: "chip" + (on ? " is-on" : ""), "aria-pressed": on ? "true" : "false",
+              onclick: () => { state.romSys = on ? state.romSys.filter(x => x !== k) : [...state.romSys, k]; render(); }
+            }, label);
+          })),
+          state.romSys.includes("other") ? el("input", {
+            type: "text", class: "rom-other", maxlength: "40", placeholder: L.romOtherPh, value: state.romOther,
+            oninput: e => { state.romOther = e.target.value; }
+          }) : null) : null,
         el("fieldset", { class: "choice" },
           el("legend", null, L.step1Q, el("span", { class: "req", "aria-hidden": "true" }, " *")),
           chips(L.step1, state.step1, k => { state.step1 = k; if (state.formError === "step1") state.formError = false; render(); })),
@@ -212,6 +241,12 @@
               if (!state.step1) { state.formError = "step1"; render(); return; }
               if (!state.consent) { state.formError = "consent"; render(); return; }
               save("step1", "transcribe", state.step1); // one row per visitor; join to answers by session
+              if (state.rom) {
+                // romanisation: "<1–5>|<systems>", e.g. "4|jyutping+other:IPA". One row per visitor, same as step1.
+                const sys = state.rom === "1" ? [] : state.romSys.map(k => k === "other" && state.romOther.trim()
+                  ? "other:" + state.romOther.trim().replace(/[|+]/g, " ").slice(0, 40) : k);
+                save("romanisation", "transcribe", state.rom + "|" + sys.join("+"));
+              }
               state.phase = "words"; render(true);
               setTimeout(() => playCurrent(), 300);
             }

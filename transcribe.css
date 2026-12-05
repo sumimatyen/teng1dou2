@@ -27,3 +27,4 @@
 }
 .chip.voice:hover { color: var(--jade-deep); text-decoration: underline; text-underline-offset: 3px; }
 .chip.voice.is-playing { background: none; color: var(--red); font-weight: 700; border-color: var(--line); }
+.rom-other { margin-top: 0.75rem; width: 100%; max-width: 22rem; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--line, #ccc); border-radius: 0.5rem; }
