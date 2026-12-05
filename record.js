@@ -241,7 +241,7 @@
     if (stream) return stream;
     // Browser defaults (auto gain on): turning auto gain off made some phones record almost nothing.
     // Auto gain stays on (turning it off made some phones nearly silent), but noise suppression is off:
-    // it was chopping soft word starts like s-, m-, ng-, which matter for the 懶音 comparison.
+    // it was chopping soft word starts like s-, m-, ng-, which matter for the 「懶音」 comparison.
     stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false } });
     return stream;
   }

@@ -454,7 +454,7 @@
         return el("div", { class: "pair-opt" + (picked === key ? " is-picked" : "") },
           el("div", { class: "tag" }, picked ? jp(v.jp) : letter),
           picked ? el("div", { class: "std-label" }, isStd ? t().pairStd : t().pairLazy) : null,
-          // standard forms may fall back to the machine voice; 懶音 forms need a real recording
+          // standard forms may fall back to the machine voice; 「懶音」 forms need a real recording
           playButton(v.id, isStd ? p.hanzi : null, { noBadge: true, aria: `${t().play} ${letter}` }),
           picked ? null : el("button", {
             type: "button", class: "pick",

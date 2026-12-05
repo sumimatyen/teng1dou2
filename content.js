@@ -1,6 +1,6 @@
 // All words, recordings and copy live here, so the site can be edited without touching app.js.
 // Audio: put a recording at audio/<id>.mp3 (or .m4a, set `ext` below). If a file is missing,
-// standard items fall back to the phone's built-in Cantonese voice; 懶音 variants show "recording to come".
+// standard items fall back to the phone's built-in Cantonese voice; 「懶音」 variants show "recording to come".
 
 window.SITE = {
   audioExt: "mp3",
@@ -112,7 +112,7 @@ window.SITE = {
   ],
 
   // ── Step 4: can you hear the difference ────────────────────────
-  // a = broadcast-standard form, b = the form often called 懶音 ("lazy sound").
+  // a = broadcast-standard form, b = the form often called 「懶音」 ("lazy sound").
   // Order is shuffled on screen so the standard one is not always first.
   pairs: [
     {
@@ -179,7 +179,7 @@ window.COPY = {
     pairBody: "下面兩個錄音是同一個人說同一個字。你覺得哪一個才是「正確」的？",
     pairPickA: "這個比較正確",
     pairStd: "廣播標準",
-    pairLazy: "常被叫做懶音",
+    pairLazy: "常被叫做「懶音」",
     pairReveal: "兩個都是廣東話。",
     pairExplain: (std, lazy) => `${std} 是電台、電視採用的「標準」讀法，${lazy} 常被批評為「懶音」。但很多以廣東話為母語的人日常就是這樣說，而且一聽就懂。`,
     heardSpeaker: (s, o) => `你聽到的是說話者 ${s}${o ? `（${o}）` : ""}`,
