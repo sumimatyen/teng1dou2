@@ -39,6 +39,7 @@
       ph: "寫下你聽到的音",
       soundQ: "寫你聽到的「音」",
       soundHint: "粵拼、注音、諧音、英文字母都可以。例如「多謝」可以寫成 do ze、都姐、ㄉㄛ ㄗㄝ。",
+      soundHint2: "會說廣東話也一樣：寫耳朵聽到的，不是心裡知道的字。就像「我們是快樂的好兒童」聽起來是「鵝滿是快烙滴好耳痛」。",
       ziQ: "你覺得是哪個字？（可略過）",
       ziPh: "例如：多謝",
       yourZi: "你猜的字",
@@ -361,6 +362,7 @@
         el("button", { type: "button", class: "link-btn", onclick: () => skipWord(i) }, L.skipWord)) : null,
       el("label", { class: "text-label sound-q", for: "sound" }, L.soundQ),
       shown ? null : el("p", { class: "muted sound-hint" }, L.soundHint),
+      shown || i > 0 || !L.soundHint2 ? null : el("p", { class: "muted sound-hint" }, L.soundHint2),
       el("input", {
         id: "sound", class: "field", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
         placeholder: L.ph, "aria-label": L.ph, value: state.text[i], readonly: shown ? true : null,
