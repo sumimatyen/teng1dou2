@@ -112,7 +112,9 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  const list = S.transcribeList;
+  // word order is shuffled per visitor so people who stop halfway don't all answer the same first words;
+  // the order shown is saved as a "transcribe-order" row
+  const list = (a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })(S.transcribeList.slice());
   const state = {
     lang: store.get("lang") === "en" ? "en" : "zh",
     phase: "intro",
@@ -241,6 +243,7 @@
               if (!state.step1) { state.formError = "step1"; render(); return; }
               if (!state.consent) { state.formError = "consent"; render(); return; }
               save("step1", "transcribe", state.step1); // one row per visitor; join to answers by session
+              save("transcribe-order", "words", list.map(w => w.id).join(","));
               if (state.rom) {
                 // romanisation: "<1–5>|<systems>", e.g. "4|jyutping+other:IPA". One row per visitor, same as step1.
                 const sys = state.rom === "1" ? [] : state.romSys.map(k => k === "other" && state.romOther.trim()
