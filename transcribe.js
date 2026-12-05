@@ -36,7 +36,12 @@
       others: "聽其他人怎麼說：",
       starNote: "*說話者原本寫「國語」或「中文」，這裡統一寫成「華語」。",
       missing: "錄音待補",
-      ph: "寫下你聽到的",
+      ph: "寫下你聽到的音",
+      soundQ: "寫你聽到的「音」",
+      soundHint: "粵拼、注音、諧音、英文字母都可以。例如「多謝」可以寫成 do ze、都姐、ㄉㄛ ㄗㄝ。",
+      ziQ: "你覺得是哪個字？（可略過）",
+      ziPh: "例如：多謝",
+      yourZi: "你猜的字",
       methodQ: "你主要用了什麼方法？（可不選）",
       methods: { zhuyin: "注音", hanzi: "同音字", pinyin: "漢語拼音", english: "英文拼法", jyutping: "粵拼", mixed: "混著用", other: "其他" },
       submit: "送出，看答案",
@@ -87,7 +92,12 @@
       others: "Hear how others say it:",
       starNote: "*The speaker wrote 國語 or 中文 (\"Chinese\"); shown here as 華語 (Mandarin) throughout.",
       missing: "Recording to come",
-      ph: "Write what you hear",
+      ph: "Write the sound you hear",
+      soundQ: "Write the sound you hear",
+      soundHint: "Jyutping, zhuyin, soundalike characters, Latin letters: anything works. For example, 多謝 could be do ze, 都姐 or ㄉㄛ ㄗㄝ.",
+      ziQ: "Which Chinese characters do you think it is? (optional)",
+      ziPh: "e.g. 多謝",
+      yourZi: "Your characters",
       methodQ: "What did you mainly use? (optional)",
       methods: { zhuyin: "Zhuyin", hanzi: "Similar characters", pinyin: "Hanyu Pinyin", english: "English spelling", jyutping: "Jyutping", mixed: "A mix", other: "Other" },
       submit: "Submit and see the answer",
@@ -129,6 +139,7 @@
     idx: 0,
     text: list.map(() => ""),
     method: list.map(() => ""),
+    zi: list.map(() => ""), // optional "which characters" box, added 12/5 night
     shown: list.map(() => false),
     emptyError: false,
     thoughts: "",
@@ -331,6 +342,8 @@
       const item = w.id + (state.used[i] ? "@" + state.used[i].s : "@tts");
       save("transcribe", item, v);
       if (state.method[i]) save("transcribe-method", item, state.method[i]);
+      const zi = state.zi[i].trim();
+      if (zi) save("transcribe-hanzi", item, zi);
       render();
     };
 
@@ -346,8 +359,10 @@
           return b;
         })(),
         el("button", { type: "button", class: "link-btn", onclick: () => skipWord(i) }, L.skipWord)) : null,
+      el("label", { class: "text-label sound-q", for: "sound" }, L.soundQ),
+      shown ? null : el("p", { class: "muted sound-hint" }, L.soundHint),
       el("input", {
-        class: "field", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
+        id: "sound", class: "field", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
         placeholder: L.ph, "aria-label": L.ph, value: state.text[i], readonly: shown ? true : null,
         oninput: e => { state.text[i] = e.target.value; },
         onkeydown: e => { if (e.key === "Enter" && !shown) submit(); }
@@ -356,6 +371,13 @@
 
     if (!shown) {
       body.push(
+        el("label", { class: "text-label zi-q", for: "zi" }, L.ziQ),
+        el("input", {
+          id: "zi", class: "field zi", type: "text", autocomplete: "off", maxlength: "20",
+          placeholder: L.ziPh, value: state.zi[i],
+          oninput: e => { state.zi[i] = e.target.value; },
+          onkeydown: e => { if (e.key === "Enter") submit(); }
+        }),
         el("fieldset", { class: "choice" },
           el("legend", null, L.methodQ),
           chips(L.methods, state.method[i], k => { state.method[i] = state.method[i] === k ? "" : k; render(); })),
@@ -369,7 +391,8 @@
           el("span", { class: "jp-mid" }, jpEl(w.jp))),
         el("p", { class: "jp-label" }, L.jpLabel),
         state.lang === "zh" && w.gloss.zh === w.hanzi ? null : el("p", { class: "muted" }, g(w.gloss)),
-        el("p", null, L.yours, "：", el("strong", { class: "yours" }, state.text[i]))
+        el("p", null, L.yours, "：", el("strong", { class: "yours" }, state.text[i])),
+        state.zi[i].trim() ? el("p", null, L.yourZi, "：", el("strong", null, state.zi[i].trim())) : null
       ),
       speakerInfo(i, w, L),
       el("button", {

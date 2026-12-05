@@ -28,3 +28,6 @@
 .chip.voice:hover { color: var(--jade-deep); text-decoration: underline; text-underline-offset: 3px; }
 .chip.voice.is-playing { background: none; color: var(--red); font-weight: 700; border-color: var(--line); }
 .rom-other { margin-top: 0.75rem; width: 100%; max-width: 22rem; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--line, #ccc); border-radius: 0.5rem; }
+.sound-q, .zi-q { display: block; font-weight: 700; margin: 1rem 0 0.25rem; }
+.sound-hint { margin: 0 0 0.5rem; font-size: 0.9em; }
+.field.zi { margin-bottom: 1rem; }
