@@ -25,7 +25,9 @@
       introNote: "不會廣東話也完全可以，憑感覺就好。這裡沒有對錯，我想知道的是大家用什麼來判斷。",
       sound: "請開聲音或戴耳機。",
       levelQ: "你和廣東話的關係？（可不填）",
-      levels: { none: "完全不會", learning: "正在學", native: "母語／會說，沒學過粵拼", nativeJp: "母語／會說，也會粵拼" },
+      levels: { none: "完全不會", learning: "正在學", native: "母語／會說" },
+      romQ: "你對粵語拼音的掌握程度？（可不填）",
+      romLevels: { "1": "完全不會", "2": "看過一點", "3": "會一些", "4": "大致會", "5": "完全掌握" },
       consent: "我同意匿名保存我的選擇和寫下的內容，作為這個研究的資料。不會記錄名字或任何身分資訊。",
       required: "請先勾選同意。",
       start: "開始",
@@ -91,7 +93,9 @@
       introNote: "You don't need to know any Cantonese. There's no right or wrong here: what I want to know is what people listen for.",
       sound: "Turn your sound on or use headphones.",
       levelQ: "How well do you know Cantonese? (optional)",
-      levels: { none: "Not at all", learning: "Learning it", native: "Native/fluent, never learned Jyutping", nativeJp: "Native/fluent, and I know Jyutping" },
+      levels: { none: "Not at all", learning: "Learning it", native: "Native/fluent" },
+      romQ: "How well do you know Cantonese romanisation? (optional)",
+      romLevels: { "1": "Not at all", "2": "Seen a little", "3": "Some", "4": "Mostly", "5": "Fully" },
       consent: "I agree that my choices and anything I write are saved anonymously as data for this research. No names or identifying details are recorded.",
       required: "Please tick the consent box first.",
       start: "Start",
@@ -180,7 +184,7 @@
     lang: store.get("lang") === "en" ? "en" : "zh",
     phase: "intro",
     session: T2.newSession(),
-    level: "", consent: false, formError: false,
+    level: "", rom: "", consent: false, formError: false,
     idx: 0,
     judge: voices.map(() => ""),
     why: voices.map(() => []),
@@ -273,6 +277,9 @@
         el("fieldset", { class: "choice" },
           el("legend", null, L.levelQ),
           chips(L.levels, k => state.level === k, k => { state.level = state.level === k ? "" : k; render(); })),
+        el("fieldset", { class: "choice" },
+          el("legend", null, L.romQ),
+          chips(L.romLevels, k => state.rom === k, k => { state.rom = state.rom === k ? "" : k; render(); })),
         el("label", { class: "consent" },
           el("input", { type: "checkbox", checked: state.consent, onchange: e => { state.consent = e.target.checked; state.formError = false; } }),
           el("span", null, el("strong", null, L.consent))),
@@ -283,6 +290,7 @@
             onclick: () => {
               if (!state.consent) { state.formError = true; render(); return; }
               save("native-set", "voices", voices.map(itemOf).join(","));
+              if (state.rom) save("romanisation", "native", state.rom); // same row shape as the transcription page, no systems
               state.phase = "voices"; render(true);
             }
           }, L.start)))
