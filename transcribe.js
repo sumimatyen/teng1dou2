@@ -157,7 +157,12 @@
     const max = Math.max(0, ...Object.values(count));
     return Object.keys(count).filter(s => count[s] === max); // speakers who cover the most words
   })();
-  state.speaker = speakerPool.length ? speakerPool[Math.floor(Math.random() * speakerPool.length)] : "";
+  // someone who plays again on the same device gets a speaker they haven't heard yet (while any are left)
+  const heardBefore = (store.get("tr-heard") || "").split(",").filter(Boolean);
+  const freshPool = speakerPool.filter(s => !heardBefore.includes(s));
+  const drawFrom = freshPool.length ? freshPool : speakerPool;
+  state.speaker = drawFrom.length ? drawFrom[Math.floor(Math.random() * drawFrom.length)] : "";
+  if (state.speaker) store.set("tr-heard", (freshPool.length ? heardBefore : []).concat(state.speaker).join(","));
   state.used = list.map(w => {
     const es = entries(w);
     return es.find(e => e.s === state.speaker) || es[Math.floor(Math.random() * es.length)] || null;
