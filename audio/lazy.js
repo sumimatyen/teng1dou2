@@ -57,6 +57,14 @@ window.LAZY = {
     "standard": "audio/clips/ngo5standard/S25.mp3",
     "casualLabel": "o5",
     "standardLabel": "ngo5"
+   },
+   {
+    "s": "S29",
+    "origin": "香港",
+    "casual": "audio/clips/ngo5casual/S29.mp3",
+    "standard": "audio/clips/ngo5standard/S29.mp3",
+    "casualLabel": "o5",
+    "standardLabel": "ngo5"
    }
   ],
   "nei5": [
@@ -107,6 +115,14 @@ window.LAZY = {
     "standard": "audio/clips/nei5standard/S25.mp3",
     "casualLabel": "lei5",
     "standardLabel": "nei5"
+   },
+   {
+    "s": "S29",
+    "origin": "香港",
+    "casual": "audio/clips/nei5casual/S29.mp3",
+    "standard": "audio/clips/nei5standard/S29.mp3",
+    "casualLabel": "lei5",
+    "standardLabel": "nei5"
    }
   ],
   "gwong2dung1waa2": [
@@ -141,28 +157,36 @@ window.LAZY = {
     "standard": "audio/clips/gwong2dung1waa2standard/S25.mp3",
     "casualLabel": "gong2",
     "standardLabel": "gwong2"
+   },
+   {
+    "s": "S29",
+    "origin": "香港",
+    "casual": "audio/clips/gwong2dung1waa2casual/S29.mp3",
+    "standard": "audio/clips/gwong2dung1waa2standard/S29.mp3",
+    "casualLabel": "gong2",
+    "standardLabel": "gwong2"
    }
   ]
  },
  "stats": {
   "ngo5": {
-   "n": 9,
-   "casualLazy": 5,
-   "standardStd": 9,
+   "n": 10,
+   "casualLazy": 6,
+   "standardStd": 10,
    "lazy": "o5",
    "std": "ngo5"
   },
   "nei5": {
-   "n": 9,
-   "casualLazy": 5,
-   "standardStd": 8,
+   "n": 10,
+   "casualLazy": 6,
+   "standardStd": 9,
    "lazy": "lei5",
    "std": "nei5"
   },
   "gwong2dung1waa2": {
-   "n": 10,
-   "casualLazy": 4,
-   "standardStd": 9,
+   "n": 11,
+   "casualLazy": 5,
+   "standardStd": 10,
    "lazy": "gong2",
    "std": "gwong2"
   }

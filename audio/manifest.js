@@ -144,6 +144,24 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/gwong2dung1waa2casual/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2casual/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2casual/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2casual/S29.mp3"
   }
  ],
  "gwong2dung1waa2standard": [
@@ -284,6 +302,26 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/gwong2dung1waa2standard/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/gwong2dung1waa2standard/S26.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/gwong2dung1waa2standard/S29.mp3"
+  }
+ ],
+ "gwong2dung1waa2": [
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/gwong2dung1waa2/S28.mp3"
   }
  ],
  "jat1cai4": [
@@ -430,6 +468,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/jat1cai4/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/jat1cai4/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/jat1cai4/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/jat1cai4/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jat1cai4/S29.mp3"
   }
  ],
  "jyut6jyu5": [
@@ -576,6 +638,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/jyut6jyu5/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/jyut6jyu5/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/jyut6jyu5/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/jyut6jyu5/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/jyut6jyu5/S29.mp3"
   }
  ],
  "leng3": [
@@ -722,6 +808,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/leng3/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/leng3/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/leng3/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/leng3/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/leng3/S29.mp3"
   }
  ],
  "m4goi1": [
@@ -868,6 +978,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/m4goi1/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/m4goi1/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/m4goi1/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/m4goi1/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/m4goi1/S29.mp3"
   }
  ],
  "nei5casual": [
@@ -1014,6 +1148,24 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/nei5casual/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5casual/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5casual/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5casual/S29.mp3"
   }
  ],
  "nei5hou2casual": [
@@ -1160,6 +1312,24 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/nei5hou2casual/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2casual/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2casual/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2casual/S29.mp3"
   }
  ],
  "nei5hou2standard": [
@@ -1306,6 +1476,32 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/nei5hou2standard/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2standard/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5hou2standard/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5hou2standard/S29.mp3"
+  }
+ ],
+ "nei5hou2": [
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/nei5hou2/S28.mp3"
   }
  ],
  "nei5standard": [
@@ -1452,6 +1648,32 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/nei5standard/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5standard/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/nei5standard/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/nei5standard/S29.mp3"
+  }
+ ],
+ "nei5": [
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/nei5/S28.mp3"
   }
  ],
  "ngo5casual": [
@@ -1598,6 +1820,24 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/ngo5casual/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/ngo5casual/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/ngo5casual/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5casual/S29.mp3"
   }
  ],
  "ngo5standard": [
@@ -1744,6 +1984,32 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/ngo5standard/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/ngo5standard/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/ngo5standard/S27.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/ngo5standard/S29.mp3"
+  }
+ ],
+ "ngo5": [
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/ngo5/S28.mp3"
   }
  ],
  "si1": [
@@ -1884,6 +2150,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/si1/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si1/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si1/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/si1/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si1/S29.mp3"
   }
  ],
  "si2": [
@@ -2018,6 +2308,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/si2/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si2/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si2/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/si2/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si2/S29.mp3"
   }
  ],
  "si3": [
@@ -2152,6 +2466,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/si3/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si3/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si3/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/si3/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si3/S29.mp3"
   }
  ],
  "si4": [
@@ -2292,6 +2630,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/si4/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si4/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si4/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/si4/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si4/S29.mp3"
   }
  ],
  "si5": [
@@ -2426,6 +2788,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/si5/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si5/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si5/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/si5/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si5/S29.mp3"
   }
  ],
  "si6": [
@@ -2566,6 +2952,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/si6/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si6/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/si6/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/si6/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/si6/S29.mp3"
   }
  ],
  "sik6faan6": [
@@ -2712,6 +3122,30 @@ window.CLIPS = {
    "origin": "香港屯門",
    "group": "native",
    "file": "audio/clips/sik6faan6/S25.mp3"
+  },
+  {
+   "s": "S26",
+   "origin": "台灣台北（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/sik6faan6/S26.mp3"
+  },
+  {
+   "s": "S27",
+   "origin": "台灣台南（華語、台語）",
+   "group": "learner",
+   "file": "audio/clips/sik6faan6/S27.mp3"
+  },
+  {
+   "s": "S28",
+   "origin": "馬來西亞",
+   "group": "none",
+   "file": "audio/clips/sik6faan6/S28.mp3"
+  },
+  {
+   "s": "S29",
+   "origin": "香港",
+   "group": "native",
+   "file": "audio/clips/sik6faan6/S29.mp3"
   }
  ]
 };
