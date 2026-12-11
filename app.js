@@ -318,11 +318,16 @@
               row(gloss(w.gloss), el("span", { lang: "zh-Hant" }, w.hanzi), "hanzi-row"),
               row(t().hearYours, yours || t().hearEmpty, "yours"),
               row(t().sysJp, jp(w.jp)),
-              row(t().sysYale, el("span", { class: "latin" }, w.yale)),
-              row(t().sysZy, w.zy),
-              row(t().sysXy, w.xy)
+              row(t().sysYale, el("span", { class: "latin" }, w.yale))
             )
           ),
+          w.others ? el("div", { class: "others" },
+            el("h3", null, t().othersTitle),
+            ...[["none", t().othersNone], ["speak", t().othersSpeak]].filter(([k]) => (w.others[k] || []).length).map(([k, label]) =>
+              el("div", { class: "others-group" },
+                el("p", { class: "muted" }, label),
+                el("div", { class: "others-list" }, ...w.others[k].map(x => el("span", { class: "other-chip", lang: "zh-Hant" }, x))))),
+            el("p", { class: "muted others-src" }, t().othersSource)) : null,
           el("div", { class: "note" }, gloss(w.note)),
           clipFor(w.id, state.voice) ? voiceBox(w.id, state.voice) : null,
           i < S.hear.length - 1

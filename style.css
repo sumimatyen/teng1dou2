@@ -392,3 +392,11 @@ main {
 .game-link strong { display: block; color: var(--jade-deep); }
 .game-link span { color: var(--ink-soft); font-size: 0.92em; }
 .game-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+/* step 1: real answers from the transcription game */
+.others { margin-top: 1.25rem; }
+.others h3 { font-size: 1em; margin: 0 0 0.5rem; }
+.others-group { margin-bottom: 0.75rem; }
+.others-group .muted { margin: 0 0 0.35rem; font-size: 0.9em; }
+.others-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.other-chip { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; background: #fff; }
+.others-src { font-size: 0.8em; margin-top: 0.5rem; }

@@ -67,10 +67,12 @@ window.SITE = {
   ],
 
   // ── Step 1: hear it, write it down ─────────────────────────────
-  // 諧音 entries are placeholders: replace them with real ones your students used.
+  // others = real, anonymous answers from the transcription game (transcribe.html), 2026-12-05 to 12-09.
+  // Answers that were just the characters or exactly right Jyutping are left out.
   hear: [
     {
-      id: "m4goi1", hanzi: "唔該", jp: "m4 goi1", yale: "m̀h gōi", zy: "ㄇ ㄍㄛㄧ", xy: "嗯該",
+      id: "m4goi1", hanzi: "唔該", jp: "m4 goi1", yale: "m̀h gōi",
+      others: { none: ["嗯該", "姆該", "母該", "n gai"], speak: ["mm goi", "hmm gōi", "吳ng 該（g+おい）", "ウンゴイ"] },
       gloss: { zh: "謝謝（請人幫忙時）", en: "thanks (for a favour)" },
       note: {
         zh: "第一個音節只有一個 m，沒有母音。注音和諧音都只能補一個母音上去，聽起來就變成另一個音。",
@@ -78,7 +80,8 @@ window.SITE = {
       }
     },
     {
-      id: "sik6faan6", hanzi: "食飯", jp: "sik6 faan6", yale: "sihk faahn", zy: "ㄒㄧ ㄈㄢ", xy: "惜飯",
+      id: "sik6faan6", hanzi: "食飯", jp: "sik6 faan6", yale: "sihk faahn",
+      others: { none: ["誰凡", "ㄙㄟ飯", "sek fan", "senban"], speak: ["sik faan", "sik fan", "sic fann", "sěk fǎn", "sik 范faan", "sik6 faan1", "セッファン"] },
       gloss: { zh: "吃飯", en: "to eat (a meal)" },
       note: {
         zh: "sik 結尾的 k 不發出聲，只是把聲音突然收住。國語沒有這種「入聲」，所以注音和諧音都寫不出來。",
@@ -86,7 +89,8 @@ window.SITE = {
       }
     },
     {
-      id: "jyut6jyu5", hanzi: "粵語", jp: "jyut6 jyu5", yale: "yuht yúh", zy: "ㄩㄝ ㄩ", xy: "越雨",
+      id: "jyut6jyu5", hanzi: "粵語", jp: "jyut6 jyu5", yale: "yuht yúh",
+      others: { none: ["已於", "與於", "yùyǔ", "u u"], speak: ["悅與", "越主", "yut yu", "yǔt yú", "jut4 ju2", "ユッユウ"] },
       gloss: { zh: "粵語", en: "Cantonese" },
       note: {
         zh: "粵拼的 j 唸成國語的「ㄧ」，不是英文的 j。熟悉漢語拼音或英文的人，第一次看到幾乎一定會唸錯。",
@@ -163,8 +167,10 @@ window.COPY = {
     hearEmpty: "（沒寫）",
     sysJp: "粵拼",
     sysYale: "耶魯拼音",
-    sysZy: "注音近似",
-    sysXy: "諧音",
+    othersTitle: "其他人這樣寫",
+    othersNone: "不會廣東話的人",
+    othersSpeak: "會說廣東話的人",
+    othersSource: "來自「聽寫」小遊戲的匿名答案（2026/12/5–12/9）。只寫出漢字或完全照粵拼寫的答案沒有列出。",
     hearNextWord: "下一個詞",
     wordOf: (n, t) => `${n} / ${t}`,
 
@@ -280,8 +286,10 @@ window.COPY = {
     hearEmpty: "(left blank)",
     sysJp: "Jyutping",
     sysYale: "Yale",
-    sysZy: "Zhuyin (approx.)",
-    sysXy: "Soundalike",
+    othersTitle: "How others wrote it",
+    othersNone: "People who don't speak Cantonese",
+    othersSpeak: "People who speak Cantonese",
+    othersSource: "Anonymous answers from the transcription game (5–9 Dec 2026). Answers that only gave the Chinese characters, or exactly the Jyutping, aren't listed.",
     hearNextWord: "Next word",
     wordOf: (n, t) => `${n} / ${t}`,
 
