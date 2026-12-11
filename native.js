@@ -21,7 +21,7 @@
       bar: "像不像母語者？",
       langBtn: "EN",
       introTitle: "聽起來像母語者嗎？",
-      introBody: n => `你會聽到 ${n} 個聲音，每個人都唸同樣六個字：詩、史、試、時、市、事。有些人從小說廣東話，有些人是後來學的。每聽完一個，請憑感覺判斷：這個人聽起來像母語者嗎？為什麼？`,
+      introBody: n => `你會聽到 ${n} 個聲音，每個人都唸同樣六個字：詩、史、試、時、市、事。有些人從小說廣東話，有些人是後來學的，也有人不會說廣東話。每聽完一個，請憑感覺判斷：這個人聽起來像母語者嗎？為什麼？`,
       introNote: "不會廣東話也完全可以，憑感覺就好。這裡沒有對錯，我想知道的是大家用什麼來判斷。",
       sound: "請開聲音或戴耳機。",
       levelQ: "你和廣東話的關係？（可不填）",
@@ -56,16 +56,17 @@
       revealLead: "這不是在考說話者，也不是在考你。每個聲音都是那個人真正在說的廣東話。下面把你的判斷和說話者自己選的身分放在一起：",
       colYou: "你的判斷",
       colThem: "說話者",
-      groups: { native: "從小說廣東話", heritage: "會說廣東話，看不懂中文字", learner: "正在學廣東話" },
+      groups: { native: "從小說廣東話", heritage: "會說廣東話，看不懂中文字", learner: "正在學廣東話", none: "不會說廣東話" },
       replay: "再聽",
       reasonsTitle: "你最常用的理由",
       reasonsNone: "你沒有選理由。說不上來，本身也是一種答案。",
       reasonsLine: (label, n) => `${label}（${n} 次）`,
       noteNativeOff: list => `${list} 是從小說廣東話的人，但在你聽來不太像、或說不準。那麼你心中的「母語者」是以誰為準？香港廣播的讀音？你認識的人？還是別的？`,
-      noteLearnerOn: list => `${list} 是正在學廣東話的人，在你聽來已經像母語者了。那麼「母語者」和「學習者」的界線，是聲音本身畫出來的，還是我們事先知道「他是誰」才畫出來的？`,
+      noteLearnerOn: list => `${list} 不是廣東話母語者，在你聽來卻已經像母語者了。那麼「母語者」和「學習者」的界線，是聲音本身畫出來的，還是我們事先知道「他是誰」才畫出來的？`,
       noteMatch: "你的判斷和說話者的身分都對得上，或者你選了說不準。即使如此：你剛才靠的那些線索，是從哪裡學來的？",
-      noteTonal: "這一頁的學習者，母語都有聲調（例如華語、台語）。之後會加入母語沒有聲調的學習者（例如英語、日語），到時候大家判斷的理由會不會不一樣？",
-      noteMixed: "這一頁的學習者裡，有些人的母語有聲調（例如華語、台語），有些沒有（例如英語、日語）。你的判斷有沒有跟著這一點走？",
+      noteTonal: "這一頁不是母語者的聲音，母語都有聲調（例如華語、台語）。母語沒有聲調的人（例如英語）聽起來會不一樣嗎？再玩一次，也許會遇到。",
+      noteMixed: "這一頁不是母語者的聲音裡，有些人的母語有聲調（例如華語、台語），有些沒有（例如英語）。你的判斷有沒有跟著這一點走？",
+      noteNontonal: "這一頁不是母語者的聲音，母語都沒有聲調（例如英語）。你原本以為聲調會是最難的嗎？",
       toneMerge: "不少香港母語者的第 3、6 聲（試／事）或第 2、5 聲（史／市）聽起來很接近，甚至唸成一樣，這是正在發生的語音變化，不是唸錯。另外，這些錄音是單獨唸一個字，聲調可能和同一個字在句子裡自然說出來時不太一樣。",
       metaTitle: "我們一直在評論別人怎麼說話",
       metaBody: "判斷「像不像母語者」的時候，我們用的往往是一些說不太出來、卻大家默認的標準。語言人類學把這種「對說話方式的評論和分類」叫做後設語用（metapragmatics）。這一頁收集的，就是這些評論。",
@@ -89,7 +90,7 @@
       bar: "Native or not?",
       langBtn: "中",
       introTitle: "Does this sound like a native speaker?",
-      introBody: n => `You'll hear ${n} voices, each saying the same six syllables: 詩 史 試 時 市 事. Some of these people grew up speaking Cantonese; some learned it later. After each one, go with your gut: does this person sound like a native speaker? Why?`,
+      introBody: n => `You'll hear ${n} voices, each saying the same six syllables: 詩 史 試 時 市 事. Some of these people grew up speaking Cantonese; some learned it later; some don't speak it at all. After each one, go with your gut: does this person sound like a native speaker? Why?`,
       introNote: "You don't need to know any Cantonese. There's no right or wrong here: what I want to know is what people listen for.",
       sound: "Turn your sound on or use headphones.",
       levelQ: "How well do you know Cantonese? (optional)",
@@ -124,16 +125,17 @@
       revealLead: "This isn't a test of the speakers, or of you. Every voice is the Cantonese that person really speaks. Here is your judgement next to how each speaker described themselves:",
       colYou: "You said",
       colThem: "Speaker",
-      groups: { native: "Grew up speaking Cantonese", heritage: "Speaks Cantonese, can't read Chinese", learner: "Learning Cantonese" },
+      groups: { native: "Grew up speaking Cantonese", heritage: "Speaks Cantonese, can't read Chinese", learner: "Learning Cantonese", none: "Doesn't speak Cantonese" },
       replay: "Replay",
       reasonsTitle: "What you listened for most",
       reasonsNone: "You didn't pick a reason. Not being able to say is an answer too.",
       reasonsLine: (label, n) => `${label} (${n}×)`,
       noteNativeOff: list => `${list} grew up speaking Cantonese, but didn't quite sound native to you, or you couldn't tell. So whose Cantonese is your 'native speaker' measured against? Hong Kong broadcast pronunciation? People you know? Something else?`,
-      noteLearnerOn: list => `${list} is learning Cantonese, and already sounded native to you. So is the line between 'native' and 'learner' drawn by the sound itself, or by what we know about who is speaking?`,
+      noteLearnerOn: list => `${list} isn't a native Cantonese speaker, but already sounded native to you. So is the line between 'native' and 'learner' drawn by the sound itself, or by what we know about who is speaking?`,
       noteMatch: "Your judgements lined up with how the speakers describe themselves, or you said you couldn't tell. Even so: where did you learn the cues you just used?",
-      noteTonal: "Every learner on this page has a first language with tones (e.g. Mandarin, Taiwanese Hokkien). Learners whose first language has no tones (e.g. English, Japanese) will be added later. Will people's reasons change?",
-      noteMixed: "Some learners on this page have a first language with tones (e.g. Mandarin, Taiwanese Hokkien), others don't (e.g. English, Japanese). Did your judgements follow that line?",
+      noteTonal: "Every non-native voice on this page has a first language with tones (e.g. Mandarin, Taiwanese Hokkien). Would someone whose first language has no tones (e.g. English) sound different? Play again and you might hear one.",
+      noteMixed: "Among the non-native voices on this page, some have a first language with tones (e.g. Mandarin, Taiwanese Hokkien) and some don't (e.g. English). Did your judgements follow that line?",
+      noteNontonal: "Every non-native voice on this page has a first language without tones (e.g. English). Did you expect tones to be the hardest part?",
       toneMerge: "Many Hong Kong native speakers say tones 3 and 6 (試/事), or 2 and 5 (史/市), very close together or even the same. That's a sound change in progress, not a mistake. Also, these recordings are single syllables said on their own, so the tones may differ from how the same word sounds in a sentence.",
       metaTitle: "We are always commenting on how others speak",
       metaBody: "When we judge whether someone 'sounds native', we use standards we can rarely spell out, but that everyone seems to share. Linguistic anthropology calls this kind of commentary on ways of speaking metapragmatics. This page collects exactly that commentary.",
@@ -163,7 +165,8 @@
     return [...all.values()].filter(e => !EXCL.has(e.s) && toneSets.every(m => m.has(e.s)));
   })();
   const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  const isLearner = e => e.group === "learner";
+  const EXTRA = new Set(CFG.extraNonNative || []);
+  const isLearner = e => e.group === "learner" || EXTRA.has(e.s); // non-native side of the page
   const pickVoices = () => {
     const learners = shuffle(speakers.filter(isLearner));
     // native pool: native speakers and heritage speakers; "other" / "none" groups take no part here
@@ -392,15 +395,16 @@
 
     // notes that turn the mismatches into questions (never "wrong")
     const join = arr => arr.join(state.lang === "zh" ? "、" : ", ");
-    const nativeOff = voices.filter((v, i) => v.group !== "learner" && state.judge[i] !== "native" && state.judge[i] !== "skip").map(label);
-    const learnerOn = voices.filter((v, i) => v.group === "learner" && state.judge[i] === "native").map(label);
+    const nonNative = v => v.group === "learner" || EXTRA.has(v.s);
+    const nativeOff = voices.filter((v, i) => !nonNative(v) && state.judge[i] !== "native" && state.judge[i] !== "skip").map(label);
+    const learnerOn = voices.filter((v, i) => nonNative(v) && state.judge[i] === "native").map(label);
     const notes = [];
     if (nativeOff.length) notes.push(L.noteNativeOff(join(nativeOff)));
     if (learnerOn.length) notes.push(L.noteLearnerOn(join(learnerOn)));
     if (!notes.length) notes.push(L.noteMatch);
     const types = new Set(voices.filter(isLearner).map(v => l1Type(v.s)));
     notes.push(L.toneMerge);
-    if (types.size) notes.push(types.has("nontonal") && types.has("tonal") ? L.noteMixed : types.has("tonal") ? L.noteTonal : null);
+    if (types.size) notes.push(types.has("nontonal") && types.has("tonal") ? L.noteMixed : types.has("tonal") ? L.noteTonal : L.noteNontonal);
 
     return [
       el("section", { class: "panel" },

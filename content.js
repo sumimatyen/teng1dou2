@@ -22,7 +22,9 @@ window.SITE = {
   nativeJudge: {
     total: 6, maxLearners: 3, minNatives: 2,
     exclude: [],
-    learnerL1: {},
+    // speakers outside the learner group who also take part as non-native voices (S30: Glasgow, English L1, no Cantonese)
+    extraNonNative: ["S30"],
+    learnerL1: { S30: "nontonal" },
     learnerL1Default: "tonal"
   },
 

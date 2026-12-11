@@ -322,6 +322,12 @@ window.CLIPS = {
    "origin": "馬來西亞",
    "group": "none",
    "file": "audio/clips/gwong2dung1waa2/S28.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/gwong2dung1waa2/S30.mp3"
   }
  ],
  "jat1cai4": [
@@ -492,6 +498,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/jat1cai4/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/jat1cai4/S30.mp3"
   }
  ],
  "jyut6jyu5": [
@@ -662,6 +674,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/jyut6jyu5/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/jyut6jyu5/S30.mp3"
   }
  ],
  "leng3": [
@@ -832,6 +850,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/leng3/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/leng3/S30.mp3"
   }
  ],
  "m4goi1": [
@@ -1002,6 +1026,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/m4goi1/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/m4goi1/S30.mp3"
   }
  ],
  "nei5casual": [
@@ -1502,6 +1532,12 @@ window.CLIPS = {
    "origin": "馬來西亞",
    "group": "none",
    "file": "audio/clips/nei5hou2/S28.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/nei5hou2/S30.mp3"
   }
  ],
  "nei5standard": [
@@ -1674,6 +1710,12 @@ window.CLIPS = {
    "origin": "馬來西亞",
    "group": "none",
    "file": "audio/clips/nei5/S28.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/nei5/S30.mp3"
   }
  ],
  "ngo5casual": [
@@ -2010,6 +2052,12 @@ window.CLIPS = {
    "origin": "馬來西亞",
    "group": "none",
    "file": "audio/clips/ngo5/S28.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/ngo5/S30.mp3"
   }
  ],
  "si1": [
@@ -2174,6 +2222,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/si1/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/si1/S30.mp3"
   }
  ],
  "si2": [
@@ -2332,6 +2386,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/si2/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/si2/S30.mp3"
   }
  ],
  "si3": [
@@ -2490,6 +2550,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/si3/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/si3/S30.mp3"
   }
  ],
  "si4": [
@@ -2654,6 +2720,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/si4/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/si4/S30.mp3"
   }
  ],
  "si5": [
@@ -2812,6 +2884,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/si5/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/si5/S30.mp3"
   }
  ],
  "si6": [
@@ -2976,6 +3054,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/si6/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/si6/S30.mp3"
   }
  ],
  "sik6faan6": [
@@ -3146,6 +3230,12 @@ window.CLIPS = {
    "origin": "香港",
    "group": "native",
    "file": "audio/clips/sik6faan6/S29.mp3"
+  },
+  {
+   "s": "S30",
+   "origin": "蘇格蘭格拉斯哥（英語）",
+   "group": "none",
+   "file": "audio/clips/sik6faan6/S30.mp3"
   }
  ]
 };
